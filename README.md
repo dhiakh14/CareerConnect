@@ -1,27 +1,108 @@
-# Nour
+# CareerConnect
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.16.
+A bilingual career platform that helps young graduates in Tunisia find internships, jobs and training that fit their skills.
 
-## Development server
+**English** | [Français](#français)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+![CareerConnect homepage](docs/home.jpg)
 
-## Code scaffolding
+## Features
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Skill-based matching:** every offer gets a score calculated from the candidate's skills.
+- **Job and internship search:** a 3D map of Tunisia, filters, sorting and a page for each offer.
+- **Dashboard:** recommended offers, missing skills and the training that covers them.
+- **CV tools:** upload PDF CVs, read the skills they contain, then download an improved version.
+- **Career assistant:** chat, CV and offer analysis, sentence rewriting and interview practice.
+- **Application tracking:** a drag-and-drop board with history, interview dates and notes.
+- **French and English, light and dark themes**, on desktop and mobile.
 
-## Build
+## Screenshots
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+| Dashboard | Job search |
+|---|---|
+| ![Dashboard](docs/dashboard.jpg) | ![Job search](docs/jobs.jpg) |
 
-## Running unit tests
+| CV improvement | Application tracking |
+|---|---|
+| ![CV improvement](docs/cv.jpg) | ![Application tracking](docs/applications.jpg) |
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Built with
 
-## Running end-to-end tests
+Angular 16, TypeScript, CSS, Three.js, ngx-translate, PDF.js and pdf-lib.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Getting started
 
-## Further help
+You need Node.js 18 and npm.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```bash
+git clone https://github.com/dhiakh14/CareerConnect.git
+cd CareerConnect
+npm install
+npm start
+```
+
+Then open http://localhost:4200.
+
+To create a production build, run `npx ng build`.
+
+## Project structure
+
+```
+src/
+├── app/
+│   ├── components/   Shared parts: navbar, footer, job card, search bar
+│   ├── features/     Pages: home, auth, jobs, dashboard
+│   ├── guards/       Navigation checks
+│   ├── mocks/        Demo data
+│   ├── models/       TypeScript interfaces
+│   └── services/     Jobs, matching, CVs, applications, theme, language
+└── assets/i18n/      French and English texts
+```
+
+## Current status
+
+This is a frontend project, with no backend yet.
+
+- Offers, training courses and sample applications are demo data.
+- Accounts are a demo and provide no real security. Data stays in the browser.
+- Match scores, CV reading and recommendations use simple rules, not AI.
+- The assistant's chat, rewriting and interview feedback are labelled demo answers.
+
+**Next steps:** a backend with real accounts, real offers, and an AI service connected through the server.
+
+---
+
+## Français
+
+CareerConnect est une plateforme carrière bilingue qui aide les jeunes diplômés en Tunisie à trouver des stages, des emplois et des formations adaptés à leurs compétences.
+
+### Fonctionnalités
+
+- **Compatibilité :** chaque offre reçoit un score calculé à partir des compétences du candidat.
+- **Recherche de stages et d'emplois :** carte 3D de la Tunisie, filtres, tri et page de détail pour chaque offre.
+- **Tableau de bord :** offres recommandées, compétences manquantes et formations pour les acquérir.
+- **Outils CV :** import de CV en PDF, lecture des compétences et téléchargement d'une version améliorée.
+- **Assistant carrière :** chat, analyse du CV face à une offre, reformulation et préparation aux entretiens.
+- **Suivi des candidatures :** tableau en glisser-déposer avec historique, dates d'entretien et notes.
+- **Français et anglais, thèmes clair et sombre**, sur ordinateur et mobile.
+
+### Installation
+
+Node.js 18 et npm sont nécessaires.
+
+```bash
+git clone https://github.com/dhiakh14/CareerConnect.git
+cd CareerConnect
+npm install
+npm start
+```
+
+Ouvrez ensuite http://localhost:4200.
+
+### État actuel
+
+Le projet est un frontend, sans backend pour le moment. Les offres, les formations et les candidatures d'exemple sont des données de démonstration. Les comptes ne sont pas sécurisés et les données restent dans le navigateur. Les scores, la lecture du CV et les recommandations utilisent des règles simples, pas une IA. Le chat, la reformulation et les retours d'entretien de l'assistant sont des réponses de démonstration.
+
+---
+
+Created by [dhiakh14](https://github.com/dhiakh14)
