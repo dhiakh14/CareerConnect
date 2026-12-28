@@ -1,0 +1,90 @@
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+/* The desert fades into the background. */
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(#000 72%, transparent 98%);
+  mask-image: linear-gradient(#000 72%, transparent 98%);
+}
+
+/* The component places these buttons on the pins, starting from the top left corner. */
+.city {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #dbe3ff;
+}
+
+.city:focus-visible {
+  outline: 2px solid #fff;
+}
+
+.name {
+  position: absolute;
+  top: 50%;
+  left: 30px;
+  padding: 5px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  background: rgba(15, 16, 52, 0.8);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+
+.on-left {
+  right: 30px;
+  left: auto;
+}
+
+.name strong {
+  margin-left: 3px;
+  color: #67e8f9;
+}
+
+.city:hover {
+  z-index: 1;
+}
+
+.city:hover .name {
+  background: #312e81;
+}
+
+.no-offer .name {
+  opacity: 0.55;
+}
+
+.chosen .name {
+  border-color: #fff;
+  background: #fff;
+  color: #312e81;
+  opacity: 1;
+}
+
+.chosen .name strong {
+  color: #6d28d9;
+}
+
+@media (max-width: 600px) {
+
+  .name {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}

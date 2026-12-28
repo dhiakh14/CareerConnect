@@ -1,0 +1,23 @@
+<dialog #dialog [attr.aria-label]="'cv.preview.title' | translate: { name: cv.name }"
+        (click)="onClick($event)" (close)="closed.emit()">
+  <div class="window">
+    <header>
+      <strong>{{ cv.name }}</strong>
+      <div class="tools">
+        <button type="button" [disabled]="step === 0" [attr.aria-label]="'cv.preview.zoomOut' | translate"
+                [title]="'cv.preview.zoomOut' | translate" (click)="step = step - 1">−</button>
+        <button type="button" [disabled]="step === lastStep" [attr.aria-label]="'cv.preview.zoomIn' | translate"
+                [title]="'cv.preview.zoomIn' | translate" (click)="step = step + 1">+</button>
+        <button type="button" class="download" (click)="download.emit()">{{ 'cv.versions.download' | translate }}</button>
+        <button type="button" [attr.aria-label]="'cv.preview.close' | translate"
+                [title]="'cv.preview.close' | translate" (click)="dialog.close()">✕</button>
+      </div>
+    </header>
+
+    <div class="scroll" tabindex="0">
+      <p *ngIf="loading" role="status">{{ 'cv.preview.loading' | translate }}</p>
+      <p *ngIf="error" role="alert">{{ error | translate }}</p>
+      <div #pages class="pages" [style.width.px]="width"></div>
+    </div>
+  </div>
+</dialog>

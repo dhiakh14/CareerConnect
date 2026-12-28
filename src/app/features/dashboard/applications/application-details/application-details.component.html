@@ -1,0 +1,76 @@
+<dialog #dialog [attr.aria-label]="application.job.title" (click)="onClick($event)" (close)="closed.emit()">
+  <div class="window">
+    <header>
+      <span class="logo" aria-hidden="true" [style.background]="application.job.color">{{ application.job.logo }}</span>
+      <div>
+        <h2>{{ application.job.title }}</h2>
+        <p>{{ application.job.company }} · {{ application.job.location }}</p>
+      </div>
+      <button type="button" class="close" [attr.aria-label]="'applications.details.close' | translate" (click)="close()">✕</button>
+    </header>
+
+    <div class="scroll">
+
+      <section>
+        <h3>{{ 'applications.details.status' | translate }}</h3>
+        <div class="choices">
+          <button *ngFor="let item of statuses" type="button" [class.chosen]="item === application.status"
+                  [attr.aria-pressed]="item === application.status" (click)="statusChanged.emit(item)">
+            {{ 'dashboard.status.' + item | translate }}
+          </button>
+        </div>
+        <p class="field-hint">{{ 'applications.details.statusHint' | translate }}</p>
+      </section>
+
+      <section *ngIf="application.status === 'interview'" class="interview">
+        <div class="field">
+          <label for="interview-date">{{ 'applications.details.interview' | translate }}</label>
+          <input id="interview-date" #date type="datetime-local" [value]="application.interviewAt ?? ''"
+                 (change)="changed.emit({ interviewAt: date.value })">
+        </div>
+        <a class="btn btn-primary" routerLink="/dashboard/assistant"
+           [queryParams]="{ tab: 'interview', job: application.job.id }">{{ 'applications.details.practise' | translate }}</a>
+      </section>
+
+      <section>
+        <h3>{{ 'applications.details.history' | translate }}</h3>
+        <ol class="history">
+          <li *ngFor="let event of application.history; let last = last" [class.last]="last">
+            <strong>{{ 'dashboard.status.' + event.status | translate }}</strong>
+            <time [attr.datetime]="event.date">{{ longDate(event.date, language.current) }}</time>
+          </li>
+        </ol>
+      </section>
+
+      <section class="field">
+        <label for="private-notes">{{ 'applications.details.notes' | translate }}</label>
+        <textarea id="private-notes" #notes rows="5" maxlength="2000" [value]="application.privateNotes"
+                  [placeholder]="'applications.details.notesExample' | translate"
+                  (input)="notesSaved = false" (change)="saveNotes(notes.value)"></textarea>
+        <p class="field-hint" role="status">
+          {{ (notesSaved ? 'applications.details.notesSaved' : 'applications.details.notesHint') | translate }}
+        </p>
+      </section>
+
+      <section *ngIf="application.notes">
+        <h3>{{ 'applications.details.message' | translate }}</h3>
+        <p class="message">{{ application.notes }}</p>
+      </section>
+    </div>
+
+    <footer>
+      <ng-container *ngIf="!confirming; else confirm">
+        <a class="quiet" [routerLink]="['/jobs', application.job.id]">{{ 'job.details' | translate }}</a>
+        <a class="quiet" routerLink="/dashboard/assistant" [queryParams]="{ tab: 'analysis', job: application.job.id }">
+          {{ 'applications.details.analyse' | translate }}
+        </a>
+        <button type="button" class="quiet danger" (click)="confirming = true">{{ 'applications.details.remove' | translate }}</button>
+      </ng-container>
+      <ng-template #confirm>
+        <span role="alert">{{ 'applications.details.confirm' | translate }}</span>
+        <button type="button" class="quiet danger" (click)="withdrawn.emit(); close()">{{ 'applications.details.yes' | translate }}</button>
+        <button type="button" class="quiet" (click)="confirming = false">{{ 'cv.versions.cancel' | translate }}</button>
+      </ng-template>
+    </footer>
+  </div>
+</dialog>

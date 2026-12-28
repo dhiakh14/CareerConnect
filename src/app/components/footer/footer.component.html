@@ -1,0 +1,60 @@
+<footer class="footer">
+
+  <div class="container">
+
+    <div class="footer-main">
+
+      <div class="footer-brand-column">
+
+        <a class="brand footer-brand" routerLink="/">
+          <span class="brand-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2.2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </span>
+          <span>Career<span class="brand-accent">Connect</span></span>
+        </a>
+
+        <p>{{ 'footer.description' | translate }}</p>
+
+        <div class="social-links">
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+        </div>
+
+      </div>
+
+      <div class="footer-column">
+        <h4>{{ 'footer.platform' | translate }}</h4>
+        <a routerLink="/jobs">{{ 'nav.jobs' | translate }}</a>
+        <a routerLink="/jobs" [queryParams]="{ category: 'internship' }">{{ 'nav.internships' | translate }}</a>
+        <a routerLink="/" fragment="how-it-works">{{ 'nav.training' | translate }}</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>{{ 'footer.resources' | translate }}</h4>
+        <a routerLink="/" fragment="ai-assistant">{{ 'footer.assistant' | translate }}</a>
+        <a routerLink="/jobs">{{ 'footer.opportunities' | translate }}</a>
+        <a routerLink="/" fragment="how-it-works">{{ 'footer.howItWorks' | translate }}</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>{{ 'footer.about' | translate }}</h4>
+        <a routerLink="/" fragment="testimonials">{{ 'footer.testimonials' | translate }}</a>
+        <a href="mailto:contact@careerconnect.tn">{{ 'footer.contact' | translate }}</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 CareerConnect. {{ 'footer.rights' | translate }}</span>
+      <span>{{ 'footer.madeWith' | translate }} <span class="heart">♥</span> {{ 'footer.madeFor' | translate }}</span>
+    </div>
+
+  </div>
+
+</footer>

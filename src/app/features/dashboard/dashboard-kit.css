@@ -1,0 +1,336 @@
+/* Shared by the applications, assistant, profile and settings pages: hero, fields and badges. */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  overflow: hidden;
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 72% 38%, rgba(124, 58, 237, 0.62), transparent 44%),
+    radial-gradient(circle at 0% 100%, rgba(37, 99, 235, 0.6), transparent 48%),
+    linear-gradient(130deg, #0c1238, #1b1657 55%, #3b1378);
+  color: #fff;
+  box-shadow: 0 26px 60px rgba(49, 46, 129, 0.32);
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 34px 0 30px 34px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 33px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+}
+
+.hero-text > p {
+  margin: 12px 0 0;
+  color: #cdd5fb;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.hero-text .hero-button {
+  margin-top: 22px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.hero-text .hero-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.hero-text .hero-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.hero-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 14px 34px;
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(8, 10, 40, 0.3);
+  color: #fed7aa;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.figures {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(8, 10, 40, 0.3);
+}
+
+.figures > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.figures > :first-child {
+  padding-left: 34px;
+  border-left: none;
+}
+
+.figures strong {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.figures span {
+  color: #cdd5fb;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+/* Fields */
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.field > label,
+.field > .label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field input:not([type='checkbox']),
+.field textarea,
+.field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+}
+
+.field .invalid {
+  border-color: #dc2626 !important;
+}
+
+.field-error {
+  margin: 0;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.field-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.field-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.quiet {
+  padding: 9px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.quiet:hover:not(:disabled) {
+  border-color: #6366f1;
+}
+
+.quiet:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.quiet.danger {
+  color: #b91c1c;
+}
+
+.quiet.danger:hover {
+  border-color: #ef4444;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+}
+
+/* A row of choices, one or several can be active. */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choices button {
+  padding: 10px 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.choices button:hover {
+  border-color: #6366f1;
+}
+
+.choices .chosen {
+  border-color: #6366f1;
+  background: linear-gradient(120deg, rgba(37, 99, 235, 0.13), rgba(147, 51, 234, 0.18));
+}
+
+/* Messages */
+
+.success,
+.error {
+  margin: 0;
+  padding: 12px 15px;
+  border: 1px solid rgba(22, 163, 74, 0.35);
+  border-radius: 12px;
+  background: rgba(22, 163, 74, 0.1);
+  color: #15803d;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.error {
+  border-color: rgba(220, 38, 38, 0.35);
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+}
+
+/* Status of an application */
+
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-applied { background: rgba(37, 99, 235, 0.12); color: #1d4ed8; }
+.status-review { background: rgba(234, 88, 12, 0.13); color: #c2410c; }
+.status-interview { background: rgba(147, 51, 234, 0.13); color: #7e22ce; }
+.status-accepted { background: rgba(22, 163, 74, 0.14); color: #15803d; }
+.status-rejected { background: rgba(220, 38, 38, 0.12); color: #b91c1c; }
+
+:host-context(.dark) .field input,
+:host-context(.dark) .field select { color-scheme: dark; }
+:host-context(.dark) .field-error,
+:host-context(.dark) .error,
+:host-context(.dark) .quiet.danger,
+:host-context(.dark) .status-rejected { color: #fca5a5; }
+:host-context(.dark) .success,
+:host-context(.dark) .status-accepted { color: #86efac; }
+:host-context(.dark) .status-applied { color: #93c5fd; }
+:host-context(.dark) .status-review { color: #fdba74; }
+:host-context(.dark) .status-interview { color: #d8b4fe; }
+
+@media (max-width: 900px) {
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-text {
+    padding: 28px 24px 0;
+  }
+
+  .hero-note {
+    padding: 14px 24px;
+  }
+
+  .figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figures > div,
+  .figures > :first-child {
+    padding: 14px 18px;
+  }
+
+  .figures > :nth-child(3) {
+    border-left: none;
+  }
+
+  .figures > :nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+  }
+}
+
+@media (max-width: 600px) {
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .hero-text {
+    padding: 24px 18px 0;
+  }
+
+  .hero-note {
+    padding: 14px 18px;
+  }
+
+  .field-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,132 @@
+<section class="panel">
+  <div class="panel-header">
+    <h2>{{ 'cv.improve.title' | translate }}</h2>
+    <strong class="percent">{{ score }}%</strong>
+  </div>
+  <p class="panel-hint">{{ 'cv.improve.hint' | translate: { name: cv.name } }}</p>
+  <div class="meter" aria-hidden="true"><span [style.width.%]="score"></span></div>
+
+  <div class="workspace">
+    <div class="points">
+      <div class="point" *ngFor="let point of points" [class.ticked]="isTicked(point)">
+        <label class="tick">
+          <input type="checkbox" [checked]="isTicked(point)" (change)="toggle(point)">
+          <span>
+            {{ 'dashboard.cvCheck.' + point | translate }}
+            <small *ngIf="status[point] as state" [class.ok]="state.ok">
+              {{ 'cv.improve.status.' + state.key | translate: state.values }}
+            </small>
+          </span>
+        </label>
+
+        <div class="form" *ngIf="isTicked(point)" [ngSwitch]="point">
+
+          <p *ngSwitchCase="'page'">{{ 'cv.improve.page' | translate }}</p>
+
+          <ng-container *ngSwitchCase="'jobTitle'">
+            <label for="improve-title">{{ 'cv.improve.jobTitle' | translate }}</label>
+            <input id="improve-title" type="text" maxlength="110" [placeholder]="'cv.improve.jobTitleExample' | translate"
+                   [(ngModel)]="answers.jobTitle" (ngModelChange)="refresh()">
+          </ng-container>
+
+          <ng-container *ngSwitchCase="'verbs'">
+            <p>{{ (verbLines.length > 0 ? 'cv.improve.verbs' : 'cv.improve.verbsNone') | translate }}</p>
+            <div class="lines" *ngIf="verbLines.length > 0">
+              <div class="verb-line" *ngFor="let line of verbLines; trackBy: trackById" [class.ok]="hasVerb(line)">
+                <textarea rows="3" [attr.aria-label]="'cv.improve.line' | translate"
+                          [(ngModel)]="line.text" (ngModelChange)="refresh()"></textarea>
+                <div>
+                  <select #verb [attr.aria-label]="'cv.improve.addVerb' | translate" (change)="addVerb(line, verb)">
+                    <option value="">{{ 'cv.improve.addVerb' | translate }}</option>
+                    <option *ngFor="let item of verbs" [value]="item">{{ item }}</option>
+                  </select>
+                  <button type="button" class="quiet" *ngIf="isChanged(line)" (click)="restore(line)">
+                    {{ 'cv.improve.restore' | translate }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="'results'">
+            <ng-container *ngIf="resultLines.length > 0; else noLine">
+              <label for="improve-line">{{ 'cv.improve.resultLine' | translate }}</label>
+              <select id="improve-line" [(ngModel)]="answers.resultLineId" (ngModelChange)="refresh()">
+                <option *ngFor="let line of resultLines" [ngValue]="line.id">{{ line.text | slice: 0:80 }}…</option>
+              </select>
+              <label for="improve-result">{{ 'cv.improve.result' | translate }}</label>
+              <input id="improve-result" type="text" maxlength="120" [placeholder]="'cv.improve.resultExample' | translate"
+                     [(ngModel)]="answers.result" (ngModelChange)="refresh()">
+              <p>{{ 'cv.improve.resultHint' | translate }}</p>
+            </ng-container>
+            <ng-template #noLine><p>{{ 'cv.improve.noLine' | translate }}</p></ng-template>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="'links'">
+            <ng-container *ngFor="let field of linkFields">
+              <label [for]="'improve-' + field">{{ 'cv.improve.' + field | translate }}</label>
+              <input type="text" inputmode="url" autocomplete="off" [id]="'improve-' + field" [placeholder]="linkExamples[field]"
+                     [attr.aria-invalid]="isWrongLink(answers.links[field])"
+                     [(ngModel)]="answers.links[field]" (ngModelChange)="refresh()">
+              <p class="wrong" *ngIf="isWrongLink(answers.links[field])">{{ 'cv.improve.wrongLink' | translate }}</p>
+            </ng-container>
+          </ng-container>
+
+          <ng-container *ngSwitchCase="'languages'">
+            <p>{{ 'cv.improve.languages' | translate }}</p>
+            <datalist id="improve-levels"><option *ngFor="let level of levels" [value]="level"></option></datalist>
+            <div class="language" *ngFor="let language of answers.languages; let i = index; trackBy: trackByIndex">
+              <input type="text" maxlength="30" [attr.aria-label]="'cv.improve.languageName' | translate"
+                     [placeholder]="'cv.improve.languageName' | translate"
+                     [(ngModel)]="language.name" (ngModelChange)="refresh()">
+              <input type="text" maxlength="40" list="improve-levels" autocomplete="off"
+                     [attr.aria-label]="'cv.improve.level' | translate" [placeholder]="'cv.improve.level' | translate"
+                     [(ngModel)]="language.level" (ngModelChange)="refresh()">
+              <button type="button" class="remove" [attr.aria-label]="('cv.improve.remove' | translate) + ' ' + language.name"
+                      (click)="removeLanguage(i)">×</button>
+            </div>
+            <button type="button" class="quiet" (click)="addLanguage()">+ {{ 'cv.improve.addLanguage' | translate }}</button>
+          </ng-container>
+        </div>
+      </div>
+
+      <details class="content">
+        <summary>{{ 'cv.improve.content' | translate }}</summary>
+        <p>{{ 'cv.improve.contentHint' | translate }}</p>
+        <label for="improve-name">{{ 'cv.improve.name' | translate }}</label>
+        <input id="improve-name" type="text" [(ngModel)]="draft.name" (ngModelChange)="refresh()">
+        <label for="improve-contacts">{{ 'cv.improve.contacts' | translate }}</label>
+        <textarea id="improve-contacts" #contacts rows="2" [value]="draft.contacts.join(' | ')" (change)="setContacts(contacts.value)"></textarea>
+
+        <fieldset *ngFor="let section of draft.sections">
+          <legend>{{ section.title }}</legend>
+          <div class="edit-line" *ngFor="let line of section.lines; trackBy: trackById" [class.entry]="line.kind === 'entry'">
+            <textarea [rows]="line.text.length > 60 ? 3 : 1" [attr.aria-label]="'cv.improve.line' | translate"
+                      [(ngModel)]="line.text" (ngModelChange)="refresh()"></textarea>
+            <button type="button" class="remove" [title]="'cv.improve.removeLine' | translate"
+                    [attr.aria-label]="'cv.improve.removeLine' | translate" (click)="removeLine(section, line)">×</button>
+          </div>
+        </fieldset>
+      </details>
+    </div>
+
+    <div class="result">
+      <div class="paper" [class.building]="building">
+        <p *ngIf="!built && !failed" role="status">{{ 'cv.improve.building' | translate }}</p>
+        <p *ngIf="failed" role="alert">{{ 'cv.improve.failed' | translate }}</p>
+        <div #preview class="pages" role="img" [attr.aria-label]="'cv.improve.preview' | translate"></div>
+      </div>
+
+      <p class="todo" role="status" *ngIf="incomplete > 0">{{ 'cv.improve.incomplete' | translate: { count: incomplete } }}</p>
+      <p class="todo" *ngIf="built?.lostLetters as letters">{{ 'cv.improve.lost' | translate: { letters: letters } }}</p>
+
+      <button type="button" class="btn btn-primary" [disabled]="!built || building" (click)="download()">
+        {{ 'cv.improve.download' | translate }}
+      </button>
+      <button type="button" class="btn btn-outline" [disabled]="!built || building || !canSave" (click)="save()">
+        {{ (canSave ? 'cv.improve.save' : 'cv.improve.full') | translate }}
+      </button>
+      <p class="layout-note">{{ 'cv.improve.layout' | translate }}</p>
+    </div>
+  </div>
+</section>

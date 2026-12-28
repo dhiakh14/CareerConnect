@@ -1,0 +1,22 @@
+<header>
+  <h1 class="page-title">{{ 'dashboard.menu.saved' | translate }}</h1>
+  <p class="page-text">{{ 'dashboard.saved.intro' | translate }}</p>
+</header>
+
+<div class="jobs" *ngIf="matches.length > 0; else empty">
+  <app-job-card
+    *ngFor="let match of matches"
+    [job]="match.job"
+    [score]="auth.user?.skills?.length ? match.score : null"
+    [saved]="true"
+    (saveToggled)="remove(match.job)">
+  </app-job-card>
+</div>
+
+<ng-template #empty>
+  <section class="panel empty">
+    <span class="empty-icon" aria-hidden="true">♥</span>
+    <p class="page-text">{{ 'dashboard.saved.empty' | translate }}</p>
+    <a class="btn btn-primary" routerLink="/jobs">{{ 'dashboard.menu.findJobs' | translate }}</a>
+  </section>
+</ng-template>

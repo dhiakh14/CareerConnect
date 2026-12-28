@@ -1,0 +1,174 @@
+<div class="page">
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>
+        {{ 'jobs.title' | translate }}
+        <span class="accent">{{ 'jobs.titleAccent' | translate }}</span>
+      </h1>
+      <p>{{ 'jobs.intro' | translate }}</p>
+
+      <div class="categories" role="group" [attr.aria-label]="'jobs.categories.label' | translate">
+        <button *ngFor="let category of categories" type="button"
+                [class.chosen]="category === filters.category"
+                [attr.aria-pressed]="category === filters.category"
+                (click)="setCategory(category)">
+          {{ 'jobs.categories.' + category | translate }}
+        </button>
+      </div>
+    </div>
+
+    <app-jobs-map
+      [counts]="cityCounts"
+      [selected]="filters.location"
+      (selectedChange)="update({ location: $event })">
+    </app-jobs-map>
+
+    <app-search-bar
+      [term]="filters.term"
+      (termChange)="update({ term: $event })"
+      [location]="filters.location"
+      (locationChange)="update({ location: $event })"
+      (submitted)="scrollToResults()">
+    </app-search-bar>
+  </section>
+
+  <section class="invitation" *ngIf="!hasSkills">
+    <span class="empty-icon" aria-hidden="true">✦</span>
+    <div>
+      <strong>{{ (auth.user ? 'jobs.noSkills' : 'jobs.guest') | translate }}</strong>
+      <p>{{ (auth.user ? 'jobs.noSkillsText' : 'jobs.guestText') | translate }}</p>
+    </div>
+    <a class="btn btn-primary" [routerLink]="auth.user ? '/dashboard' : '/register'">
+      {{ (auth.user ? 'jobs.noSkillsButton' : 'jobs.guestButton') | translate }}
+    </a>
+  </section>
+
+  <div class="columns" id="results">
+
+    <aside>
+      <button type="button" class="btn btn-outline open-filters" aria-controls="job-filters"
+              [attr.aria-expanded]="filtersOpen" (click)="filtersOpen = !filtersOpen">
+        {{ (filtersOpen ? 'jobs.filters.hide' : 'jobs.filters.show') | translate }}
+        <span class="number" *ngIf="activeOptions.length > 0">{{ activeOptions.length }}</span>
+      </button>
+
+      <div class="panel filters" id="job-filters" [class.open]="filtersOpen">
+        <div class="filters-top">
+          <h2>{{ 'jobs.filters.title' | translate }}</h2>
+          <button type="button" class="link" *ngIf="hasFilters" (click)="reset()">
+            {{ 'jobs.filters.reset' | translate }}
+          </button>
+        </div>
+
+        <fieldset *ngFor="let group of groups">
+          <legend>{{ group.label | translate }}</legend>
+          <label *ngFor="let option of group.options" [class.none]="!optionCounts[option]">
+            <input type="checkbox" [checked]="isChecked(group.key, option)" (change)="toggle(group.key, option)">
+            <span>{{ group.texts + option | translate }}</span>
+            <small>{{ optionCounts[option] }}</small>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend id="salary-label">{{ 'jobs.filters.salary' | translate }}</legend>
+          <output>
+            {{ filters.minSalary
+                ? ('jobs.filters.fromSalary' | translate: { amount: filters.minSalary })
+                : ('jobs.filters.anySalary' | translate) }}
+          </output>
+          <input type="range" min="0" step="100" [max]="maxSalary" aria-labelledby="salary-label"
+                 [style.--filled]="(filters.minSalary / maxSalary) * 100 + '%'"
+                 [ngModel]="filters.minSalary" (ngModelChange)="update({ minSalary: $event })">
+          <p>{{ 'jobs.filters.salaryHint' | translate }}</p>
+        </fieldset>
+      </div>
+    </aside>
+
+    <section class="results">
+      <div class="results-top">
+        <h2 aria-live="polite">
+          {{ (matches.length === 1 ? 'jobs.count.one' : 'jobs.count.many') | translate: { count: matches.length } }}
+        </h2>
+        <span class="demo">{{ 'dashboard.demo' | translate }}</span>
+        <label class="sort">
+          {{ 'jobs.sort.label' | translate }}
+          <select [ngModel]="sort" (ngModelChange)="setSort($event)">
+            <option *ngFor="let item of sorts" [value]="item">{{ 'jobs.sort.' + item | translate }}</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="active-filters" *ngIf="activeOptions.length > 0">
+        <button *ngFor="let item of activeOptions" type="button"
+                [title]="'jobs.filters.remove' | translate"
+                (click)="toggle(item.key, item.option)">
+          {{ item.text | translate }} <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <article class="offer" *ngFor="let match of shownMatches; trackBy: trackByJob">
+        <span class="logo" aria-hidden="true" [style.background]="match.job.color">{{ match.job.logo }}</span>
+
+        <div class="offer-text">
+          <p class="company">
+            {{ match.job.company }} · {{ match.job.location }}
+            <span class="new" *ngIf="isNew(match.job)">{{ 'jobs.new' | translate }}</span>
+          </p>
+          <h3><a [routerLink]="['/jobs', match.job.id]">{{ match.job.title }}</a></h3>
+
+          <p class="facts">
+            <span class="type" [class.job-type]="match.job.type === 'cdi' || match.job.type === 'cdd'">
+              {{ 'job.types.' + match.job.type | translate }}
+            </span>
+            <span>{{ 'job.modes.' + match.job.mode | translate }}</span>
+            <span>{{ 'job.levels.' + match.job.level | translate }}</span>
+            <span *ngIf="match.job.salary as salary">{{ 'job.salaryRange' | translate: salary }}</span>
+          </p>
+
+          <div class="chips">
+            <span class="chip" *ngFor="let tag of match.job.tags"
+                  [class.owned]="hasSkills && match.owned.includes(tag)"
+                  [class.missing]="hasSkills && match.missing.includes(tag)"
+                  [class.neutral]="!hasSkills">{{ tag }}</span>
+          </div>
+
+          <p class="dates">
+            {{ 'jobs.details.posted' | translate: { when: timeAgo(match.job.postedAt, language.current) } }}
+            <span *ngIf="match.job.deadline as deadline" [class.urgent]="isUrgent(deadline)">
+              {{ 'jobs.deadline' | translate: { when: timeAgo(deadline, language.current) } }}
+            </span>
+          </p>
+        </div>
+
+        <div class="offer-side">
+          <button type="button" class="heart"
+                  [class.saved]="jobService.isSaved(match.job)"
+                  [attr.aria-pressed]="jobService.isSaved(match.job)"
+                  [attr.aria-label]="('job.save' | translate) + ' : ' + match.job.title"
+                  [title]="(jobService.isSaved(match.job) ? 'job.unsave' : 'job.save') | translate"
+                  (click)="jobService.toggleSaved(match.job)">
+            {{ jobService.isSaved(match.job) ? '♥' : '♡' }}
+          </button>
+          <app-score-ring *ngIf="hasSkills" [score]="match.score" [title]="'job.match' | translate"></app-score-ring>
+        </div>
+      </article>
+
+      <div class="more" *ngIf="shownMatches.length < matches.length">
+        <p>{{ 'jobs.shown' | translate: { shown: shownMatches.length, total: matches.length } }}</p>
+        <button type="button" class="btn btn-outline" (click)="showMore()">
+          {{ 'jobs.more' | translate }}
+        </button>
+      </div>
+
+      <div class="panel empty" *ngIf="matches.length === 0">
+        <span class="empty-icon" aria-hidden="true">⌕</span>
+        <h3>{{ 'jobs.empty' | translate }}</h3>
+        <p class="page-text">{{ 'jobs.emptyText' | translate }}</p>
+        <button type="button" class="btn btn-primary" (click)="reset()">{{ 'jobs.filters.reset' | translate }}</button>
+      </div>
+    </section>
+
+  </div>
+
+</div>

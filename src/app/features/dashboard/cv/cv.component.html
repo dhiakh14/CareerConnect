@@ -1,0 +1,150 @@
+<ng-container *ngIf="auth.user as user">
+
+  <section class="hero" [class.dragging]="dragging"
+           (dragover)="onDrag($event, true)" (dragleave)="onDrag($event, false)" (drop)="onDrop($event)">
+    <div class="hero-text">
+      <h1>{{ 'cv.title' | translate }}</h1>
+      <p>{{ 'cv.intro' | translate }}</p>
+
+      <label class="dropzone" *ngIf="!isFull; else full" [class.busy]="busy">
+        <input #upload type="file" accept=".pdf,application/pdf" class="hidden-input" [disabled]="busy" (change)="onFile(upload)">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 15v4h14v-4"/>
+        </svg>
+        <span *ngIf="busy; else invitation">{{ 'cv.reading' | translate }}</span>
+        <ng-template #invitation>
+          <span>
+            <strong>{{ 'cv.drop' | translate }}</strong>
+            <span class="choose">{{ 'cv.choose' | translate }}</span>
+            <small>{{ 'cv.rules' | translate: { size: maxSize } }}</small>
+          </span>
+        </ng-template>
+      </label>
+      <ng-template #full>
+        <p class="full">{{ 'cv.full' | translate: { max: maxCount } }}</p>
+      </ng-template>
+
+      <p class="error" role="alert" *ngIf="error">{{ error | translate: { size: maxSize } }}</p>
+      <p class="success" role="status" *ngIf="message">✓ {{ message | translate }}</p>
+    </div>
+
+    <div class="stage" *ngIf="loaded">
+      <app-cv-stage [cvs]="cvs" [selectedId]="chosen?.id" (selected)="choose($event)"></app-cv-stage>
+      <div class="caption" *ngIf="chosen as cv">
+        <strong>{{ cv.name }}</strong>
+        <button type="button" (click)="previewed = cv">{{ 'cv.versions.preview' | translate }}</button>
+      </div>
+    </div>
+
+    <div class="figures" *ngIf="cvs.length > 0">
+      <div>
+        <strong>{{ cvs.length }}<small>/{{ maxCount }}</small></strong>
+        <span>{{ 'cv.figures.versions' | translate }}</span>
+      </div>
+      <div>
+        <strong>{{ score(user) }}<small>%</small></strong>
+        <span>{{ 'cv.figures.checklist' | translate }}</span>
+      </div>
+      <div *ngIf="content as found">
+        <strong>{{ found.found.length }}<small>/{{ user.skills.length }}</small></strong>
+        <span>{{ 'cv.figures.skills' | translate }}</span>
+      </div>
+    </div>
+
+    <p class="storage">{{ 'cv.storage' | translate }}</p>
+  </section>
+
+  <section class="panel" *ngIf="cvs.length > 0">
+    <div class="panel-header">
+      <h2>{{ 'cv.versions.title' | translate }}</h2>
+    </div>
+    <p class="panel-hint">{{ 'cv.versions.hint' | translate }}</p>
+
+    <input #replacement type="file" accept=".pdf,application/pdf" hidden (change)="onReplacement(replacement)">
+
+    <ul class="versions">
+      <li *ngFor="let cv of cvs; trackBy: trackById" [class.chosen]="cv.id === chosen?.id">
+        <button type="button" class="thumbnail" [attr.aria-pressed]="cv.id === chosen?.id"
+                [attr.aria-label]="'cv.versions.select' | translate: { name: cv.name }" (click)="choose(cv.id)">
+          <img [src]="cv.thumbnail" alt="">
+        </button>
+
+        <div class="version">
+          <div class="name">
+            <input #name type="text" maxlength="60" [value]="cv.name" [size]="cv.name.length + 1"
+                   [attr.aria-label]="'cv.versions.name' | translate"
+                   (change)="rename(cv, name)" (keydown.enter)="name.blur()">
+            <span class="main-badge" *ngIf="cv.isMain">{{ 'cv.versions.main' | translate }}</span>
+          </div>
+          <span class="file">{{ cv.fileName }}</span>
+          <span class="facts">
+            <span>{{ size(cv.sizeInBytes) }}</span>
+            <span>{{ 'cv.versions.pages' | translate: { count: cv.pages } }}</span>
+            <span>{{ 'cv.versions.added' | translate: { date: longDate(cv.uploadedAt, language.current) } }}</span>
+          </span>
+
+          <div class="actions" *ngIf="deleting !== cv; else confirm">
+            <button type="button" (click)="previewed = cv">{{ 'cv.versions.preview' | translate }}</button>
+            <button type="button" (click)="download(cv)">{{ 'cv.versions.download' | translate }}</button>
+            <button type="button" [disabled]="busy" (click)="askReplacement(cv, replacement)">{{ 'cv.versions.replace' | translate }}</button>
+            <button type="button" *ngIf="!cv.isMain" [disabled]="busy" (click)="setMain(cv)">{{ 'cv.versions.setMain' | translate }}</button>
+            <button type="button" class="delete" [disabled]="busy" (click)="deleting = cv">{{ 'cv.versions.delete' | translate }}</button>
+          </div>
+          <ng-template #confirm>
+            <div class="actions" role="alert">
+              <span>{{ 'cv.versions.confirm' | translate }}</span>
+              <button type="button" class="delete" (click)="remove(cv)">{{ 'cv.versions.yes' | translate }}</button>
+              <button type="button" (click)="deleting = undefined">{{ 'cv.versions.cancel' | translate }}</button>
+            </div>
+          </ng-template>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <div class="two-columns" [class.single]="!draft" *ngIf="chosen && content as found">
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>{{ 'cv.content.title' | translate }}</h2>
+      </div>
+      <p class="panel-hint">{{ 'cv.content.hint' | translate: { name: chosen.name } }}</p>
+
+      <ul class="checks">
+        <li [class.ok]="found.readable">
+          <div>
+            <strong>{{ 'cv.content.text' | translate }}</strong>
+            <span>{{ (found.readable ? 'cv.content.textYes' : 'cv.content.textNo') | translate }}</span>
+          </div>
+        </li>
+        <ng-container *ngIf="found.readable">
+          <li [class.ok]="found.email">
+            <div>
+              <strong>{{ 'cv.content.email' | translate }}</strong>
+              <span>{{ found.email || ('cv.content.emailNo' | translate) }}</span>
+            </div>
+          </li>
+          <li [class.ok]="found.phone">
+            <div>
+              <strong>{{ 'cv.content.phone' | translate }}</strong>
+              <span>{{ found.phone || ('cv.content.phoneNo' | translate) }}</span>
+            </div>
+          </li>
+        </ng-container>
+      </ul>
+
+      <a class="btn btn-primary to-assistant" routerLink="/dashboard/assistant" *ngIf="found.readable"
+         [queryParams]="{ tab: 'analysis', cv: chosen.id }">{{ 'assistant.links.analyse' | translate }}</a>
+    </section>
+
+    <app-cv-skills *ngIf="draft" [groups]="skillGroups" [owned]="user.skills" [absent]="found.absent"
+                   (added)="addSkills($event)"></app-cv-skills>
+  </div>
+
+  <app-cv-improver *ngIf="chosen && draft" [user]="user" [cv]="chosen" [source]="draft" [canSave]="!isFull && !busy"
+                   (changed)="updateUser($event)" (saved)="addImproved($event)"></app-cv-improver>
+
+  <app-cv-preview *ngIf="previewed as cv" [cv]="cv" (closed)="previewed = undefined" (download)="download(cv)"></app-cv-preview>
+
+</ng-container>

@@ -1,0 +1,986 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "jobs": "Offres d’emploi",
+    "internships": "Stages",
+    "training": "Formations",
+    "login": "Connexion",
+    "register": "Créer un compte",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "changeLanguage": "Switch to English",
+    "changeTheme": "Changer de thème",
+    "hello": "Bonjour {{name}}",
+    "logout": "Déconnexion",
+    "dashboard": "Tableau de bord"
+  },
+  "search": {
+    "term": "Métier, compétence ou entreprise...",
+    "location": "Ville ou région",
+    "button": "Rechercher"
+  },
+  "home": {
+    "badge": "Votre avenir professionnel commence ici",
+    "heroTitle1": "Le talent mérite",
+    "heroTitle2": "la bonne opportunité.",
+    "heroDescription": "Découvrez des offres adaptées à vos compétences, développez votre potentiel et construisez une carrière qui vous ressemble.",
+    "explore": "Explorer les opportunités",
+    "companies": "Ils recrutent les talents de demain",
+    "jobsStat": "Opportunités disponibles",
+    "companiesStat": "Entreprises partenaires",
+    "talentsStat": "Jeunes talents",
+    "successStat": "Profils accompagnés",
+    "featuredLabel": "OPPORTUNITÉS SÉLECTIONNÉES",
+    "featuredTitle": "Trouvez votre prochaine opportunité",
+    "featuredDescription": "Des offres sélectionnées pour vous aider à franchir la prochaine étape de votre carrière.",
+    "viewAll": "Voir toutes les offres",
+    "all": "Tout",
+    "fulltime": "Emplois",
+    "internship": "Stages",
+    "remote": "Télétravail",
+    "aiBadge": "PROPULSÉ PAR L’IA",
+    "aiTitle": "Votre carrière mérite un accompagnement intelligent.",
+    "aiDescription": "Notre assistant intelligent analyse votre profil, identifie vos compétences et vous accompagne vers les opportunités qui correspondent à votre potentiel.",
+    "aiFeature1": "Analyse intelligente de votre CV",
+    "aiFeature2": "Recommandations personnalisées",
+    "aiFeature3": "Identification des compétences à développer",
+    "aiButton": "Découvrir l’assistant IA",
+    "processLabel": "SIMPLE ET EFFICACE",
+    "processTitle": "Votre avenir en 3 étapes",
+    "processDescription": "Quelques étapes pour transformer vos ambitions en opportunités concrètes.",
+    "step1Title": "Créez votre profil",
+    "step1Description": "Présentez vos compétences, votre parcours et vos ambitions professionnelles.",
+    "step2Title": "Découvrez les opportunités",
+    "step2Description": "Explorez les offres et formations qui correspondent à votre profil.",
+    "step3Title": "Construisez votre avenir",
+    "step3Description": "Postulez, préparez vos entretiens et faites évoluer votre carrière.",
+    "testimonialLabel": "ILS NOUS FONT CONFIANCE",
+    "testimonialTitle": "Les talents parlent de leur expérience",
+    "ctaTitle": "La prochaine opportunité pourrait être la vôtre.",
+    "ctaDescription": "Créez votre profil gratuitement et commencez à explorer votre avenir professionnel.",
+    "ctaButton": "Commencer gratuitement",
+    "noResults": "Aucune offre ne correspond à votre recherche."
+  },
+  "job": {
+    "details": "Voir l’offre",
+    "match": "Compatibilité",
+    "save": "Enregistrer l’offre",
+    "unsave": "Retirer des offres enregistrées",
+    "types": {
+      "pfe": "Stage PFE",
+      "summer": "Stage d’été",
+      "apprenticeship": "Alternance",
+      "cdi": "CDI",
+      "cdd": "CDD"
+    },
+    "levels": {
+      "student": "Étudiant",
+      "junior": "Premier emploi",
+      "experienced": "2 ans et plus"
+    },
+    "modes": {
+      "onsite": "Sur place",
+      "hybrid": "Hybride",
+      "remote": "À distance"
+    },
+    "salaryRange": "{{min}} à {{max}} TND / mois",
+    "salaryHidden": "Salaire non indiqué"
+  },
+  "jobs": {
+    "title": "Trouvez le stage ou l’emploi",
+    "titleAccent": "qui vous ressemble.",
+    "intro": "Choisissez une ville sur la carte ou décrivez ce que vous cherchez.",
+    "categories": {
+      "label": "Type d’opportunité",
+      "all": "Tout",
+      "internship": "Stages",
+      "fulltime": "Emplois"
+    },
+    "map": {
+      "label": "Offres par ville",
+      "offers": "{{city}}, offres : {{count}}"
+    },
+    "filters": {
+      "title": "Filtres",
+      "show": "Afficher les filtres",
+      "hide": "Masquer les filtres",
+      "reset": "Tout effacer",
+      "remove": "Retirer le filtre",
+      "type": "Type de contrat",
+      "level": "Expérience",
+      "mode": "Mode de travail",
+      "salary": "Rémunération minimale",
+      "anySalary": "Toutes les offres",
+      "fromSalary": "Dès {{amount}} TND / mois",
+      "salaryHint": "Les offres sans rémunération indiquée sont alors masquées."
+    },
+    "sort": {
+      "label": "Trier par",
+      "match": "Compatibilité",
+      "recent": "Plus récentes",
+      "deadline": "Date limite proche",
+      "salary": "Rémunération"
+    },
+    "count": {
+      "one": "1 offre trouvée",
+      "many": "{{count}} offres trouvées"
+    },
+    "more": "Voir plus d’offres",
+    "shown": "{{shown}} offres affichées sur {{total}}",
+    "empty": "Aucune offre ne correspond à ces filtres.",
+    "emptyText": "Essayez une autre ville ou retirez un filtre.",
+    "new": "Nouveau",
+    "deadline": "Date limite {{when}}",
+    "closed": "Candidatures closes",
+    "guest": "Quelles offres vous correspondent ?",
+    "guestText": "Créez votre profil et ajoutez vos compétences : chaque offre affichera votre compatibilité.",
+    "guestButton": "Créer mon profil",
+    "noSkills": "Ajoutez vos compétences",
+    "noSkillsText": "Chaque offre affichera alors votre compatibilité et les offres seront triées pour vous.",
+    "noSkillsButton": "Ajouter mes compétences",
+    "details": {
+      "back": "Toutes les offres",
+      "demoNote": "Offre de démonstration : elle n’est pas réelle et l’entreprise ne l’a pas publiée.",
+      "copy": "Copier le lien",
+      "copied": "Lien copié",
+      "posted": "Publiée {{when}}",
+      "facts": {
+        "type": "Contrat",
+        "level": "Expérience",
+        "mode": "Mode de travail",
+        "salary": "Rémunération",
+        "deadline": "Date limite"
+      },
+      "noDeadline": "Non précisée",
+      "about": "Le poste",
+      "responsibilities": "Vos missions",
+      "qualifications": "Profil recherché",
+      "skills": "Vos compétences face à cette offre",
+      "skillsHint": "Le score compare vos compétences et leur niveau à celles de l’offre. C’est un calcul simple, pas encore une IA.",
+      "skillsGuest": "Compétences demandées",
+      "haveIt": "Je l’ai déjà",
+      "addHint": "À acquérir",
+      "train": "Formation d’environ {{hours}} heures",
+      "prepare": "Me former et préparer l’entretien",
+      "scoreTitle": {
+        "high": "Très bonne compatibilité",
+        "medium": "Vous êtes sur la bonne voie",
+        "low": "Une piste à préparer"
+      },
+      "scoreText": "Compétences acquises : {{owned}} sur {{total}}",
+      "seeScore": "Découvrez votre compatibilité",
+      "seeScoreText": "Créez votre profil pour comparer vos compétences à cette offre.",
+      "addSkills": "Ajoutez vos compétences pour voir votre score.",
+      "similar": "Offres similaires",
+      "notFound": "Cette offre n’existe pas ou n’est plus disponible.",
+      "apply": {
+        "title": "Cette offre vous intéresse ?",
+        "button": "Postuler",
+        "guest": "Connectez-vous pour postuler et suivre votre candidature.",
+        "login": "Se connecter",
+        "register": "Créer un compte",
+        "message": "Votre message (facultatif)",
+        "messageExample": "Pourquoi cette offre vous intéresse-t-elle ?",
+        "send": "Enregistrer ma candidature",
+        "cancel": "Annuler",
+        "demo": "Mode démo : rien n’est envoyé à l’entreprise. La candidature reste dans ce navigateur.",
+        "done": "Candidature enregistrée",
+        "doneText": "Le {{date}}. Suivez-la dans « Mes candidatures ».",
+        "dashboard": "Suivre ma candidature",
+        "withdraw": "Retirer ma candidature",
+        "checklist": "Avant de postuler",
+        "check1": "Mon CV est à jour",
+        "check2": "Mes compétences sont dans mon profil",
+        "check3": "J’ai préparé ma présentation"
+      }
+    }
+  },
+  "footer": {
+    "description": "La plateforme intelligente qui connecte les jeunes talents tunisiens aux opportunités de demain.",
+    "platform": "Plateforme",
+    "resources": "Ressources",
+    "about": "À propos",
+    "contact": "Contact",
+    "rights": "Tous droits réservés.",
+    "assistant": "Assistant IA",
+    "opportunities": "Opportunités",
+    "howItWorks": "Comment ça marche",
+    "testimonials": "Témoignages",
+    "madeWith": "Conçu avec",
+    "madeFor": "pour les talents tunisiens."
+  },
+  "auth": {
+    "loading": "Veuillez patienter...",
+    "demoNote": "Mode démo : le mot de passe n’est ni vérifié ni enregistré. N’utilisez pas un vrai mot de passe.",
+    "fields": {
+      "firstName": "Prénom",
+      "lastName": "Nom",
+      "email": "Adresse e-mail",
+      "password": "Mot de passe",
+      "confirmPassword": "Confirmer le mot de passe",
+      "remember": "Se souvenir de moi",
+      "terms": "J’accepte les conditions d’utilisation"
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "email": "Saisissez une adresse e-mail valide.",
+      "passwordLength": "Utilisez au moins 8 caractères.",
+      "mismatch": "Les deux mots de passe sont différents.",
+      "terms": "Vous devez accepter les conditions d’utilisation.",
+      "unknownAccount": "Aucun compte de démonstration n’utilise cette adresse. Créez d’abord un compte.",
+      "emailTaken": "Un compte utilise déjà cette adresse e-mail."
+    },
+    "login": {
+      "title": "Bon retour parmi nous",
+      "subtitle": "Connectez-vous pour continuer votre recherche.",
+      "submit": "Se connecter",
+      "forgot": "Mot de passe oublié ?",
+      "noAccount": "Pas encore de compte ?",
+      "toRegister": "Créer un compte"
+    },
+    "register": {
+      "title": "Créez votre compte",
+      "subtitle": "Quelques informations suffisent pour commencer.",
+      "submit": "Créer mon compte",
+      "hasAccount": "Vous avez déjà un compte ?",
+      "toLogin": "Se connecter"
+    },
+    "forgot": {
+      "title": "Mot de passe oublié ?",
+      "subtitle": "Saisissez votre adresse e-mail pour recevoir un lien de réinitialisation.",
+      "submit": "Envoyer le lien",
+      "sentTitle": "Demande enregistrée",
+      "sentText": "Mode démo : aucun e-mail n’est envoyé. Avec un vrai serveur, vous recevriez un lien si un compte utilise cette adresse.",
+      "back": "Retour à la connexion"
+    }
+  },
+  "dashboard": {
+    "demo": "Données de démonstration",
+    "menu": {
+      "label": "Menu du tableau de bord",
+      "overview": "Vue d’ensemble",
+      "findJobs": "Trouver un emploi",
+      "applications": "Mes candidatures",
+      "cv": "Mon CV",
+      "assistant": "Assistant carrière IA",
+      "saved": "Offres enregistrées",
+      "profile": "Profil",
+      "settings": "Paramètres",
+      "training": "Formations",
+      "interview": "Préparer un entretien"
+    },
+    "overview": {
+      "welcome": "Bonjour {{name}}, construisons votre avenir",
+      "intro": "Plus une offre est proche de vous, plus elle correspond à vos compétences.",
+      "introEmpty": "Ajoutez vos premières compétences ci-dessous : les offres se rapprocheront de vous.",
+      "goal": "Je recherche",
+      "goals": {
+        "all": "Tout",
+        "internship": "Un stage",
+        "fulltime": "Un emploi"
+      },
+      "missing": "Compétences à acquérir : {{count}}",
+      "nothingMissing": "Vous avez toutes les compétences demandées.",
+      "jobs": "Emplois",
+      "internships": "Stages",
+      "yourSkills": "Vos compétences",
+      "completion": "Profil complété",
+      "saved": "Offres enregistrées",
+      "applications": "Candidatures",
+      "interviews": "Entretiens",
+      "recommended": "Offres recommandées",
+      "showAll": "Voir les {{count}} offres",
+      "scoreRule": "Le score compare vos compétences et leur niveau à celles de l’offre. C’est un calcul simple, pas encore une IA. Choisissez une offre pour vous y préparer.",
+      "recent": "Candidatures récentes",
+      "seeAll": "Tout voir"
+    },
+    "status": {
+      "applied": "Envoyée",
+      "review": "En cours d’étude",
+      "interview": "Entretien",
+      "accepted": "Acceptée",
+      "rejected": "Refusée"
+    },
+    "saved": {
+      "intro": "Les offres que vous avez marquées d’un cœur.",
+      "empty": "Vous n’avez pas encore enregistré d’offre. Cliquez sur le cœur d’une offre pour la retrouver ici."
+    },
+    "skills": {
+      "title": "Mes compétences",
+      "hint": "Chaque compétence met à jour vos offres, vos formations et vos questions d’entretien.",
+      "placeholder": "Ajouter une compétence, ex. Java",
+      "add": "Ajouter",
+      "empty": "Aucune compétence pour le moment. Commencez par celles de vos études ou de vos projets.",
+      "requested": "Demandées dans les offres :",
+      "beginner": "Débutant",
+      "intermediate": "Intermédiaire",
+      "advanced": "Avancé",
+      "changeLevel": "Changer le niveau",
+      "remove": "Retirer"
+    },
+    "profile": {
+      "title": "Mon profil",
+      "headline": "Titre",
+      "headlineExample": "Ex. Jeune diplômé en informatique",
+      "location": "Ville",
+      "locationExample": "Ex. Sfax",
+      "stepHeadline": "Titre renseigné",
+      "stepLocation": "Ville renseignée",
+      "stepSkills": "Au moins une compétence"
+    },
+    "training": {
+      "title": "Formations adaptées",
+      "hint": "Pour vous rapprocher de l’offre « {{title}} » chez {{company}}.",
+      "course": "{{skill}} : les bases",
+      "duration": "Environ {{hours}} heures",
+      "learned": "J’ai appris cette compétence",
+      "done": "Vous avez toutes les compétences demandées par cette offre. Augmentez leur niveau quand vous progressez.",
+      "toInterview": "Préparer l’entretien"
+    },
+    "cvCheck": {
+      "title": "Améliorer mon CV",
+      "hint": "Cochez ce que votre CV contient déjà.",
+      "page": "Il tient sur une page, avec une mise en page simple",
+      "verbs": "Chaque expérience commence par un verbe d’action",
+      "results": "Au moins un résultat est chiffré",
+      "links": "Un lien vers mes projets ou mon profil professionnel est présent",
+      "languages": "Mes langues et leur niveau sont indiqués",
+      "keywords": "À mettre en avant pour {{company}}",
+      "noKeyword": "Aucune compétence de votre profil n’est demandée par cette offre pour le moment.",
+      "jobTitle": "Un titre clair annonce le poste recherché",
+      "file": "CV principal : {{name}}",
+      "open": "Ouvrir la page Mon CV",
+      "noFile": "Ajoutez votre CV",
+      "noFileText": "Pour vérifier ces points avec votre fichier.",
+      "seenPage": "Vu dans le fichier : 1 page",
+      "notPage": "Vu dans le fichier : {{count}} pages",
+      "seenLinks": "Vu dans le fichier : un lien",
+      "notLinks": "Aucun lien trouvé dans le fichier",
+      "seenLanguages": "Vu dans le fichier : {{list}}",
+      "notLanguages": "Moins de deux langues trouvées dans le fichier"
+    },
+    "interview": {
+      "title": "Préparer un entretien",
+      "hint": "Répondez à voix haute, puis retournez la carte pour lire le conseil.",
+      "general": "Question générale",
+      "showAdvice": "Voir le conseil",
+      "showQuestion": "Revoir la question",
+      "number": "Question",
+      "markReady": "Je suis prêt(e)",
+      "ready": "✓ Préparée",
+      "next": "Question suivante",
+      "skill": {
+        "question": "Dans quel projet avez-vous utilisé {{skill}}, et qu’avez-vous appris ?",
+        "advice": "Décrivez le contexte, votre rôle exact, puis le résultat. Un projet d’études compte. Si vous débutez avec {{skill}}, dites-le et expliquez comment vous apprenez."
+      },
+      "introduce": {
+        "question": "Présentez-vous en deux minutes.",
+        "advice": "Votre formation, un projet dont vous êtes fier, puis pourquoi ce poste. Gardez votre vie privée pour vous et terminez sur ce que vous cherchez."
+      },
+      "why": {
+        "question": "Pourquoi voulez-vous travailler chez nous ?",
+        "advice": "Citez un fait précis sur l’entreprise, puis reliez-le à une de vos compétences ou à ce que vous voulez apprendre."
+      },
+      "project": {
+        "question": "Racontez une difficulté rencontrée dans un projet d’équipe.",
+        "advice": "Situation, tâche, action, résultat. Parlez surtout de ce que vous avez fait, sans accuser les autres."
+      },
+      "weakness": {
+        "question": "Quel est votre point à améliorer ?",
+        "advice": "Choisissez un vrai point, sans gravité pour le poste, et montrez ce que vous faites déjà pour progresser."
+      },
+      "ask": {
+        "question": "Avez-vous des questions à nous poser ?",
+        "advice": "Toujours oui. Demandez à quoi ressemble une première semaine, qui vous accompagnera, ou comment votre travail sera évalué."
+      },
+      "advice": "Conseil"
+    }
+  },
+  "cv": {
+    "title": "Vos CV, prêts à convaincre",
+    "intro": "Préparez une version pour chaque type d’offre et gardez la meilleure comme CV principal.",
+    "drop": "Déposez votre CV ici",
+    "choose": "ou choisissez un fichier",
+    "rules": "PDF, {{size}} maximum",
+    "reading": "Lecture de votre CV…",
+    "full": "Vous avez {{max}} versions. Supprimez-en une pour en ajouter une autre.",
+    "storage": "Vos CV restent dans ce navigateur, sur cet appareil : rien n’est envoyé à un serveur. Ils disparaissent si vous effacez les données du navigateur, gardez donc vos fichiers. Sur un ordinateur partagé, supprimez-les après usage.",
+    "figures": {
+      "versions": "Versions",
+      "checklist": "Points vérifiés",
+      "skills": "Compétences de votre profil visibles dans le CV"
+    },
+    "versions": {
+      "title": "Mes versions",
+      "hint": "Cliquez sur un nom pour le modifier. Choisissez une version pour la lire et l’analyser.",
+      "name": "Nom de cette version",
+      "main": "Principal",
+      "pages": "Pages : {{count}}",
+      "added": "Déposé le {{date}}",
+      "preview": "Aperçu",
+      "download": "Télécharger",
+      "replace": "Remplacer le fichier",
+      "setMain": "Définir comme principal",
+      "delete": "Supprimer",
+      "confirm": "Supprimer cette version de ce navigateur ?",
+      "yes": "Oui, supprimer",
+      "cancel": "Annuler",
+      "select": "Voir la version {{name}}"
+    },
+    "messages": {
+      "added": "CV ajouté.",
+      "replaced": "Fichier remplacé.",
+      "main": "CV principal modifié.",
+      "deleted": "Version supprimée."
+    },
+    "errors": {
+      "one": "Déposez un seul fichier à la fois.",
+      "type": "Ce fichier n’est pas un PDF. Exportez votre CV en PDF, puis réessayez.",
+      "size": "Ce fichier dépasse {{size}}. Réduisez les images, puis réessayez.",
+      "empty": "Ce fichier est vide.",
+      "locked": "Ce PDF est protégé par un mot de passe. Enregistrez une copie sans protection.",
+      "unreadable": "Ce PDF est endommagé et ne peut pas être lu.",
+      "storage": "Le navigateur n’a pas pu accéder à vos fichiers. Vérifiez l’espace libre ou quittez la navigation privée."
+    },
+    "preview": {
+      "title": "Aperçu de {{name}}",
+      "close": "Fermer l’aperçu",
+      "zoomIn": "Agrandir",
+      "zoomOut": "Réduire",
+      "loading": "Chargement des pages…"
+    },
+    "content": {
+      "title": "Ce que contient ce CV",
+      "hint": "Lecture automatique de « {{name}} ». C’est une simple recherche dans le texte, pas encore une IA.",
+      "text": "Texte lisible",
+      "textYes": "Un logiciel de recrutement peut lire votre CV.",
+      "textNo": "Aucun texte trouvé : ce CV est sans doute une image. Exportez-le depuis Word, Canva ou Google Docs.",
+      "email": "Adresse e-mail",
+      "emailNo": "Ajoutez votre adresse e-mail.",
+      "phone": "Téléphone",
+      "phoneNo": "Ajoutez votre numéro."
+    },
+    "skills": {
+      "title": "Compétences lues dans ce CV",
+      "hint": "Choisissez celles à ajouter à votre profil : vos offres et vos formations suivront. Le niveau de départ est « Intermédiaire » si le CV n’en donne pas, modifiable dans la vue d’ensemble.",
+      "none": "Aucune compétence trouvée. Vérifiez que votre CV a une rubrique « Compétences » avec du texte.",
+      "addOne": "Ajouter {{skill}} à mon profil",
+      "addAll": "Tout ajouter à mon profil ({{count}})",
+      "allAdded": "Toutes ces compétences sont dans votre profil.",
+      "absent": "Dans votre profil, mais pas dans ce CV",
+      "others": "Vues ailleurs dans le CV"
+    },
+    "improve": {
+      "title": "Améliorer et télécharger mon CV",
+      "hint": "Cochez un point : il modifie une copie de « {{name}} ». Complétez ce qui manque, puis téléchargez le nouveau PDF.",
+      "status": {
+        "pageOk": "Le nouveau CV tient sur une page",
+        "pageNo": "Le nouveau CV fait {{count}} pages",
+        "titleOk": "Titre : {{title}}",
+        "titleNo": "Aucun titre trouvé",
+        "verbsOk": "Toutes les lignes commencent par un verbe",
+        "verbsNo": "Lignes sans verbe au début : {{count}}",
+        "resultsOk": "Au moins un résultat chiffré trouvé",
+        "resultsNo": "Aucun résultat chiffré trouvé",
+        "linksOk": "Liens dans le CV : {{count}}",
+        "linksNo": "Aucun lien trouvé",
+        "languagesOk": "Langues avec leur niveau : {{list}}",
+        "languagesNo": "Aucune langue avec son niveau"
+      },
+      "page": "Le texte est resserré et réduit un peu, tant qu’il reste lisible. S’il reste deux pages, retirez des lignes dans le contenu ci-dessous.",
+      "jobTitle": "Poste recherché, sous votre nom",
+      "jobTitleExample": "Ex. Développeur web junior",
+      "verbs": "Choisissez un verbe ou réécrivez la ligne, puis relisez la phrase.",
+      "verbsNone": "Rien à changer ici.",
+      "line": "Texte de la ligne",
+      "addVerb": "Ajouter un verbe…",
+      "restore": "Rétablir l’original",
+      "resultLine": "Ligne à compléter",
+      "result": "Votre résultat, avec un nombre réel",
+      "resultExample": "Ex. 12 utilisateurs, 30 % de temps gagné",
+      "resultHint": "Le résultat s’ajoute à la fin de la ligne. N’écrivez que ce que vous pouvez expliquer en entretien.",
+      "noLine": "Aucune ligne d’expérience ou de projet trouvée.",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "Autre site ou portfolio",
+      "wrongLink": "Cette adresse n’est pas valide.",
+      "languages": "Seules les langues avec un niveau sont écrites dans le CV.",
+      "languageName": "Langue",
+      "level": "Niveau",
+      "addLanguage": "Ajouter une langue",
+      "remove": "Retirer",
+      "content": "Vérifier et corriger tout le contenu",
+      "contentHint": "Le texte est lu automatiquement. Corrigez ce qui a été mal lu ou retirez une ligne.",
+      "name": "Nom",
+      "contacts": "Coordonnées, séparées par |",
+      "removeLine": "Retirer cette ligne",
+      "building": "Création du nouveau CV…",
+      "failed": "Le nouveau CV n’a pas pu être créé.",
+      "preview": "Aperçu du nouveau CV",
+      "incomplete": "Points cochés à compléter : {{count}}",
+      "lost": "Ces lettres ne peuvent pas être écrites dans le nouveau PDF : {{letters}}",
+      "download": "Télécharger le CV amélioré",
+      "save": "Garder comme nouvelle version",
+      "full": "6 versions maximum : supprimez-en une",
+      "layout": "Le nouveau CV a une mise en page simple, sur une colonne. Les couleurs, les colonnes et la photo de l’original ne sont pas reprises. Votre fichier d’origine reste intact."
+    }
+  },
+  "applications": {
+    "title": "Chaque candidature est une marche",
+    "intro": "Suivez vos réponses, préparez vos entretiens et gardez vos notes au même endroit.",
+    "findJobs": "Trouver une offre",
+    "figures": {
+      "total": "Candidatures",
+      "active": "En attente ou en cours",
+      "interviews": "Entretiens",
+      "answers": "Taux de réponse"
+    },
+    "examples": "Les candidatures marquées « Exemple » servent à découvrir la page. Elles ne sont pas réelles.",
+    "removeExamples": "Retirer les exemples",
+    "example": "Exemple",
+    "reminders": {
+      "title": "À faire bientôt",
+      "settings": "Régler les rappels",
+      "interview": "Entretien {{when}}",
+      "deadline": "Offre enregistrée : date limite {{when}}",
+      "followUp": "Sans nouvelles : dernière étape {{when}}, pensez à relancer"
+    },
+    "open": "Ouvrir",
+    "search": "Chercher un poste, une entreprise, une note",
+    "sort": {
+      "label": "Trier par",
+      "recent": "Plus récentes",
+      "oldest": "Plus anciennes",
+      "company": "Entreprise"
+    },
+    "view": {
+      "label": "Affichage",
+      "board": "Tableau",
+      "list": "Liste"
+    },
+    "boardHint": "Glissez une carte vers une autre colonne quand vous recevez une réponse, ou ouvrez-la pour changer son statut.",
+    "columnEmpty": "Aucune candidature",
+    "filter": "Filtrer par statut",
+    "all": "Toutes",
+    "noResult": "Aucune candidature ne correspond.",
+    "empty": "Votre première candidature vous attend",
+    "emptyText": "Ouvrez une offre et cliquez sur « Postuler » : elle apparaîtra ici avec son suivi.",
+    "details": {
+      "close": "Fermer",
+      "status": "Statut",
+      "statusHint": "Mettez-le à jour vous-même : le site ne reçoit pas les réponses des entreprises.",
+      "interview": "Date et heure de l’entretien",
+      "practise": "M’entraîner pour cet entretien",
+      "history": "Historique",
+      "notes": "Mes notes",
+      "notesExample": "Nom du recruteur, questions à poser, ressenti après l’appel…",
+      "notesHint": "Vous seul les voyez. Elles s’enregistrent quand vous quittez le champ.",
+      "notesSaved": "✓ Notes enregistrées",
+      "message": "Message envoyé avec la candidature",
+      "analyse": "Comparer avec mon CV",
+      "remove": "Retirer",
+      "confirm": "Retirer cette candidature et ses notes ?",
+      "yes": "Oui, retirer"
+    }
+  },
+  "assistant": {
+    "demoBadge": "Mode démo, pas encore une vraie IA",
+    "demoAnswers": "Réponses de démonstration",
+    "title": "{{name}}, avançons ensemble",
+    "intro": "Posez vos questions, comparez votre CV à une offre, améliorez vos phrases et entraînez-vous à l’entretien.",
+    "demoNote": "La discussion, la réécriture et les retours d’entretien suivent des réponses préparées. L’analyse et les recommandations sont calculées avec votre CV et votre profil, par des règles simples. Rien ne quitte ce navigateur.",
+    "tabs": {
+      "label": "Outils de l’assistant",
+      "chat": "Discuter",
+      "analysis": "Analyser",
+      "rewrite": "Réécrire",
+      "recommendations": "Pour vous",
+      "interview": "Entretien"
+    },
+    "failed": "L’assistant n’a pas pu répondre.",
+    "retry": "Réessayer",
+    "links": {
+      "why": "Voir pourquoi",
+      "profile": "Compléter mon profil",
+      "analyse": "Analyser mon CV face à une offre",
+      "rewrite": "Améliorer mon CV",
+      "practise": "M’entraîner à l’entretien",
+      "applications": "Voir mes candidatures"
+    },
+    "chat": {
+      "title": "Assistant carrière",
+      "clear": "Effacer la discussion",
+      "welcome": "Bonjour {{name}}, par quoi commence-t-on ?",
+      "welcomeText": "Je m’appuie sur votre profil, vos compétences et vos candidatures. Choisissez une question ou écrivez la vôtre.",
+      "ideas": {
+        "offers": "Quelles offres me correspondent ?",
+        "training": "Quelle formation augmenterait mes chances ?",
+        "cv": "Comment améliorer mon CV ?",
+        "letter": "Écris un début de lettre de motivation",
+        "interview": "Aide-moi à préparer un entretien",
+        "applications": "Où en sont mes candidatures ?"
+      },
+      "placeholder": "Écrivez votre question…",
+      "send": "Envoyer",
+      "typing": "L’assistant prépare sa réponse"
+    },
+    "demo": {
+      "hello": "Bonjour {{name}} ! Je peux vous parler des offres, des formations, de votre CV, d’une lettre de motivation, des entretiens, des salaires et de vos candidatures.",
+      "thanks": "Avec plaisir {{name}}. Bon courage pour vos recherches !",
+      "unknown": "Je suis encore une démo et je n’ai pas compris cette question. Essayez avec un de ces sujets : offres, formations, CV, lettre de motivation, entretien, salaire, candidatures ou profil.",
+      "offers": "Voici les offres les plus proches de votre profil. Le pourcentage compare vos compétences à celles demandées.",
+      "noSkills": "{{name}}, votre profil n’a pas encore de compétences. Ajoutez-en quelques-unes, même apprises pendant vos études, et je pourrai comparer les offres.",
+      "training": "Dans vos meilleures offres, ces compétences manquent le plus :\n{{list}}\nCommencez par une seule et utilisez-la dans un petit projet à montrer.",
+      "trainingLine": "• {{skill}}, environ {{hours}} h (offres concernées : {{offers}})",
+      "trainingDone": "Vous avez déjà les compétences demandées par vos meilleures offres. Faites monter leur niveau avec un projet complet.",
+      "cv": "Trois points changent beaucoup un CV junior :\n• un titre qui nomme le poste recherché\n• des lignes qui commencent par un verbe, comme « Développé » ou « Analysé »\n• un résultat réel avec un nombre\nJe peux comparer votre CV à une offre, puis vous proposer des reformulations.",
+      "interview": "Entraînons-nous avec « {{title}} » chez {{company}}, l’offre la plus proche de votre profil. Vous répondrez aux questions une par une et vous verrez ce qui manque à chaque réponse.",
+      "letter": "Voici un début pour « {{title}} » chez {{company}}, écrit à partir de votre profil :\n\nMadame, Monsieur,\n\nJe vous présente ma candidature pour le poste « {{title}} ». Mon profil : {{headline}}. J’ai déjà travaillé avec {{skills}}, des compétences demandées dans votre offre.\n\n[Racontez ici un projet précis et son résultat.]\n\nJe serais heureux d’échanger avec vous lors d’un entretien.\n\n{{name}}\n\nComplétez la partie entre crochets : c’est elle qui fera la différence.",
+      "letterNo": "Pour écrire une lettre qui vous ressemble, il me faut un titre et des compétences demandées par une offre. Complétez votre profil, puis redemandez-moi.",
+      "applications": "Vous suivez {{total}} candidatures : {{waiting}} en attente, {{interviews}} à l’étape de l’entretien et {{accepted}} avec une réponse positive, exemples compris. Sans réponse après une dizaine de jours, un court message de relance est bien accepté.",
+      "applicationsNone": "Vous ne suivez pas encore de candidature. Ouvrez une offre et cliquez sur « Postuler » : elle apparaîtra dans votre suivi.",
+      "salary": "Parmi les offres de démonstration proches de votre recherche, {{count}} indiquent une rémunération, de {{min}} à {{max}} TND par mois. Ces chiffres sont des exemples, pas une étude du marché : vérifiez avec des offres réelles avant de négocier.",
+      "salaryNo": "Aucune des offres proches de votre recherche n’indique de rémunération. Posez la question au premier échange, c’est normal.",
+      "profile": "Votre profil est rempli à {{percent}} %. Il manque :\n{{list}}",
+      "profileDone": "Votre profil est complet. Relisez-le après chaque projet ou stage pour le garder à jour."
+    },
+    "pick": {
+      "cv": "Votre CV",
+      "profile": "Mon profil, sans CV",
+      "noCv": "Aucun CV déposé.",
+      "addCv": "Déposer mon CV",
+      "offer": "L’offre",
+      "fromSite": "Offre du site",
+      "paste": "Coller une annonce"
+    },
+    "analysis": {
+      "title": "Votre CV face à une offre",
+      "hint": "Choisissez un CV et une offre, ou collez une annonce trouvée ailleurs, sur LinkedIn par exemple.",
+      "pasteExample": "Collez ici le texte complet de l’annonce…",
+      "pasteHint": "Le texte reste dans cette page. Les compétences sont reconnues par une liste de mots, donc une compétence rare peut être oubliée.",
+      "run": "Lancer l’analyse",
+      "running": "Lecture du CV…",
+      "errors": {
+        "short": "Collez une annonce plus longue.",
+        "image": "Ce CV n’a pas de texte lisible, c’est sans doute une image. Exportez-le en PDF depuis Word, Canva ou Google Docs.",
+        "noSkill": "Aucune compétence reconnue dans cette annonce. Collez aussi la partie « Profil recherché »."
+      },
+      "rule": "Score calculé par une règle simple : une compétence écrite dans votre CV compte 1, une compétence présente seulement dans votre profil compte 0,5.",
+      "found": "Déjà visibles",
+      "foundNone": "Aucune pour le moment.",
+      "profileOnly": "À ajouter au CV",
+      "profileOnlyText": "Elles sont dans votre profil, mais pas dans ce CV.",
+      "profileOnlyNone": "Rien à ajouter depuis votre profil.",
+      "missing": "À acquérir",
+      "missingNone": "Rien ne manque, bravo.",
+      "keywords": "Mots de l’offre absents de votre CV",
+      "keywordsHint": "Utilisez ceux qui sont vrais pour vous, dans une phrase concrète. Ils ne changent pas le score.",
+      "strengths": "Points forts du CV",
+      "improve": "À améliorer",
+      "noStrength": "Commencez par les points à améliorer.",
+      "noImprovement": "Aucun point à corriger parmi ceux vérifiés."
+    },
+    "checks": {
+      "readable": {
+        "yes": "Le texte est lisible.",
+        "no": "Le contenu du CV n’a pas pu être lu."
+      },
+      "contact": {
+        "yes": "Votre e-mail et votre téléphone sont faciles à trouver.",
+        "no": "Ajoutez votre e-mail et votre téléphone."
+      },
+      "summary": {
+        "yes": "Un résumé présente votre profil.",
+        "no": "Ajoutez deux ou trois phrases de présentation en haut."
+      },
+      "verbs": {
+        "yes": "Toutes vos lignes commencent par un verbe d’action.",
+        "no": "Lignes qui commencent par un verbe d’action : {{count}} sur {{total}}."
+      },
+      "results": {
+        "yes": "Au moins un résultat est chiffré.",
+        "no": "Ajoutez un résultat réel avec un nombre."
+      },
+      "links": {
+        "yes": "Un lien mène à votre travail.",
+        "no": "Ajoutez un lien LinkedIn, GitHub ou portfolio."
+      },
+      "languages": {
+        "yes": "Vos langues ont un niveau.",
+        "no": "Indiquez le niveau de vos langues, par exemple B2."
+      },
+      "page": {
+        "yes": "Le CV tient sur une page.",
+        "no": "Le CV fait {{count}} pages : une seule suffit pour un premier emploi."
+      }
+    },
+    "rewrite": {
+      "title": "Des phrases plus fortes",
+      "hint": "Recevez des propositions, modifiez-les et acceptez seulement celles qui sont vraies. Votre fichier d’origine ne change pas.",
+      "offer": "Pour quelle offre ? (facultatif)",
+      "noOffer": "Aucune en particulier",
+      "run": "Proposer des améliorations",
+      "running": "Lecture de vos phrases…",
+      "needsCv": "Déposez d’abord votre CV en PDF.",
+      "nothing": "Aucune proposition : les règles de la démo n’ont rien trouvé à changer.",
+      "kinds": {
+        "summary": {
+          "title": "Résumé du profil",
+          "why": "Construit avec votre titre, vos compétences et votre recherche."
+        },
+        "line": {
+          "title": "Verbe d’action",
+          "why": "Une ligne qui commence par un verbe montre ce que vous avez fait."
+        },
+        "skills": {
+          "title": "Compétences à ajouter",
+          "why": "Elles sont dans votre profil, mais pas dans ce CV."
+        },
+        "result": {
+          "title": "Résultat à préciser",
+          "why": "Combien d’utilisateurs, de pages, de temps gagné ? Seul vous connaissez ce nombre."
+        }
+      },
+      "before": "Avant",
+      "after": "Proposition, modifiable",
+      "line": "Votre ligne",
+      "yourResult": "Votre résultat, ajouté à la fin de la ligne",
+      "accept": "Accepter",
+      "refuse": "Refuser",
+      "change": "Changer d’avis",
+      "accepted": "Acceptée",
+      "refused": "Refusée",
+      "count": "Propositions acceptées : {{count}} sur {{total}}",
+      "layout": "Nouveau PDF simple, sur une colonne, sans les couleurs ni la photo de l’original.",
+      "acceptAll": "Tout accepter",
+      "downloaded": "CV téléchargé.",
+      "kept": "Nouvelle version ajoutée à la page Mon CV."
+    },
+    "recommendations": {
+      "title": "Choisies pour vous, et voici pourquoi",
+      "hint": "Score sur 100 : compétences 60, contrat 15, niveau 10, ville 10, mode de travail 5. C’est un calcul, pas une IA.",
+      "unknown": "Pour un score plus juste, ajoutez : ",
+      "missing": {
+        "skills": "vos compétences",
+        "level": "vos études ou expériences",
+        "city": "votre ville",
+        "mode": "votre mode de travail"
+      },
+      "best": "Meilleure correspondance",
+      "criteria": {
+        "skills": "Compétences",
+        "contract": "Contrat",
+        "level": "Niveau",
+        "city": "Ville",
+        "mode": "Mode"
+      },
+      "reasons": {
+        "skillsAll": "Vous avez tout : {{owned}}",
+        "skillsSome": "Vous avez {{owned}}. À acquérir : {{missing}}",
+        "skillsNone": "À acquérir : {{missing}}",
+        "contractYes": "C’est le type de contrat recherché",
+        "contractNo": "Autre type de contrat que votre recherche",
+        "levelYes": "Votre expérience suffit",
+        "levelExperience": "Demande 2 ans, votre profil montre {{months}} mois",
+        "levelStudent": "Vous êtes en cours d’études",
+        "levelNotStudent": "Réservée en général aux étudiants",
+        "levelJunior": "Ouverte aux débutants",
+        "cityYes": "Dans votre région",
+        "cityNo": "Loin de votre ville : {{city}}",
+        "cityRemote": "À distance, donc possible partout",
+        "modeYes": "Un mode de travail que vous acceptez",
+        "modeNo": "Pas un mode que vous avez choisi"
+      },
+      "trainings": "Les formations les plus utiles pour vous",
+      "trainingsHint": "Elles couvrent les compétences qui manquent dans vos six meilleures offres.",
+      "opens": "Utile pour {{count}} de vos offres"
+    },
+    "interview": {
+      "title": "Entraînement à l’entretien",
+      "hint": "Sept questions préparées pour l’offre choisie. Répondez comme devant le recruteur, puis lisez le retour.",
+      "start": "Commencer",
+      "quit": "Quitter",
+      "number": "Question {{number}} sur {{total}}",
+      "answer": "Votre réponse",
+      "answerExample": "Parlez à voix haute, puis écrivez l’essentiel de votre réponse…",
+      "check": "Voir le retour",
+      "reading": "Lecture de la réponse…",
+      "skip": "Passer",
+      "finish": "Voir le bilan",
+      "retry": "Améliorer ma réponse",
+      "demo": "Retour de démonstration : il repère quelques mots et la longueur, sans juger le fond.",
+      "points": {
+        "length": {
+          "yes": "Longueur adaptée à l’oral",
+          "no": "Visez entre 40 et 250 mots"
+        },
+        "me": {
+          "yes": "Vous parlez de votre rôle",
+          "no": "Dites « je » : votre rôle doit être clair"
+        },
+        "example": {
+          "yes": "Un exemple concret est cité",
+          "no": "Citez un projet, un stage ou un cours précis"
+        },
+        "result": {
+          "yes": "Un résultat ou un apprentissage apparaît",
+          "no": "Terminez par le résultat ou ce que vous avez appris"
+        },
+        "skill": {
+          "yes": "{{skill}} est cité",
+          "no": "Citez {{skill}} dans votre réponse"
+        },
+        "reason": {
+          "yes": "Vous expliquez vos raisons",
+          "no": "Expliquez pourquoi, avec « parce que »"
+        }
+      },
+      "done": "Bien joué {{name}}",
+      "doneText": "Moyenne de vos réponses vérifiées. Reprenez les questions les plus basses à voix haute.",
+      "skipped": "Passée",
+      "again": "Recommencer",
+      "other": "Choisir une autre offre"
+    }
+  },
+  "profile": {
+    "title": "Votre carte de visite professionnelle",
+    "intro": "Elle se met à jour pendant que vous écrivez. Cliquez dessus pour la retourner.",
+    "toComplete": "À compléter",
+    "complete": "Votre profil est complet",
+    "import": "Compléter avec mon CV « {{name}} »",
+    "imported": "Champs vides remplis avec votre CV. Vérifiez tout, puis enregistrez.",
+    "importedNone": "Rien de nouveau trouvé dans ce CV.",
+    "storage": "Votre profil et votre photo restent dans ce navigateur : rien n’est envoyé à un serveur et aucun recruteur ne les voit. Ils disparaissent si vous effacez les données du navigateur.",
+    "sections": {
+      "identity": "Qui je suis",
+      "goal": "Ce que je recherche",
+      "education": "Formation",
+      "experience": "Expériences",
+      "languages": "Langues",
+      "links": "Liens"
+    },
+    "goalHint": "Ces choix trient vos recommandations.",
+    "fields": {
+      "phone": "Téléphone",
+      "summary": "Résumé professionnel",
+      "modes": "Modes de travail acceptés",
+      "degree": "Diplôme",
+      "school": "Établissement",
+      "startYear": "Année de début",
+      "endYear": "Année de fin (vide si en cours)",
+      "jobTitle": "Poste ou stage",
+      "company": "Entreprise ou association",
+      "start": "Début",
+      "end": "Fin (vide si en cours)",
+      "description": "Ce que vous avez fait"
+    },
+    "examples": {
+      "phone": "Ex. +216 20 123 456",
+      "summary": "En deux ou trois phrases : votre formation, ce que vous savez faire, ce que vous cherchez.",
+      "degree": "Ex. Licence en informatique",
+      "school": "Ex. ISET Sfax",
+      "jobTitle": "Ex. Stagiaire développement web",
+      "month": "AAAA-MM",
+      "description": "Commencez par un verbe : développé, analysé, organisé…"
+    },
+    "addPhoto": "Ajouter une photo",
+    "changePhoto": "Changer la photo",
+    "removePhoto": "Retirer",
+    "photoHint": "JPG, PNG ou WebP, 8 Mo maximum. Elle est recadrée en carré.",
+    "photoSaved": "Photo enregistrée.",
+    "add": "Ajouter",
+    "remove": "Retirer",
+    "empty": {
+      "education": "Ajoutez votre diplôme, même en cours.",
+      "experience": "Stage, projet associatif, job d’été : tout compte.",
+      "languages": "Ajoutez les langues que vous parlez."
+    },
+    "levels": {
+      "native": "Langue maternelle",
+      "C2": "C2, maîtrise",
+      "C1": "C1, autonome",
+      "B2": "B2, avancé",
+      "B1": "B1, intermédiaire",
+      "A2": "A2, élémentaire",
+      "A1": "A1, débutant"
+    },
+    "unsaved": "Modifications non enregistrées",
+    "save": "Enregistrer",
+    "saved": "✓ Profil enregistré.",
+    "leave": "Vos modifications ne sont pas enregistrées. Quitter la page ?",
+    "errors": {
+      "invalid": "Corrigez les champs en rouge pour enregistrer.",
+      "order": "La fin est avant le début.",
+      "format": "Vérifiez ce format.",
+      "photo": "Cette photo ne peut pas être utilisée. Choisissez un JPG, PNG ou WebP de 8 Mo maximum.",
+      "storage": "Le navigateur n’a plus de place pour enregistrer."
+    },
+    "card": {
+      "noHeadline": "Votre titre",
+      "noSkills": "Ajoutez vos compétences",
+      "languages": "Langues",
+      "links": "Me retrouver",
+      "empty": "À compléter"
+    },
+    "parts": {
+      "photo": "Photo",
+      "headline": "Titre",
+      "location": "Ville",
+      "phone": "Téléphone",
+      "summary": "Résumé",
+      "education": "Formation",
+      "experience": "Expérience",
+      "skills": "Compétences",
+      "languages": "Langues",
+      "links": "Liens"
+    }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "intro": "Vos choix s’appliquent tout de suite, dans ce navigateur.",
+    "theme": {
+      "title": "Apparence",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+    "language": "Langue",
+    "account": {
+      "title": "Mon compte",
+      "edit": "Modifier",
+      "name": "Nom complet",
+      "since": "Compte créé le"
+    },
+    "reminders": {
+      "title": "Rappels",
+      "hint": "Ils s’affichent dans « Mes candidatures ». Aucun e-mail n’est envoyé : il faudrait un serveur.",
+      "interview": {
+        "title": "Entretiens à venir",
+        "text": "Quand une date est notée dans une candidature."
+      },
+      "deadline": {
+        "title": "Dates limites",
+        "text": "Pour vos offres enregistrées qui ferment dans les 14 jours."
+      },
+      "followUp": {
+        "title": "Relances",
+        "text": "Après 10 jours sans changement dans une candidature."
+      }
+    },
+    "password": {
+      "title": "Mot de passe",
+      "demo": "Mode démo : ce formulaire vérifie seulement la saisie. Aucun mot de passe n’est vérifié, changé ni enregistré, et le compte n’est pas protégé. N’utilisez pas un vrai mot de passe.",
+      "current": "Mot de passe actuel",
+      "next": "Nouveau mot de passe",
+      "submit": "Changer le mot de passe",
+      "done": "Formulaire valide. En mode démo, rien n’a été changé."
+    },
+    "data": {
+      "title": "Mes données",
+      "hint": "Tout est dans ce navigateur. Le fichier contient votre profil, vos candidatures, vos offres enregistrées et la liste de vos CV, sans les PDF.",
+      "export": "Télécharger mes données",
+      "delete": "Supprimer mon compte",
+      "confirm": "Supprimer le compte, les CV, les candidatures et les offres enregistrées de ce navigateur ? C’est définitif.",
+      "yes": "Oui, tout supprimer"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<section class="panel intro">
+  <div>
+    <h2>{{ 'assistant.recommendations.title' | translate }}</h2>
+    <p class="page-text">{{ 'assistant.recommendations.hint' | translate }}</p>
+  </div>
+  <div class="choices" role="group" [attr.aria-label]="'dashboard.overview.goal' | translate">
+    <button *ngFor="let goal of goals" type="button" [class.chosen]="(user.goal ?? 'all') === goal"
+            [attr.aria-pressed]="(user.goal ?? 'all') === goal" (click)="changed.emit({ goal: goal })">
+      {{ 'dashboard.overview.goals.' + goal | translate }}
+    </button>
+  </div>
+</section>
+
+<p class="unknown" *ngIf="unknown.length > 0">
+  <span>
+    <strong>{{ 'assistant.recommendations.unknown' | translate }}</strong>
+    <ng-container *ngFor="let key of unknown; let last = last">{{ 'assistant.recommendations.missing.' + key | translate }}{{ last ? '.' : ', ' }}</ng-container>
+  </span>
+  <a class="quiet" routerLink="/dashboard/profile">{{ 'assistant.links.profile' | translate }}</a>
+</p>
+
+<article *ngFor="let item of visible; trackBy: trackByJob; let first = first" class="panel offer" [class.best]="first">
+  <header>
+    <app-score-ring [score]="item.score"></app-score-ring>
+    <div class="job">
+      <small *ngIf="first">{{ 'assistant.recommendations.best' | translate }}</small>
+      <h3><a [routerLink]="['/jobs', item.match.job.id]">{{ item.match.job.title }}</a></h3>
+      <span>{{ item.match.job.company }} · {{ item.match.job.location }} · {{ 'job.types.' + item.match.job.type | translate }}</span>
+    </div>
+    <button type="button" class="heart" [class.saved]="jobService.isSaved(item.match.job)"
+            [attr.aria-pressed]="jobService.isSaved(item.match.job)"
+            [attr.aria-label]="('job.save' | translate) + ' : ' + item.match.job.title"
+            (click)="jobService.toggleSaved(item.match.job)">{{ jobService.isSaved(item.match.job) ? '♥' : '♡' }}</button>
+  </header>
+
+  <ul class="reasons">
+    <li *ngFor="let reason of item.reasons" [class.full]="reason.points === reason.max" [class.none]="reason.points === 0">
+      <span class="reason-name">{{ 'assistant.recommendations.criteria.' + reason.key | translate }}</span>
+      <span class="meter" aria-hidden="true"><span [style.width.%]="(reason.points / reason.max) * 100"></span></span>
+      <strong>{{ reason.points }}/{{ reason.max }}</strong>
+      <span class="reason-text">{{ 'assistant.recommendations.reasons.' + reason.text | translate: reason.values }}</span>
+    </li>
+  </ul>
+
+  <div class="actions">
+    <a class="quiet" [routerLink]="['/jobs', item.match.job.id]">{{ 'job.details' | translate }}</a>
+    <button type="button" class="quiet" (click)="tabOpened.emit({ tab: 'analysis', jobId: item.match.job.id })">{{ 'assistant.links.analyse' | translate }}</button>
+    <button type="button" class="quiet" (click)="tabOpened.emit({ tab: 'interview', jobId: item.match.job.id })">{{ 'assistant.links.practise' | translate }}</button>
+  </div>
+</article>
+
+<button type="button" class="btn btn-outline more" *ngIf="!showAll && recommendations.length > visible.length" (click)="showAll = true">
+  {{ 'dashboard.overview.showAll' | translate: { count: recommendations.length } }}
+</button>
+
+<section class="panel" *ngIf="trainings.length > 0">
+  <div class="panel-header">
+    <h2>{{ 'assistant.recommendations.trainings' | translate }}</h2>
+    <span class="demo">{{ 'dashboard.demo' | translate }}</span>
+  </div>
+  <p class="panel-hint">{{ 'assistant.recommendations.trainingsHint' | translate }}</p>
+  <div class="trainings">
+    <div *ngFor="let advice of trainings">
+      <strong>{{ 'dashboard.training.course' | translate: { skill: advice.training.skill } }}</strong>
+      <span>{{ 'dashboard.training.duration' | translate: { hours: advice.training.hours } }}</span>
+      <ul><li *ngFor="let topic of advice.training.topics[language.current]">{{ topic }}</li></ul>
+      <em>{{ 'assistant.recommendations.opens' | translate: { count: advice.offers } }}</em>
+    </div>
+  </div>
+</section>

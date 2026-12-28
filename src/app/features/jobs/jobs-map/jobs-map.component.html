@@ -1,0 +1,16 @@
+<canvas #canvas aria-hidden="true"></canvas>
+
+<div role="group" [attr.aria-label]="'jobs.map.label' | translate">
+  <button *ngFor="let city of cities"
+          #label type="button" class="city"
+          [class.chosen]="city.name === selected"
+          [class.no-offer]="!counts[city.name]"
+          [attr.data-city]="city.name"
+          [attr.aria-pressed]="city.name === selected"
+          [attr.aria-label]="'jobs.map.offers' | translate: { city: city.name, count: counts[city.name] || 0 }"
+          (click)="choose(city.name)">
+    <span class="name" [class.on-left]="city.name === 'Bizerte' || city.name === 'Gabès'" aria-hidden="true">
+      {{ city.name }} <strong>{{ counts[city.name] || 0 }}</strong>
+    </span>
+  </button>
+</div>

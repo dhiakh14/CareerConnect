@@ -1,0 +1,87 @@
+<section class="panel" *ngIf="steps.length === 0">
+  <div class="panel-header">
+    <h2>{{ 'assistant.interview.title' | translate }}</h2>
+    <span class="demo" *ngIf="ai.isDemo">{{ 'assistant.demoAnswers' | translate }}</span>
+  </div>
+  <p class="panel-hint">{{ 'assistant.interview.hint' | translate }}</p>
+  <form class="form" (ngSubmit)="start()">
+    <div class="field">
+      <label for="interview-job">{{ 'assistant.pick.offer' | translate }}</label>
+      <select id="interview-job" name="job" [(ngModel)]="chosenJob">
+        <option *ngFor="let job of jobs" [ngValue]="job">{{ job.title }} · {{ job.company }}</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="!chosenJob">{{ 'assistant.interview.start' | translate }}</button>
+  </form>
+</section>
+
+<section class="room" *ngIf="steps.length > 0 && !finished">
+  <div class="room-top">
+    <span>{{ chosenJob?.title }} · {{ chosenJob?.company }}</span>
+    <button type="button" (click)="quit()">{{ 'assistant.interview.quit' | translate }}</button>
+  </div>
+  <div class="progress" aria-hidden="true">
+    <i *ngFor="let item of steps; let i = index" [class.done]="item.review" [class.current]="i === position"></i>
+  </div>
+  <small>{{ 'assistant.interview.number' | translate: { number: position + 1, total: steps.length } }}</small>
+  <h2>{{ 'dashboard.interview.' + step.question.key + '.question' | translate: { skill: step.question.skill } }}</h2>
+  <span class="clock" role="timer">{{ clock }}</span>
+</section>
+
+<section class="panel" *ngIf="steps.length > 0 && !finished">
+  <div class="field">
+    <label for="interview-answer">{{ 'assistant.interview.answer' | translate }}</label>
+    <textarea id="interview-answer" rows="7" maxlength="3000" [(ngModel)]="step.answer" [readonly]="waiting || !!step.review"
+              [placeholder]="'assistant.interview.answerExample' | translate"></textarea>
+  </div>
+
+  <div class="review" *ngIf="step.review as review" role="status">
+    <app-score-ring [score]="review.score"></app-score-ring>
+    <ul>
+      <li *ngFor="let point of review.points" [class.ok]="point.ok">
+        {{ 'assistant.interview.points.' + point.key + (point.ok ? '.yes' : '.no') | translate: { skill: step.question.skill } }}
+      </li>
+    </ul>
+    <p>
+      <strong>{{ 'dashboard.interview.advice' | translate }}</strong>
+      {{ 'dashboard.interview.' + step.question.key + '.advice' | translate: { skill: step.question.skill } }}
+    </p>
+    <p class="field-hint" *ngIf="ai.isDemo">{{ 'assistant.interview.demo' | translate }}</p>
+  </div>
+
+  <p class="error" role="alert" *ngIf="failed">{{ 'assistant.failed' | translate }}</p>
+  <div class="actions">
+    <ng-container *ngIf="!step.review; else reviewed">
+      <button type="button" class="btn btn-primary" [disabled]="waiting || !step.answer.trim()" (click)="check()">
+        {{ (waiting ? 'assistant.interview.reading' : 'assistant.interview.check') | translate }}
+      </button>
+      <button type="button" class="btn btn-outline" [disabled]="waiting" (click)="next()">{{ 'assistant.interview.skip' | translate }}</button>
+    </ng-container>
+    <ng-template #reviewed>
+      <button type="button" class="btn btn-primary" (click)="next()">
+        {{ (position + 1 < steps.length ? 'dashboard.interview.next' : 'assistant.interview.finish') | translate }}
+      </button>
+      <button type="button" class="btn btn-outline" (click)="retry()">{{ 'assistant.interview.retry' | translate }}</button>
+    </ng-template>
+  </div>
+</section>
+
+<section class="panel" *ngIf="finished">
+  <div class="summary">
+    <app-score-ring [score]="average"></app-score-ring>
+    <div>
+      <h2>{{ 'assistant.interview.done' | translate: { name: user.firstName } }}</h2>
+      <p class="page-text">{{ 'assistant.interview.doneText' | translate }}</p>
+    </div>
+  </div>
+  <ul class="recap">
+    <li *ngFor="let item of steps">
+      <span>{{ 'dashboard.interview.' + item.question.key + '.question' | translate: { skill: item.question.skill } }}</span>
+      <strong>{{ item.review ? item.review.score + '%' : ('assistant.interview.skipped' | translate) }}</strong>
+    </li>
+  </ul>
+  <div class="actions">
+    <button type="button" class="btn btn-primary" (click)="start()">{{ 'assistant.interview.again' | translate }}</button>
+    <button type="button" class="btn btn-outline" (click)="quit()">{{ 'assistant.interview.other' | translate }}</button>
+  </div>
+</section>

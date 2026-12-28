@@ -1,0 +1,43 @@
+<ng-container *ngIf="auth.user as user">
+
+  <section class="hero">
+    <div class="hero-text">
+      <span class="demo-badge" *ngIf="ai.isDemo">{{ 'assistant.demoBadge' | translate }}</span>
+      <h1>{{ 'assistant.title' | translate: { name: user.firstName } }}</h1>
+      <p>{{ 'assistant.intro' | translate }}</p>
+    </div>
+    <app-assistant-orb [thinking]="thinking"></app-assistant-orb>
+    <p class="hero-note" *ngIf="ai.isDemo">{{ 'assistant.demoNote' | translate }}</p>
+  </section>
+
+  <nav #tools class="tools" [attr.aria-label]="'assistant.tabs.label' | translate">
+    <button *ngFor="let item of tabs" type="button" [class.chosen]="item.id === tab"
+            [attr.aria-current]="item.id === tab ? 'true' : null" (click)="open(item.id)">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path [attr.d]="item.icon"/>
+      </svg>
+      {{ 'assistant.tabs.' + item.id | translate }}
+    </button>
+  </nav>
+
+  <app-assistant-chat *ngIf="visited.has('chat')" [style.display]="tab === 'chat' ? null : 'none'"
+    [user]="user" [jobs]="jobs" (thinking)="thinking = $event" (tabOpened)="open($event)"></app-assistant-chat>
+
+  <ng-container *ngIf="cvs">
+    <app-cv-analysis *ngIf="visited.has('analysis')" [style.display]="tab === 'analysis' ? null : 'none'"
+      [user]="user" [jobs]="jobs" [cvs]="cvs" [jobId]="jobId" [cvId]="cvId"
+      (tabOpened)="open($event.tab, $event.jobId)"></app-cv-analysis>
+
+    <app-cv-rewrite *ngIf="visited.has('rewrite')" [style.display]="tab === 'rewrite' ? null : 'none'"
+      [user]="user" [jobs]="jobs" [cvs]="cvs" [jobId]="jobId" [cvId]="cvId"
+      (thinking)="thinking = $event" (saved)="loadCvs()"></app-cv-rewrite>
+  </ng-container>
+
+  <app-recommendations *ngIf="visited.has('recommendations')" [style.display]="tab === 'recommendations' ? null : 'none'"
+    [user]="user" [jobs]="jobs" (changed)="update($event)" (tabOpened)="open($event.tab, $event.jobId)"></app-recommendations>
+
+  <app-interview-practice *ngIf="visited.has('interview')" [style.display]="tab === 'interview' ? null : 'none'"
+    [user]="user" [jobs]="jobs" [jobId]="jobId" (thinking)="thinking = $event" (changed)="update($event)"></app-interview-practice>
+
+</ng-container>

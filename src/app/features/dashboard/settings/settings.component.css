@@ -1,0 +1,253 @@
+.themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.theme {
+  display: grid;
+  gap: 13px;
+  padding: 12px 12px 15px;
+  border: 2px solid var(--line);
+  border-radius: 19px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.theme:hover {
+  transform: translateY(-3px);
+}
+
+.theme.chosen {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+}
+
+.theme.chosen strong::before {
+  content: '✓ ';
+  color: #6366f1;
+}
+
+/* A small drawing of the dashboard, in the colors of each theme. */
+.mini {
+  --mini-bg: #f1f5f9;
+  --mini-surface: #ffffff;
+  --mini-line: #dbe3ee;
+  display: grid;
+  grid-template-columns: 27% 1fr;
+  grid-template-rows: 20px 1fr;
+  gap: 8px;
+  overflow: hidden;
+  height: 178px;
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--mini-bg);
+}
+
+.mini-dark {
+  --mini-bg: #0b1120;
+  --mini-surface: #1a2438;
+  --mini-line: #33425a;
+}
+
+.mini-bar {
+  grid-column: 1 / -1;
+  border-radius: 6px;
+  background: var(--mini-surface);
+}
+
+.mini-side,
+.mini-page {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: 9px;
+  border-radius: 8px;
+  background: var(--mini-surface);
+}
+
+.mini-page {
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  background: none;
+}
+
+.mini-side i {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--mini-line);
+}
+
+.mini-side i:first-child {
+  background: var(--gradient);
+}
+
+.mini-page i {
+  height: 47px;
+  border-radius: 8px;
+  background: var(--mini-surface);
+}
+
+.mini-page .mini-hero {
+  grid-column: 1 / -1;
+  height: 72px;
+  background:
+    radial-gradient(circle at 78% 42%, #a855f7, transparent 42%),
+    linear-gradient(120deg, #1e2a78, #4c1d95);
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 24px;
+}
+
+.choices b {
+  margin-right: 6px;
+  color: #6366f1;
+}
+
+.account {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.account div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.account dt {
+  color: var(--muted);
+}
+
+.account dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.switches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.switches li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+
+.switches li:last-child {
+  padding-bottom: 0;
+}
+
+.switches li > div {
+  display: grid;
+  gap: 3px;
+  font-size: 15px;
+}
+
+.switches span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.switch {
+  flex-shrink: 0;
+  width: 52px;
+  height: 30px;
+  padding: 3px;
+  border: none;
+  border-radius: 30px;
+  background: #94a3b8;
+  transition: background 0.2s;
+}
+
+.switch i {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
+  transition: transform 0.2s;
+}
+
+.switch[aria-checked='true'] {
+  background: var(--gradient);
+}
+
+.switch[aria-checked='true'] i {
+  transform: translateX(22px);
+}
+
+.switch:focus-visible {
+  outline: 3px solid #818cf8;
+  outline-offset: 3px;
+}
+
+.notice {
+  margin: 0 0 20px;
+  padding: 13px 16px;
+  border: 1px solid rgba(234, 88, 12, 0.3);
+  border-radius: 13px;
+  background: rgba(234, 88, 12, 0.08);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+form .btn {
+  justify-self: start;
+}
+
+.panel > .success,
+.panel > .error {
+  margin-top: 16px;
+}
+
+.data {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+
+  form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mini {
+    height: 130px;
+  }
+
+  .mini-page .mini-hero {
+    height: 46px;
+  }
+
+  .mini-page i {
+    height: 28px;
+  }
+}

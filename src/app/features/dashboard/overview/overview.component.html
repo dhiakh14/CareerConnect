@@ -1,0 +1,173 @@
+<ng-container *ngIf="auth.user as user">
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>{{ 'dashboard.overview.welcome' | translate: { name: user.firstName } }}</h1>
+      <p>{{ (user.skills.length > 0 ? 'dashboard.overview.intro' : 'dashboard.overview.introEmpty') | translate }}</p>
+
+      <div class="goals" role="group" [attr.aria-label]="'dashboard.overview.goal' | translate">
+        <button *ngFor="let item of goals" type="button"
+                [class.chosen]="item === goal" [attr.aria-pressed]="item === goal"
+                (click)="update({ goal: item })">
+          {{ 'dashboard.overview.goals.' + item | translate }}
+        </button>
+      </div>
+
+      <div class="target" *ngIf="target as match">
+        <span class="target-score">{{ match.score }}<small>%</small></span>
+        <div>
+          <strong>{{ match.job.title }}</strong>
+          <span>{{ match.job.company }} · {{ match.job.location }}</span>
+          <a [routerLink]="['/jobs', match.job.id]">{{ 'job.details' | translate }}</a>
+          <a routerLink="/dashboard" fragment="training" *ngIf="match.missing.length > 0">
+            {{ 'dashboard.overview.missing' | translate: { count: match.missing.length } }}
+          </a>
+          <span *ngIf="match.missing.length === 0">{{ 'dashboard.overview.nothingMissing' | translate }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="radar">
+      <app-career-radar
+        [matches]="radarMatches"
+        [selectedId]="target?.job?.id"
+        [skillCount]="user.skills.length"
+        [initials]="user.firstName.charAt(0) + user.lastName.charAt(0)"
+        (selected)="choose($event)">
+      </app-career-radar>
+      <p class="legend">
+        <span class="job-dot">{{ 'dashboard.overview.jobs' | translate }}</span>
+        <span class="internship-dot">{{ 'dashboard.overview.internships' | translate }}</span>
+        <span class="skill-dot">{{ 'dashboard.overview.yourSkills' | translate }}</span>
+      </p>
+    </div>
+
+    <div class="figures">
+      <a routerLink="/dashboard/profile">
+        <strong>{{ completion(user) }}%</strong>
+        <span>{{ 'dashboard.overview.completion' | translate }}</span>
+      </a>
+      <a routerLink="/dashboard/saved">
+        <strong>{{ jobService.savedJobs.length }}</strong>
+        <span>{{ 'dashboard.overview.saved' | translate }}</span>
+      </a>
+      <a routerLink="/dashboard/applications">
+        <strong>{{ applications.length }}</strong>
+        <span>{{ 'dashboard.overview.applications' | translate }}</span>
+      </a>
+      <a routerLink="/dashboard/applications">
+        <strong>{{ interviewCount }}</strong>
+        <span>{{ 'dashboard.overview.interviews' | translate }}</span>
+      </a>
+    </div>
+  </section>
+
+  <app-profile-panel [user]="user" [suggestions]="suggestions" (changed)="update($event)"></app-profile-panel>
+
+  <div class="two-columns">
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>{{ 'dashboard.overview.recommended' | translate }}</h2>
+        <span class="demo">{{ 'dashboard.demo' | translate }}</span>
+      </div>
+      <p class="panel-hint">{{ 'dashboard.overview.scoreRule' | translate }}</p>
+
+      <ul class="offers">
+        <li *ngFor="let match of visibleMatches; trackBy: trackByJob" [class.chosen]="match.job.id === target?.job?.id">
+          <button type="button" class="offer" [attr.aria-pressed]="match.job.id === target?.job?.id" (click)="choose(match)">
+            <span class="logo" aria-hidden="true" [style.background]="match.job.color">{{ match.job.logo }}</span>
+            <span class="job">
+              <strong>{{ match.job.title }}</strong>
+              <span>{{ match.job.company }} · {{ 'job.types.' + match.job.type | translate }}</span>
+            </span>
+            <strong class="score">{{ match.score }}%</strong>
+            <span class="meter"><span [style.width.%]="match.score"></span></span>
+          </button>
+          <button type="button" class="heart"
+                  [class.saved]="jobService.isSaved(match.job)"
+                  [attr.aria-pressed]="jobService.isSaved(match.job)"
+                  [attr.aria-label]="('job.save' | translate) + ' : ' + match.job.title"
+                  (click)="jobService.toggleSaved(match.job)">
+            {{ jobService.isSaved(match.job) ? '♥' : '♡' }}
+          </button>
+        </li>
+      </ul>
+      <button type="button" class="show-all" *ngIf="visibleMatches.length < matches.length" (click)="showAll = true">
+        {{ 'dashboard.overview.showAll' | translate: { count: matches.length } }}
+      </button>
+    </section>
+
+    <section class="panel training" *ngIf="target as match">
+      <span id="training" class="anchor"></span>
+      <div class="panel-header">
+        <h2>{{ 'dashboard.training.title' | translate }}</h2>
+        <span class="demo">{{ 'dashboard.demo' | translate }}</span>
+      </div>
+      <p class="panel-hint">{{ 'dashboard.training.hint' | translate: { title: match.job.title, company: match.job.company } }}</p>
+
+      <div class="chips">
+        <span class="chip owned" *ngFor="let skill of match.owned">{{ skill }}</span>
+        <span class="chip missing" *ngFor="let skill of match.missing">{{ skill }}</span>
+      </div>
+
+      <div class="projection" *ngIf="trainings.length > 0">
+        <strong>{{ match.score }}%</strong>
+        <span class="meter">
+          <span class="after" [style.width.%]="scoreAfterTraining"></span>
+          <span [style.width.%]="match.score"></span>
+        </span>
+        <strong>{{ scoreAfterTraining }}%</strong>
+      </div>
+
+      <details *ngFor="let training of trainings; trackBy: trackBySkill; let first = first" [open]="first">
+        <summary>
+          <span class="job">
+            <strong>{{ 'dashboard.training.course' | translate: { skill: training.skill } }}</strong>
+            <span>{{ 'dashboard.training.duration' | translate: { hours: training.hours } }}</span>
+          </span>
+          <span class="gain">+{{ gain(training) }}%</span>
+        </summary>
+        <ol>
+          <li *ngFor="let topic of topics(training)">{{ topic }}</li>
+        </ol>
+        <button type="button" class="btn btn-outline" (click)="learned(training)">
+          {{ 'dashboard.training.learned' | translate }}
+        </button>
+      </details>
+
+      <p class="all-learned" *ngIf="trainings.length === 0">
+        {{ 'dashboard.training.done' | translate }}
+        <a routerLink="/dashboard" fragment="interview">{{ 'dashboard.training.toInterview' | translate }}</a>
+      </p>
+    </section>
+
+  </div>
+
+  <app-preparation-panel [user]="user" [target]="target" (changed)="update($event)"></app-preparation-panel>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h2>{{ 'dashboard.overview.recent' | translate }}</h2>
+      <span class="demo">{{ 'dashboard.demo' | translate }}</span>
+      <a routerLink="/dashboard/applications">{{ 'dashboard.overview.seeAll' | translate }}</a>
+    </div>
+
+    <ul class="applications">
+      <li *ngFor="let application of recentApplications">
+        <span class="logo" aria-hidden="true" [style.background]="application.job.color">{{ application.job.logo }}</span>
+        <div class="job">
+          <strong><a [routerLink]="['/jobs', application.job.id]">{{ application.job.title }}</a></strong>
+          <span>{{ application.job.company }} · <time [attr.datetime]="application.appliedAt">{{ formatDate(application.appliedAt) }}</time></span>
+        </div>
+        <div class="path" aria-hidden="true" [ngClass]="'path-' + application.status">
+          <i *ngFor="let step of steps" [class.passed]="step <= progress(application.status)"></i>
+        </div>
+        <span class="status" [ngClass]="'status-' + application.status">
+          {{ 'dashboard.status.' + application.status | translate }}
+        </span>
+      </li>
+    </ul>
+  </section>
+
+</ng-container>

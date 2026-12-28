@@ -1,0 +1,103 @@
+<ng-container *ngIf="auth.user as user">
+
+  <header class="heading">
+    <h1 class="page-title">{{ 'settings.title' | translate }}</h1>
+    <p class="page-text">{{ 'settings.intro' | translate }}</p>
+  </header>
+
+  <section class="panel">
+    <div class="panel-header"><h2>{{ 'settings.theme.title' | translate }}</h2></div>
+    <div class="themes" role="group" [attr.aria-label]="'settings.theme.title' | translate">
+      <button *ngFor="let dark of [false, true]" type="button" class="theme" [class.chosen]="theme.isDark === dark"
+              [attr.aria-pressed]="theme.isDark === dark" (click)="setTheme(dark)">
+        <span class="mini" [class.mini-dark]="dark" aria-hidden="true">
+          <i class="mini-bar"></i>
+          <span class="mini-side"><i></i><i></i><i></i></span>
+          <span class="mini-page"><i class="mini-hero"></i><i></i><i></i></span>
+        </span>
+        <strong>{{ (dark ? 'settings.theme.dark' : 'settings.theme.light') | translate }}</strong>
+      </button>
+    </div>
+  </section>
+
+  <div class="two-columns">
+    <section class="panel">
+      <div class="panel-header"><h2>{{ 'settings.language' | translate }}</h2></div>
+      <div class="choices" role="group" [attr.aria-label]="'settings.language' | translate">
+        <button *ngFor="let item of languages" type="button" [attr.lang]="item.code" [class.chosen]="language.current === item.code"
+                [attr.aria-pressed]="language.current === item.code" (click)="setLanguage(item.code)">
+          <b>{{ item.code | uppercase }}</b> {{ item.name }}
+        </button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>{{ 'settings.account.title' | translate }}</h2>
+        <a routerLink="/dashboard/profile">{{ 'settings.account.edit' | translate }}</a>
+      </div>
+      <dl class="account">
+        <div><dt>{{ 'settings.account.name' | translate }}</dt><dd>{{ user.firstName }} {{ user.lastName }}</dd></div>
+        <div><dt>{{ 'auth.fields.email' | translate }}</dt><dd>{{ user.email }}</dd></div>
+        <div><dt>{{ 'settings.account.since' | translate }}</dt><dd>{{ memberSince }}</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-header"><h2>{{ 'settings.reminders.title' | translate }}</h2></div>
+    <p class="panel-hint">{{ 'settings.reminders.hint' | translate }}</p>
+    <ul class="switches">
+      <li *ngFor="let kind of reminders">
+        <div>
+          <strong [id]="'reminder-' + kind">{{ 'settings.reminders.' + kind + '.title' | translate }}</strong>
+          <span>{{ 'settings.reminders.' + kind + '.text' | translate }}</span>
+        </div>
+        <button type="button" role="switch" class="switch" [attr.aria-checked]="isOn(kind)"
+                [attr.aria-labelledby]="'reminder-' + kind" (click)="toggle(kind)"><i></i></button>
+      </li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header"><h2>{{ 'settings.password.title' | translate }}</h2></div>
+    <p class="notice">{{ 'settings.password.demo' | translate }}</p>
+    <form [formGroup]="form" (ngSubmit)="changePassword()" novalidate>
+      <div class="field">
+        <label for="current">{{ 'settings.password.current' | translate }}</label>
+        <input id="current" type="password" formControlName="current" autocomplete="current-password" [class.invalid]="fieldError(form.controls.current)">
+        <p class="field-error" *ngIf="fieldError(form.controls.current) as error">{{ error | translate }}</p>
+      </div>
+      <div class="field">
+        <label for="password">{{ 'settings.password.next' | translate }}</label>
+        <input id="password" type="password" formControlName="password" autocomplete="new-password" [class.invalid]="fieldError(form.controls.password)">
+        <p class="field-error" *ngIf="fieldError(form.controls.password) as error">{{ error | translate }}</p>
+      </div>
+      <div class="field">
+        <label for="confirmPassword">{{ 'auth.fields.confirmPassword' | translate }}</label>
+        <input id="confirmPassword" type="password" formControlName="confirmPassword" autocomplete="new-password" [class.invalid]="confirmError">
+        <p class="field-error" *ngIf="confirmError as error">{{ error | translate }}</p>
+      </div>
+      <button type="submit" class="btn btn-primary" [disabled]="saving">{{ (saving ? 'auth.loading' : 'settings.password.submit') | translate }}</button>
+    </form>
+    <p class="success" role="status" *ngIf="passwordDone">{{ 'settings.password.done' | translate }}</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header"><h2>{{ 'settings.data.title' | translate }}</h2></div>
+    <p class="panel-hint">{{ 'settings.data.hint' | translate }}</p>
+    <div class="data" *ngIf="!confirming; else confirm">
+      <button type="button" class="quiet" (click)="exportData()">{{ 'settings.data.export' | translate }}</button>
+      <button type="button" class="quiet danger" (click)="confirming = true">{{ 'settings.data.delete' | translate }}</button>
+    </div>
+    <ng-template #confirm>
+      <div class="data" role="alert">
+        <span>{{ 'settings.data.confirm' | translate }}</span>
+        <button type="button" class="quiet danger" [disabled]="deleting" (click)="deleteAccount()">{{ 'settings.data.yes' | translate }}</button>
+        <button type="button" class="quiet" [disabled]="deleting" (click)="confirming = false">{{ 'cv.versions.cancel' | translate }}</button>
+      </div>
+    </ng-template>
+    <p class="error" role="alert" *ngIf="dataError">{{ dataError | translate }}</p>
+  </section>
+
+</ng-container>

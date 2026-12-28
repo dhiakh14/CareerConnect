@@ -1,0 +1,32 @@
+<section class="panel">
+  <div class="panel-header">
+    <h2>{{ 'cv.skills.title' | translate }}</h2>
+    <strong class="percent" *ngIf="total > 0">{{ total }}</strong>
+  </div>
+  <p class="panel-hint">{{ (total > 0 ? 'cv.skills.hint' : 'cv.skills.none') | translate }}</p>
+
+  <div class="groups" *ngIf="total > 0">
+    <div *ngFor="let group of groups">
+      <h3 *ngIf="group.category || group.elsewhere">{{ group.category || ('cv.skills.others' | translate) }}</h3>
+      <div class="chips">
+        <ng-container *ngFor="let skill of group.skills">
+          <span class="chip owned" *ngIf="isOwned(skill); else toAdd">{{ skill.name }}</span>
+          <ng-template #toAdd>
+            <button type="button" [attr.aria-label]="'cv.skills.addOne' | translate: { skill: skill.name }"
+                    (click)="added.emit([skill])">+ {{ skill.name }}</button>
+          </ng-template>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="btn btn-primary" *ngIf="missing.length > 0" (click)="added.emit(missing)">
+    {{ 'cv.skills.addAll' | translate: { count: missing.length } }}
+  </button>
+  <p class="done" *ngIf="total > 0 && missing.length === 0">✓ {{ 'cv.skills.allAdded' | translate }}</p>
+
+  <div class="absent" *ngIf="absent.length > 0">
+    <h3>{{ 'cv.skills.absent' | translate }}</h3>
+    <div class="chips"><span class="chip missing" *ngFor="let skill of absent">{{ skill }}</span></div>
+  </div>
+</section>

@@ -1,0 +1,244 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: min(680px, calc(100vh - 130px));
+  min-height: 480px;
+}
+
+.clear {
+  margin-left: auto;
+}
+
+.messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 18px;
+  min-height: 0;
+  margin: 0 -24px;
+  padding: 22px 24px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(147, 51, 234, 0.07), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(37, 99, 235, 0.07), transparent 45%);
+}
+
+.welcome {
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  margin: auto;
+  text-align: center;
+}
+
+.welcome strong {
+  margin-top: 6px;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.welcome p {
+  max-width: 460px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ideas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 620px;
+  margin-top: 14px;
+}
+
+.ideas button {
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.ideas button:hover {
+  border-color: #6366f1;
+  transform: translateY(-2px);
+}
+
+.message {
+  display: flex;
+  gap: 11px;
+  max-width: min(640px, 92%);
+}
+
+.message.user {
+  align-self: flex-end;
+}
+
+.face {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--gradient);
+  color: #fff;
+}
+
+.bubble {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 5px 18px 18px;
+  background: var(--surface);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.bubble p {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.user .bubble {
+  border: none;
+  border-radius: 18px 5px 18px 18px;
+  background: var(--gradient);
+  color: #fff;
+}
+
+.offer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: border-color 0.2s;
+}
+
+.offer:hover {
+  border-color: #6366f1;
+}
+
+.offer .logo {
+  flex-shrink: 0;
+}
+
+.offer .job {
+  flex: 1;
+  line-height: 1.35;
+}
+
+.offer app-score-ring {
+  font-size: 12px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 48px;
+}
+
+.typing i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6366f1;
+  animation: bounce 0.9s infinite alternate ease-in-out;
+}
+
+.typing i:nth-child(2) { animation-delay: 0.2s; }
+.typing i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  to { transform: translateY(-6px); opacity: 0.4; }
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin: 0 -24px -24px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+}
+
+.composer textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 50px;
+  max-height: 150px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  outline: none;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.5;
+  resize: none;
+  field-sizing: content;
+}
+
+.composer textarea:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+}
+
+.composer .btn {
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border-radius: 14px;
+}
+
+.composer svg {
+  width: 21px;
+  height: 21px;
+}
+
+@media (max-width: 768px) {
+
+  .messages,
+  .composer {
+    margin-right: -18px;
+    margin-left: -18px;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .composer {
+    margin-bottom: -18px;
+  }
+
+  .ideas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .typing i {
+    animation: none;
+  }
+}

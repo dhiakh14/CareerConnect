@@ -1,0 +1,119 @@
+:host {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The component places these labels on the 3D shapes, starting from the top left corner. */
+.core,
+.planet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  color: #fff;
+  font-weight: 800;
+}
+
+.core {
+  font-size: 21px;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 8px rgba(30, 27, 75, 0.7);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.planet {
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 15px;
+}
+
+.letter {
+  text-shadow: 0 1px 5px rgba(15, 23, 42, 0.75);
+}
+
+.planet:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Without WebGL, the shapes are simple discs. */
+:host(.flat) .planet,
+:host(.flat) .core {
+  background: #7c3aed;
+  border-radius: 50%;
+}
+
+:host(.flat) .internship {
+  background: #0891b2;
+}
+
+.tag {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  padding: 4px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  background: rgba(15, 16, 52, 0.78);
+  color: #dbe3ff;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: background 0.2s, color 0.2s;
+}
+
+/* The offers at the back carry their label above, so that it never covers the candidate. */
+.planet.behind .tag {
+  top: auto;
+  bottom: calc(100% + 1px);
+}
+
+.company {
+  margin-right: 3px;
+}
+
+.tag strong {
+  color: #fff;
+}
+
+.planet:hover .tag {
+  background: #312e81;
+}
+
+.planet.selected .tag {
+  border-color: #fff;
+  background: #fff;
+  color: #312e81;
+}
+
+.planet.selected .tag strong {
+  color: #6d28d9;
+}
+
+@media (max-width: 600px) {
+
+  .tag {
+    padding: 3px 7px;
+    font-size: 10px;
+  }
+
+  .planet:not(.selected) .company {
+    display: none;
+  }
+}

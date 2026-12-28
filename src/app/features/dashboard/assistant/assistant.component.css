@@ -1,0 +1,84 @@
+app-assistant-orb {
+  height: 310px;
+}
+
+.hero {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+}
+
+.demo-badge {
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border: 1px solid rgba(253, 186, 116, 0.5);
+  border-radius: 20px;
+  background: rgba(234, 88, 12, 0.22);
+  color: #fed7aa;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  scroll-margin-top: 96px;
+}
+
+.tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tools button:hover {
+  background: rgba(79, 70, 229, 0.09);
+  color: var(--text);
+}
+
+.tools .chosen,
+.tools .chosen:hover {
+  background: var(--gradient);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+}
+
+.tools svg {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+}
+
+@media (max-width: 900px) {
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  app-assistant-orb {
+    height: 250px;
+  }
+
+  .tools {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .tools button {
+    flex-shrink: 0;
+    padding: 10px 15px;
+  }
+}

@@ -1,0 +1,42 @@
+<section class="panel">
+  <div class="panel-header">
+    <h2>{{ 'dashboard.cvCheck.title' | translate }}</h2>
+    <strong class="percent">{{ score }}%</strong>
+  </div>
+  <p class="panel-hint">
+    {{ 'dashboard.cvCheck.hint' | translate }}
+    <strong *ngIf="cv && !showLink">{{ 'dashboard.cvCheck.file' | translate: { name: cv.name } }}</strong>
+  </p>
+
+  <div class="meter" aria-hidden="true"><span [style.width.%]="score"></span></div>
+
+  <a class="main-cv" routerLink="/dashboard/cv" *ngIf="showLink">
+    <img *ngIf="cv" [src]="cv.thumbnail" alt="">
+    <span>
+      <strong>{{ (cv ? 'dashboard.cvCheck.file' : 'dashboard.cvCheck.noFile') | translate: { name: cv?.name } }}</strong>
+      <small>{{ (cv ? 'dashboard.cvCheck.open' : 'dashboard.cvCheck.noFileText') | translate }}</small>
+    </span>
+  </a>
+
+  <div class="points">
+    <label *ngFor="let point of points" [class.checked]="isChecked(point)">
+      <input type="checkbox" [checked]="isChecked(point)" (change)="toggle(point)">
+      <span>
+        {{ 'dashboard.cvCheck.' + point | translate }}
+        <small *ngIf="finding(point) as found" [class.seen]="found.seen">
+          {{ 'dashboard.cvCheck.' + found.key | translate: found.values }}
+        </small>
+      </span>
+    </label>
+  </div>
+
+  <div class="keywords" *ngIf="target as match">
+    <strong>{{ 'dashboard.cvCheck.keywords' | translate: { company: match.job.company } }}</strong>
+    <div class="chips" *ngIf="match.owned.length > 0; else noKeyword">
+      <span class="chip owned" *ngFor="let skill of match.owned">{{ skill }}</span>
+    </div>
+    <ng-template #noKeyword>
+      <span class="keywords-text">{{ 'dashboard.cvCheck.noKeyword' | translate }}</span>
+    </ng-template>
+  </div>
+</section>

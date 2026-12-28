@@ -1,0 +1,60 @@
+<section class="panel chat">
+  <div class="panel-header">
+    <h2>{{ 'assistant.chat.title' | translate }}</h2>
+    <span class="demo" *ngIf="ai.isDemo">{{ 'assistant.demoAnswers' | translate }}</span>
+    <button type="button" class="quiet clear" *ngIf="messages.length > 0" (click)="clear()">{{ 'assistant.chat.clear' | translate }}</button>
+  </div>
+
+  <div #scroll class="messages" role="log" tabindex="0" [attr.aria-label]="'assistant.chat.title' | translate">
+
+    <div class="welcome" *ngIf="messages.length === 0">
+      <span class="empty-icon" aria-hidden="true">✦</span>
+      <strong>{{ 'assistant.chat.welcome' | translate: { name: user.firstName } }}</strong>
+      <p>{{ 'assistant.chat.welcomeText' | translate }}</p>
+      <div class="ideas">
+        <button *ngFor="let idea of ideas" #text type="button" (click)="send(text.innerText)">
+          {{ 'assistant.chat.ideas.' + idea | translate }}
+        </button>
+      </div>
+    </div>
+
+    <div *ngFor="let message of messages" class="message" [ngClass]="message.role">
+      <span class="face" aria-hidden="true" *ngIf="message.role === 'assistant'">✦</span>
+      <div class="bubble">
+        <p>{{ message.text }}</p>
+        <a class="offer" *ngFor="let job of jobsOf(message)" [routerLink]="['/jobs', job.id]">
+          <span class="logo" aria-hidden="true" [style.background]="job.color">{{ job.logo }}</span>
+          <span class="job">
+            <strong>{{ job.title }}</strong>
+            <span>{{ job.company }} · {{ job.location }}</span>
+          </span>
+          <app-score-ring [score]="score(job)"></app-score-ring>
+        </a>
+        <div class="links" *ngIf="message.links as links">
+          <button *ngFor="let link of links" type="button" class="quiet" (click)="open(link)">
+            {{ 'assistant.links.' + link.label | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="message assistant" *ngIf="waiting">
+      <span class="face" aria-hidden="true">✦</span>
+      <div class="bubble typing" role="status" [attr.aria-label]="'assistant.chat.typing' | translate"><i></i><i></i><i></i></div>
+    </div>
+    <p class="error" role="alert" *ngIf="failed">
+      {{ 'assistant.failed' | translate }}
+      <button type="button" class="quiet" (click)="ask()">{{ 'assistant.retry' | translate }}</button>
+    </p>
+  </div>
+
+  <form class="composer" (ngSubmit)="send(question)">
+    <textarea name="question" rows="1" maxlength="600" [(ngModel)]="question" (keydown.enter)="onEnter($event)"
+              [placeholder]="'assistant.chat.placeholder' | translate"
+              [attr.aria-label]="'assistant.chat.placeholder' | translate"></textarea>
+    <button type="submit" class="btn btn-primary" [disabled]="waiting || !question.trim()" [attr.aria-label]="'assistant.chat.send' | translate">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-5 16-3.5-6.5zM11.5 13.5 20 4"/></svg>
+    </button>
+  </form>
+</section>

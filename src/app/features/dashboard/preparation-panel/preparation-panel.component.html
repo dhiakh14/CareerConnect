@@ -1,0 +1,39 @@
+<app-cv-checklist [user]="user" [cv]="mainCv" [target]="target" [showLink]="true" (changed)="changed.emit($event)"></app-cv-checklist>
+
+<section class="panel interview" *ngIf="question">
+  <span id="interview" class="anchor"></span>
+  <div class="panel-header">
+    <h2>{{ 'dashboard.interview.title' | translate }}</h2>
+    <strong class="percent">{{ practisedCount }}/{{ questions.length }}</strong>
+  </div>
+  <p class="panel-hint">{{ 'dashboard.interview.hint' | translate }}</p>
+
+  <button type="button" class="card" [class.flipped]="flipped" [attr.aria-pressed]="flipped" (click)="flipped = !flipped">
+    <span class="face front" [attr.aria-hidden]="flipped">
+      <small>{{ question.skill || ('dashboard.interview.general' | translate) }}</small>
+      <span class="card-text">{{ 'dashboard.interview.' + question.key + '.question' | translate: { skill: question.skill } }}</span>
+      <em>{{ 'dashboard.interview.showAdvice' | translate }}</em>
+    </span>
+    <span class="face back" [attr.aria-hidden]="!flipped">
+      <small>{{ 'dashboard.interview.advice' | translate }}</small>
+      <span class="card-text">{{ 'dashboard.interview.' + question.key + '.advice' | translate: { skill: question.skill } }}</span>
+      <em>{{ 'dashboard.interview.showQuestion' | translate }}</em>
+    </span>
+  </button>
+
+  <div class="dots">
+    <button *ngFor="let item of questions; let i = index" type="button"
+            [class.current]="i === position" [class.practised]="isPractised(item)"
+            [attr.aria-label]="('dashboard.interview.number' | translate) + ' ' + (i + 1)"
+            (click)="show(i)"></button>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-outline" [attr.aria-pressed]="isPractised(question)" (click)="togglePractised()">
+      {{ (isPractised(question) ? 'dashboard.interview.ready' : 'dashboard.interview.markReady') | translate }}
+    </button>
+    <button type="button" class="btn btn-primary" (click)="show(position + 1)">
+      {{ 'dashboard.interview.next' | translate }}
+    </button>
+  </div>
+</section>

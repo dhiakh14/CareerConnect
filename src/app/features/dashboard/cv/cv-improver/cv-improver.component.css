@@ -1,0 +1,344 @@
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 26px;
+  margin-top: 22px;
+}
+
+.points {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.point {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.ticked {
+  border-color: rgba(99, 102, 241, 0.5);
+  background: linear-gradient(120deg, rgba(37, 99, 235, 0.06), rgba(147, 51, 234, 0.1));
+}
+
+.tick {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.tick input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: #6d4aed;
+}
+
+.tick span {
+  display: grid;
+  gap: 3px;
+}
+
+.tick small {
+  color: #c2410c;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tick small.ok {
+  color: #15803d;
+}
+
+.form {
+  display: grid;
+  gap: 8px;
+  padding: 0 16px 16px 48px;
+}
+
+.form label,
+.content label {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form p,
+.content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+input[type='text'],
+textarea,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+input[type='text']:focus,
+textarea:focus,
+select:focus {
+  border-color: #6366f1;
+  outline: 3px solid rgba(99, 102, 241, 0.2);
+}
+
+input[aria-invalid='true'] {
+  border-color: #ef4444;
+}
+
+.form .wrong {
+  color: #b91c1c;
+}
+
+.lines {
+  display: grid;
+  gap: 12px;
+  max-height: 440px;
+  margin: 4px -8px 0;
+  padding: 0 8px 4px;
+  overflow-y: auto;
+}
+
+.verb-line {
+  display: grid;
+  gap: 7px;
+  padding-left: 12px;
+  border-left: 3px solid #ea580c;
+}
+
+.verb-line.ok {
+  border-color: #16a34a;
+}
+
+.verb-line > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.verb-line select {
+  width: auto;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.quiet {
+  width: fit-content;
+  padding: 5px 0;
+  border: none;
+  background: none;
+  color: #4f46e5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.quiet:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.language {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 34px;
+  gap: 8px;
+}
+
+.remove {
+  width: 34px;
+  height: 40px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+}
+
+.remove:hover {
+  background: rgba(220, 38, 38, 0.12);
+  color: #ef4444;
+}
+
+/* The whole content, to correct what was read wrongly */
+
+.content {
+  padding: 14px 16px;
+  border: 1px dashed var(--muted);
+  border-radius: 15px;
+}
+
+.content summary {
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.content[open] summary {
+  margin-bottom: 10px;
+}
+
+.content label {
+  display: block;
+  margin: 12px 0 6px;
+}
+
+fieldset {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  margin: 20px 0 0;
+  padding: 0;
+  border: none;
+}
+
+legend {
+  margin-bottom: 8px;
+  color: #6d28d9;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.edit-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 6px;
+}
+
+.edit-line textarea {
+  font-size: 13px;
+}
+
+.entry textarea {
+  font-weight: 700;
+}
+
+/* The new CV */
+
+.result {
+  position: sticky;
+  top: 100px;
+  display: grid;
+  gap: 12px;
+}
+
+.paper {
+  max-height: calc(100vh - 430px);
+  min-height: 340px;
+  padding: 18px;
+  overflow-y: auto;
+  border: 1px solid rgba(129, 140, 248, 0.28);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 90% 0%, rgba(124, 58, 237, 0.6), transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(37, 99, 235, 0.55), transparent 50%),
+    #14164a;
+}
+
+.paper p {
+  margin: 120px 0 0;
+  color: #cdd5fb;
+  font-size: 14px;
+  text-align: center;
+}
+
+.pages {
+  transition: opacity 0.2s;
+}
+
+.building .pages {
+  opacity: 0.55;
+}
+
+/* The component adds the pages itself, so Angular does not mark them. */
+.pages ::ng-deep canvas {
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  border-radius: 5px;
+  box-shadow: 0 16px 36px rgba(5, 6, 30, 0.5);
+}
+
+.todo {
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 11px;
+  background: rgba(234, 88, 12, 0.11);
+  color: #c2410c;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+}
+
+.layout-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+:host-context(.dark) .tick input { color-scheme: dark; }
+:host-context(.dark) .tick small,
+:host-context(.dark) .todo { color: #fdba74; }
+:host-context(.dark) .tick small.ok { color: #86efac; }
+:host-context(.dark) .form .wrong { color: #fca5a5; }
+:host-context(.dark) .quiet { color: #a5b4fc; }
+:host-context(.dark) legend { color: #c4b5fd; }
+
+@media (max-width: 900px) {
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .result {
+    position: static;
+  }
+
+  .paper {
+    max-height: 560px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .form {
+    padding-left: 16px;
+  }
+
+  .paper {
+    padding: 10px;
+  }
+}

@@ -1,0 +1,195 @@
+<ng-container *ngIf="auth.user as user">
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>{{ 'profile.title' | translate }}</h1>
+      <p>{{ 'profile.intro' | translate }}</p>
+
+      <div class="completion">
+        <app-score-ring [score]="completion"></app-score-ring>
+        <div>
+          <strong>{{ (missing.length > 0 ? 'profile.toComplete' : 'profile.complete') | translate }}</strong>
+          <div class="missing">
+            <button *ngFor="let part of missing" type="button" (click)="goTo(part)">+ {{ 'profile.parts.' + part | translate }}</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="hero-button" *ngIf="mainCv as cv" [disabled]="importing" (click)="importCv(cv)">
+        {{ (importing ? 'cv.reading' : 'profile.import') | translate: { name: cv.name } }}
+      </button>
+    </div>
+    <app-profile-card [user]="preview" [texts]="cardTexts"></app-profile-card>
+    <p class="hero-note">{{ 'profile.storage' | translate }}</p>
+  </section>
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+
+    <section class="panel">
+      <div class="panel-header"><h2>{{ 'profile.sections.identity' | translate }}</h2></div>
+
+      <div class="photo">
+        <span class="picture" aria-hidden="true">
+          <img *ngIf="user.photo; else initials" [src]="user.photo" alt="">
+          <ng-template #initials>{{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}</ng-template>
+        </span>
+        <div>
+          <input #photo type="file" accept="image/jpeg,image/png,image/webp" hidden (change)="onPhoto(photo)">
+          <button type="button" id="profile-photo" class="quiet" (click)="photo.click()">
+            {{ (user.photo ? 'profile.changePhoto' : 'profile.addPhoto') | translate }}
+          </button>
+          <button type="button" class="quiet danger" *ngIf="user.photo" (click)="removePhoto()">{{ 'profile.removePhoto' | translate }}</button>
+          <p class="field-hint">{{ 'profile.photoHint' | translate }}</p>
+        </div>
+      </div>
+
+      <div class="fields">
+        <div class="field-pair">
+          <ng-container *ngTemplateOutlet="input; context: { field: form.controls.firstName, id: 'firstName', label: 'auth.fields.firstName', complete: 'given-name' }"></ng-container>
+          <ng-container *ngTemplateOutlet="input; context: { field: form.controls.lastName, id: 'lastName', label: 'auth.fields.lastName', complete: 'family-name' }"></ng-container>
+        </div>
+        <ng-container *ngTemplateOutlet="input; context: { field: form.controls.headline, id: 'profile-headline', label: 'dashboard.profile.headline', example: 'dashboard.profile.headlineExample', max: 80 }"></ng-container>
+        <div class="field-pair">
+          <ng-container *ngTemplateOutlet="input; context: { field: form.controls.email, id: 'email', label: 'auth.fields.email', type: 'email', complete: 'email' }"></ng-container>
+          <ng-container *ngTemplateOutlet="input; context: { field: form.controls.phone, id: 'profile-phone', label: 'profile.fields.phone', example: 'profile.examples.phone', type: 'tel', complete: 'tel' }"></ng-container>
+        </div>
+        <ng-container *ngTemplateOutlet="input; context: { field: form.controls.location, id: 'profile-location', label: 'dashboard.profile.location', example: 'dashboard.profile.locationExample', max: 60 }"></ng-container>
+        <div class="field">
+          <label for="profile-summary">{{ 'profile.fields.summary' | translate }}</label>
+          <textarea id="profile-summary" rows="4" formControlName="summary" [maxlength]="summaryLength"
+                    [placeholder]="'profile.examples.summary' | translate"></textarea>
+          <p class="field-hint count">{{ form.controls.summary.value.length }} / {{ summaryLength }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header"><h2>{{ 'profile.sections.goal' | translate }}</h2></div>
+      <p class="panel-hint">{{ 'profile.goalHint' | translate }}</p>
+      <div class="field-pair">
+        <div class="field">
+          <span class="label">{{ 'dashboard.overview.goal' | translate }}</span>
+          <div class="choices" role="group" [attr.aria-label]="'dashboard.overview.goal' | translate">
+            <button *ngFor="let goal of goals" type="button" [class.chosen]="form.controls.goal.value === goal"
+                    [attr.aria-pressed]="form.controls.goal.value === goal" (click)="choose(form.controls.goal, goal)">
+              {{ 'dashboard.overview.goals.' + goal | translate }}
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">{{ 'profile.fields.modes' | translate }}</span>
+          <div class="choices" role="group" [attr.aria-label]="'profile.fields.modes' | translate">
+            <button *ngFor="let mode of modes" type="button" [class.chosen]="form.controls.workModes.value.includes(mode)"
+                    [attr.aria-pressed]="form.controls.workModes.value.includes(mode)" (click)="toggleMode(mode)">
+              {{ 'job.modes.' + mode | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" formArrayName="education">
+      <div class="panel-header">
+        <h2>{{ 'profile.sections.education' | translate }}</h2>
+        <button type="button" id="profile-education" class="quiet add" (click)="addEducation()">+ {{ 'profile.add' | translate }}</button>
+      </div>
+      <p class="nothing" *ngIf="form.controls.education.length === 0">{{ 'profile.empty.education' | translate }}</p>
+      <div class="entry" *ngFor="let group of form.controls.education.controls; let i = index" [formGroupName]="i">
+        <div class="field-pair">
+          <ng-container *ngTemplateOutlet="input; context: { field: group.controls.degree, id: 'degree-' + i, label: 'profile.fields.degree', example: 'profile.examples.degree', max: 120 }"></ng-container>
+          <ng-container *ngTemplateOutlet="input; context: { field: group.controls.school, id: 'school-' + i, label: 'profile.fields.school', example: 'profile.examples.school', max: 120 }"></ng-container>
+          <ng-container *ngTemplateOutlet="number; context: { field: group.controls.startYear, id: 'startYear-' + i, label: 'profile.fields.startYear' }"></ng-container>
+          <ng-container *ngTemplateOutlet="number; context: { field: group.controls.endYear, id: 'endYear-' + i, label: 'profile.fields.endYear' }"></ng-container>
+        </div>
+        <p class="field-error" *ngIf="group.hasError('order')">{{ 'profile.errors.order' | translate }}</p>
+        <button type="button" class="quiet danger" (click)="remove(form.controls.education, i)">{{ 'profile.remove' | translate }}</button>
+      </div>
+    </section>
+
+    <section class="panel" formArrayName="experience">
+      <div class="panel-header">
+        <h2>{{ 'profile.sections.experience' | translate }}</h2>
+        <button type="button" id="profile-experience" class="quiet add" (click)="addExperience()">+ {{ 'profile.add' | translate }}</button>
+      </div>
+      <p class="nothing" *ngIf="form.controls.experience.length === 0">{{ 'profile.empty.experience' | translate }}</p>
+      <div class="entry" *ngFor="let group of form.controls.experience.controls; let i = index" [formGroupName]="i">
+        <div class="field-pair">
+          <ng-container *ngTemplateOutlet="input; context: { field: group.controls.title, id: 'title-' + i, label: 'profile.fields.jobTitle', example: 'profile.examples.jobTitle', max: 120 }"></ng-container>
+          <ng-container *ngTemplateOutlet="input; context: { field: group.controls.company, id: 'company-' + i, label: 'profile.fields.company', max: 120 }"></ng-container>
+          <ng-container *ngTemplateOutlet="input; context: { field: group.controls.start, id: 'start-' + i, label: 'profile.fields.start', example: 'profile.examples.month', type: 'month' }"></ng-container>
+          <ng-container *ngTemplateOutlet="input; context: { field: group.controls.end, id: 'end-' + i, label: 'profile.fields.end', example: 'profile.examples.month', type: 'month' }"></ng-container>
+        </div>
+        <p class="field-error" *ngIf="group.hasError('order')">{{ 'profile.errors.order' | translate }}</p>
+        <div class="field">
+          <label [for]="'description-' + i">{{ 'profile.fields.description' | translate }}</label>
+          <textarea [id]="'description-' + i" rows="3" maxlength="1000" formControlName="description"
+                    [placeholder]="'profile.examples.description' | translate"></textarea>
+        </div>
+        <button type="button" class="quiet danger" (click)="remove(form.controls.experience, i)">{{ 'profile.remove' | translate }}</button>
+      </div>
+    </section>
+
+    <div class="two-columns">
+      <section class="panel" formArrayName="languages">
+        <div class="panel-header">
+          <h2>{{ 'profile.sections.languages' | translate }}</h2>
+          <button type="button" id="profile-languages" class="quiet add" (click)="addLanguage()">+ {{ 'profile.add' | translate }}</button>
+        </div>
+        <p class="nothing" *ngIf="form.controls.languages.length === 0">{{ 'profile.empty.languages' | translate }}</p>
+        <div class="language field" *ngFor="let group of form.controls.languages.controls; let i = index" [formGroupName]="i">
+          <input type="text" maxlength="30" formControlName="name" [class.invalid]="problem(group.controls.name)"
+                 [attr.aria-label]="'cv.improve.languageName' | translate" [placeholder]="'cv.improve.languageName' | translate">
+          <select formControlName="level" [attr.aria-label]="'cv.improve.level' | translate">
+            <option *ngFor="let level of levels" [value]="level">{{ 'profile.levels.' + level | translate }}</option>
+          </select>
+          <button type="button" class="quiet danger" [attr.aria-label]="('profile.remove' | translate) + ' ' + group.controls.name.value"
+                  (click)="remove(form.controls.languages, i)">✕</button>
+        </div>
+      </section>
+
+      <section class="panel" formGroupName="links">
+        <div class="panel-header"><h2>{{ 'profile.sections.links' | translate }}</h2></div>
+        <div class="fields">
+          <div class="field" *ngFor="let name of linkFields; let first = first">
+            <label [for]="first ? 'profile-links' : 'link-' + name">{{ 'cv.improve.' + name | translate }}</label>
+            <input [id]="first ? 'profile-links' : 'link-' + name" type="url" [formControlName]="name" [placeholder]="linkExamples[name]"
+                   [class.invalid]="problem(form.controls.links.controls[name])">
+            <p class="field-error" *ngIf="problem(form.controls.links.controls[name]) as error">{{ error | translate }}</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="save-bar" [class.visible]="form.dirty || message || error">
+      <p role="status" [class.wrong]="error">{{ (error || message || 'profile.unsaved') | translate }}</p>
+      <ng-container *ngIf="form.dirty">
+        <button type="button" class="quiet" (click)="cancel()">{{ 'cv.versions.cancel' | translate }}</button>
+        <button type="submit" class="btn btn-primary">{{ 'profile.save' | translate }}</button>
+      </ng-container>
+      <button type="button" class="quiet" *ngIf="!form.dirty" (click)="message = ''; error = ''">OK</button>
+    </div>
+  </form>
+
+  <div id="profile-skills" tabindex="-1">
+    <app-profile-panel [user]="user" [suggestions]="suggestions" [skillsOnly]="true" (changed)="updateUser($event)"></app-profile-panel>
+  </div>
+
+  <ng-template #input let-field="field" let-id="id" let-label="label" let-example="example" let-type="type" let-complete="complete" let-max="max">
+    <div class="field">
+      <label [for]="id">{{ label | translate }}</label>
+      <input [id]="id" [type]="type || 'text'" [formControl]="field" [attr.maxlength]="max || null" [attr.autocomplete]="complete || 'off'"
+             [placeholder]="example ? (example | translate) : ''" [class.invalid]="problem(field)"
+             [attr.aria-invalid]="!!problem(field)" [attr.aria-describedby]="id + '-error'">
+      <p class="field-error" [id]="id + '-error'" *ngIf="problem(field) as error">{{ error | translate }}</p>
+    </div>
+  </ng-template>
+
+  <ng-template #number let-field="field" let-id="id" let-label="label">
+    <div class="field">
+      <label [for]="id">{{ label | translate }}</label>
+      <input [id]="id" type="number" [formControl]="field" [class.invalid]="problem(field)" [attr.aria-invalid]="!!problem(field)">
+      <p class="field-error" *ngIf="problem(field) as error">{{ error | translate }}</p>
+    </div>
+  </ng-template>
+
+</ng-container>

@@ -1,0 +1,56 @@
+<article class="job-card">
+
+  <div class="job-card-header">
+
+    <div class="job-company-logo"
+         [style.background]="job.color">
+      {{ job.logo }}
+    </div>
+
+    <button type="button" class="save-button"
+            [class.saved]="saved"
+            [attr.aria-pressed]="saved"
+            [attr.aria-label]="('job.save' | translate) + ' : ' + job.title"
+            [title]="(saved ? 'job.unsave' : 'job.save') | translate"
+            (click)="saveToggled.emit()">
+      {{ saved ? '♥' : '♡' }}
+    </button>
+
+  </div>
+
+  <div class="job-company-name">{{ job.company }}</div>
+
+  <h3>{{ job.title }}</h3>
+
+  <div class="job-location">
+    <span>⌖</span>
+    {{ job.location }}
+    <span class="location-dot">·</span>
+    {{ 'job.types.' + job.type | translate }}
+  </div>
+
+  <div class="job-tags">
+    <span *ngFor="let tag of job.tags">{{ tag }}</span>
+  </div>
+
+  <div class="job-card-divider"></div>
+
+  <div class="job-card-footer">
+
+    <div class="match-container" *ngIf="score !== null; else posted">
+      <span class="match-label">{{ 'job.match' | translate }}</span>
+      <strong>{{ score }}%</strong>
+    </div>
+    <ng-template #posted>
+      <span class="match-label">{{ timeAgo(job.postedAt, language.current) }}</span>
+    </ng-template>
+
+    <a class="job-details-button" [routerLink]="['/jobs', job.id]"
+       [attr.aria-label]="('job.details' | translate) + ' : ' + job.title">
+      {{ 'job.details' | translate }}
+      <span>↗</span>
+    </a>
+
+  </div>
+
+</article>

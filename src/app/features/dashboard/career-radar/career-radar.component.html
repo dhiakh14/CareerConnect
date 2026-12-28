@@ -1,0 +1,15 @@
+<canvas #canvas aria-hidden="true"></canvas>
+
+<span #core class="core" aria-hidden="true">{{ initials }}</span>
+
+<button *ngFor="let match of matches; trackBy: trackById"
+        #planet type="button" class="planet"
+        [class.selected]="match.job.id === selectedId"
+        [class.internship]="isInternship(match.job)"
+        [attr.data-id]="match.job.id"
+        [attr.aria-pressed]="match.job.id === selectedId"
+        [attr.aria-label]="match.job.title + ', ' + match.job.company + ', ' + match.score + ' %'"
+        (click)="selected.emit(match)">
+  <span class="letter" aria-hidden="true">{{ match.job.logo }}</span>
+  <span class="tag" aria-hidden="true"><span class="company">{{ match.job.company }}</span> <strong>{{ match.score }}%</strong></span>
+</button>

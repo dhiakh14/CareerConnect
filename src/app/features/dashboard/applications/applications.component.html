@@ -1,0 +1,139 @@
+<section class="hero">
+  <div class="hero-text">
+    <h1>{{ 'applications.title' | translate }}</h1>
+    <p>{{ 'applications.intro' | translate }}</p>
+    <a class="hero-button" routerLink="/jobs">{{ 'applications.findJobs' | translate }}</a>
+  </div>
+
+  <app-applications-scene [applications]="applications" [labels]="labels" (selected)="open($event)"></app-applications-scene>
+
+  <div class="figures">
+    <div><strong>{{ applications.length }}</strong><span>{{ 'applications.figures.total' | translate }}</span></div>
+    <div><strong>{{ active }}</strong><span>{{ 'applications.figures.active' | translate }}</span></div>
+    <div><strong>{{ count('interview') }}</strong><span>{{ 'applications.figures.interviews' | translate }}</span></div>
+    <div><strong>{{ answerRate }}%</strong><span>{{ 'applications.figures.answers' | translate }}</span></div>
+  </div>
+</section>
+
+<p class="examples" *ngIf="hasExamples">
+  <span>{{ 'applications.examples' | translate }}</span>
+  <button type="button" class="quiet" (click)="removeExamples()">{{ 'applications.removeExamples' | translate }}</button>
+</p>
+
+<section class="panel" *ngIf="reminders.length > 0">
+  <div class="panel-header">
+    <h2>{{ 'applications.reminders.title' | translate }}</h2>
+    <a routerLink="/dashboard/settings">{{ 'applications.reminders.settings' | translate }}</a>
+  </div>
+  <ul class="reminders">
+    <li *ngFor="let reminder of reminders" [ngClass]="reminder.kind">
+      <span class="reminder-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path *ngIf="reminder.kind === 'interview'" d="M5 6h14v14H5zM5 10.5h14M9 3.5v4M15 3.5v4"/>
+          <path *ngIf="reminder.kind === 'deadline'" d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v4.5l3 1.8"/>
+          <path *ngIf="reminder.kind === 'followUp'" d="M4 6h16v12H4zM4.5 7l7.5 6 7.5-6"/>
+        </svg>
+      </span>
+      <div>
+        <strong>{{ 'applications.reminders.' + reminder.kind | translate: { when: timeAgo(reminder.date, language.current) } }}</strong>
+        <span>{{ reminder.job.title }} · {{ reminder.job.company }}</span>
+      </div>
+      <button type="button" class="quiet" *ngIf="reminder.applicationId; else toJob" (click)="open(reminder.applicationId)">
+        {{ 'applications.open' | translate }}
+      </button>
+      <ng-template #toJob>
+        <a class="quiet" [routerLink]="['/jobs', reminder.job.id]">{{ 'job.details' | translate }}</a>
+      </ng-template>
+    </li>
+  </ul>
+</section>
+
+<section class="panel" *ngIf="applications.length > 0; else none">
+  <div class="toolbar">
+    <div class="field search">
+      <input type="search" [(ngModel)]="term" (ngModelChange)="filter()"
+             [placeholder]="'applications.search' | translate" [attr.aria-label]="'applications.search' | translate">
+    </div>
+    <div class="field">
+      <select [(ngModel)]="sort" (ngModelChange)="filter()" [attr.aria-label]="'applications.sort.label' | translate">
+        <option *ngFor="let item of sorts" [value]="item">{{ 'applications.sort.' + item | translate }}</option>
+      </select>
+    </div>
+    <div class="views" role="group" [attr.aria-label]="'applications.view.label' | translate">
+      <button *ngFor="let item of views" type="button" [class.chosen]="view === item" [attr.aria-pressed]="view === item"
+              (click)="view = item">{{ 'applications.view.' + item | translate }}</button>
+    </div>
+  </div>
+
+  <ng-container *ngIf="view === 'board'; else list">
+    <p class="panel-hint board-hint">{{ 'applications.boardHint' | translate }}</p>
+    <div class="board" cdkDropListGroup>
+      <section *ngFor="let item of statuses" class="column" [ngClass]="'column-' + item">
+        <h3>{{ 'dashboard.status.' + item | translate }} <span>{{ columns[item].length }}</span></h3>
+        <div class="cards" cdkDropList [cdkDropListData]="item" [cdkDropListSortingDisabled]="true" (cdkDropListDropped)="drop($event)">
+          <button type="button" class="card" *ngFor="let application of columns[item]; trackBy: trackById"
+                  cdkDrag [cdkDragData]="application" [cdkDragStartDelay]="{ touch: 250, mouse: 0 }" (click)="open(application.id)">
+            <span class="card-top">
+              <span class="logo" aria-hidden="true" [style.background]="application.job.color">{{ application.job.logo }}</span>
+              <span class="company">{{ application.job.company }}</span>
+            </span>
+            <strong>{{ application.job.title }}</strong>
+            <span class="card-date" *ngIf="application.status === 'interview' && application.interviewAt as date; else applied">
+              {{ dateAndTime(date, language.current) }}
+            </span>
+            <ng-template #applied>
+              <span class="card-date">{{ timeAgo(application.appliedAt, language.current) }}</span>
+            </ng-template>
+            <span class="tag" *ngIf="application.example">{{ 'applications.example' | translate }}</span>
+          </button>
+          <p class="column-empty" *ngIf="columns[item].length === 0">{{ 'applications.columnEmpty' | translate }}</p>
+        </div>
+      </section>
+    </div>
+  </ng-container>
+
+  <ng-template #list>
+    <div class="choices filters" role="group" [attr.aria-label]="'applications.filter' | translate">
+      <button type="button" [class.chosen]="status === 'all'" [attr.aria-pressed]="status === 'all'" (click)="status = 'all'; filter()">
+        {{ 'applications.all' | translate }}
+      </button>
+      <button *ngFor="let item of statuses" type="button" [class.chosen]="status === item" [attr.aria-pressed]="status === item"
+              (click)="status = item; filter()">
+        {{ 'dashboard.status.' + item | translate }} <small>{{ columns[item].length }}</small>
+      </button>
+    </div>
+
+    <ul class="rows">
+      <li *ngFor="let application of rows; trackBy: trackById">
+        <button type="button" (click)="open(application.id)">
+          <span class="logo" aria-hidden="true" [style.background]="application.job.color">{{ application.job.logo }}</span>
+          <span class="job">
+            <strong>{{ application.job.title }}</strong>
+            <span>{{ application.job.company }} · {{ longDate(application.appliedAt, language.current) }}</span>
+          </span>
+          <span class="tag" *ngIf="application.example">{{ 'applications.example' | translate }}</span>
+          <span class="status" [ngClass]="'status-' + application.status">{{ 'dashboard.status.' + application.status | translate }}</span>
+        </button>
+      </li>
+    </ul>
+    <p class="nothing" *ngIf="rows.length === 0">{{ 'applications.noResult' | translate }}</p>
+  </ng-template>
+</section>
+
+<ng-template #none>
+  <section class="panel empty">
+    <span class="empty-icon" aria-hidden="true">✦</span>
+    <h2 class="page-title">{{ 'applications.empty' | translate }}</h2>
+    <p class="page-text">{{ 'applications.emptyText' | translate }}</p>
+    <a class="btn btn-primary" routerLink="/jobs">{{ 'applications.findJobs' | translate }}</a>
+  </section>
+</ng-template>
+
+<app-application-details
+  *ngIf="opened as application"
+  [application]="application"
+  (statusChanged)="setStatus(application, $event)"
+  (changed)="update(application, $event)"
+  (withdrawn)="withdraw(application)"
+  (closed)="opened = undefined">
+</app-application-details>

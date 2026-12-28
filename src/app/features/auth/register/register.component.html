@@ -1,0 +1,88 @@
+<section class="auth">
+  <div class="auth-stage">
+
+    <app-hero-shapes></app-hero-shapes>
+
+    <div class="auth-card">
+      <h1>{{ 'auth.register.title' | translate }}</h1>
+      <p class="auth-subtitle">{{ 'auth.register.subtitle' | translate }}</p>
+
+      <p class="demo-note">{{ 'auth.demoNote' | translate }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+        <div class="field-pair">
+          <div class="field">
+            <label for="firstName">{{ 'auth.fields.firstName' | translate }}</label>
+            <input id="firstName" type="text" formControlName="firstName" autocomplete="given-name"
+                   [class.invalid]="fieldError(form.controls.firstName)"
+                   [attr.aria-invalid]="!!fieldError(form.controls.firstName)"
+                   aria-describedby="firstName-error">
+            <p class="field-error" id="firstName-error" *ngIf="fieldError(form.controls.firstName) as error">{{ error | translate }}</p>
+          </div>
+
+          <div class="field">
+            <label for="lastName">{{ 'auth.fields.lastName' | translate }}</label>
+            <input id="lastName" type="text" formControlName="lastName" autocomplete="family-name"
+                   [class.invalid]="fieldError(form.controls.lastName)"
+                   [attr.aria-invalid]="!!fieldError(form.controls.lastName)"
+                   aria-describedby="lastName-error">
+            <p class="field-error" id="lastName-error" *ngIf="fieldError(form.controls.lastName) as error">{{ error | translate }}</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">{{ 'auth.fields.email' | translate }}</label>
+          <input id="email" type="email" formControlName="email" autocomplete="email"
+                 [class.invalid]="fieldError(form.controls.email)"
+                 [attr.aria-invalid]="!!fieldError(form.controls.email)"
+                 aria-describedby="email-error">
+          <p class="field-error" id="email-error" *ngIf="fieldError(form.controls.email) as error">{{ error | translate }}</p>
+        </div>
+
+        <div class="field">
+          <label for="password">{{ 'auth.fields.password' | translate }}</label>
+          <input id="password" type="password" formControlName="password" autocomplete="new-password"
+                 [class.invalid]="fieldError(form.controls.password)"
+                 [attr.aria-invalid]="!!fieldError(form.controls.password)"
+                 aria-describedby="password-error">
+          <p class="field-error" id="password-error" *ngIf="fieldError(form.controls.password) as error">{{ error | translate }}</p>
+        </div>
+
+        <div class="field">
+          <label for="confirmPassword">{{ 'auth.fields.confirmPassword' | translate }}</label>
+          <input id="confirmPassword" type="password" formControlName="confirmPassword" autocomplete="new-password"
+                 [class.invalid]="confirmError"
+                 [attr.aria-invalid]="!!confirmError"
+                 aria-describedby="confirmPassword-error">
+          <p class="field-error" id="confirmPassword-error" *ngIf="confirmError as error">{{ error | translate }}</p>
+        </div>
+
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" formControlName="terms" aria-describedby="terms-error">
+            {{ 'auth.fields.terms' | translate }}
+          </label>
+          <p class="field-error" id="terms-error" *ngIf="form.controls.terms.touched && form.controls.terms.invalid">
+            {{ 'auth.errors.terms' | translate }}
+          </p>
+        </div>
+
+        <p class="form-error" role="alert" *ngIf="serverError">{{ serverError | translate }}</p>
+
+        <button type="submit" class="btn btn-primary submit" [disabled]="loading">
+          <span class="spinner" *ngIf="loading" aria-hidden="true"></span>
+          {{ (loading ? 'auth.loading' : 'auth.register.submit') | translate }}
+        </button>
+
+      </form>
+
+      <p class="auth-switch">
+        {{ 'auth.register.hasAccount' | translate }}
+        <a routerLink="/login">{{ 'auth.register.toLogin' | translate }}</a>
+      </p>
+
+    </div>
+
+  </div>
+</section>

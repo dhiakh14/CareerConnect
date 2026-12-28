@@ -1,0 +1,108 @@
+.points {
+  display: grid;
+  gap: 4px;
+  margin: 16px -10px 0;
+}
+
+.points label {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.points label:hover {
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.points input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: #6d4aed;
+}
+
+.points label > span {
+  display: grid;
+  gap: 2px;
+}
+
+.points small {
+  color: #c2410c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.points .seen {
+  color: #15803d;
+}
+
+.points .checked span {
+  color: var(--muted);
+}
+
+.keywords {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.keywords-text {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.main-cv {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.main-cv:hover {
+  border-color: #6366f1;
+}
+
+.main-cv img {
+  width: 34px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  object-fit: cover;
+  object-position: top;
+}
+
+.main-cv span {
+  display: grid;
+  min-width: 0;
+}
+
+.main-cv strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.main-cv small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+:host-context(.dark) .points input { color-scheme: dark; }
+:host-context(.dark) .points small { color: #fdba74; }
+:host-context(.dark) .points .seen { color: #86efac; }

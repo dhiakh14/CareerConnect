@@ -1,0 +1,223 @@
+<div class="page">
+
+  <a class="back" routerLink="/jobs">← {{ 'jobs.details.back' | translate }}</a>
+
+  <ng-container *ngIf="match as match">
+    <ng-container *ngIf="match.job as job">
+
+      <section class="hero">
+        <div class="hero-main">
+          <span class="logo" aria-hidden="true" [style.background]="job.color">{{ job.logo }}</span>
+          <div>
+            <p class="hero-company">{{ job.company }} · {{ job.location }}</p>
+            <h1>{{ job.title }}</h1>
+            <p class="badges">
+              <span>{{ 'job.types.' + job.type | translate }}</span>
+              <span>{{ 'job.modes.' + job.mode | translate }}</span>
+              <span class="posted">{{ 'jobs.details.posted' | translate: { when: timeAgo(job.postedAt, language.current) } }}</span>
+            </p>
+            <div class="hero-actions">
+              <button type="button" [class.saved]="jobService.isSaved(job)" [attr.aria-pressed]="jobService.isSaved(job)"
+                      (click)="jobService.toggleSaved(job)">
+                <span aria-hidden="true">{{ jobService.isSaved(job) ? '♥' : '♡' }}</span>
+                {{ (jobService.isSaved(job) ? 'job.unsave' : 'job.save') | translate }}
+              </button>
+              <button type="button" (click)="copyLink()" aria-live="polite">
+                {{ (copied ? 'jobs.details.copied' : 'jobs.details.copy') | translate }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-score" *ngIf="skills.length > 0; else noScore">
+          <app-score-ring [score]="match.score"></app-score-ring>
+          <div>
+            <strong>{{ scoreTitle(match.score) | translate }}</strong>
+            <span>{{ 'jobs.details.scoreText' | translate: { owned: match.owned.length, total: job.tags.length } }}</span>
+          </div>
+        </div>
+        <ng-template #noScore>
+          <div class="hero-score">
+            <div>
+              <strong>{{ 'jobs.details.seeScore' | translate }}</strong>
+              <span>{{ (auth.user ? 'jobs.details.addSkills' : 'jobs.details.seeScoreText') | translate }}</span>
+              <a class="btn" [routerLink]="auth.user ? '/dashboard' : '/register'"
+                 [queryParams]="{ returnUrl: auth.user ? null : '/jobs/' + job.id }">
+                {{ (auth.user ? 'jobs.noSkillsButton' : 'jobs.guestButton') | translate }}
+              </a>
+            </div>
+          </div>
+        </ng-template>
+
+        <p class="demo-note">{{ 'jobs.details.demoNote' | translate }}</p>
+      </section>
+
+      <div class="columns">
+
+        <div class="main-column">
+
+          <dl class="facts">
+            <div>
+              <dt>{{ 'jobs.details.facts.type' | translate }}</dt>
+              <dd>{{ 'job.types.' + job.type | translate }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'jobs.details.facts.level' | translate }}</dt>
+              <dd>{{ 'job.levels.' + job.level | translate }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'jobs.details.facts.mode' | translate }}</dt>
+              <dd>{{ 'job.modes.' + job.mode | translate }}</dd>
+            </div>
+            <div>
+              <dt>{{ 'jobs.details.facts.salary' | translate }}</dt>
+              <dd>{{ (job.salary ? 'job.salaryRange' : 'job.salaryHidden') | translate: job.salary }}</dd>
+            </div>
+          </dl>
+
+          <section class="panel texts" *ngIf="details && details[language.current] as texts">
+            <h2>{{ 'jobs.details.about' | translate }}</h2>
+            <p>{{ texts.description }}</p>
+
+            <h2>{{ 'jobs.details.responsibilities' | translate }}</h2>
+            <ol class="missions">
+              <li *ngFor="let item of texts.responsibilities">{{ item }}</li>
+            </ol>
+
+            <h2>{{ 'jobs.details.qualifications' | translate }}</h2>
+            <ul class="profile">
+              <li *ngFor="let item of texts.qualifications">{{ item }}</li>
+            </ul>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>{{ (auth.user ? 'jobs.details.skills' : 'jobs.details.skillsGuest') | translate }}</h2>
+              <strong class="percent" *ngIf="skills.length > 0">{{ match.score }}%</strong>
+            </div>
+
+            <ng-container *ngIf="auth.user; else guestSkills">
+              <p class="panel-hint">{{ 'jobs.details.skillsHint' | translate }}</p>
+              <ul class="skills">
+                <li *ngFor="let tag of job.tags" [class.has]="match.owned.includes(tag)">
+                  <span class="mark" aria-hidden="true">{{ match.owned.includes(tag) ? '✓' : '+' }}</span>
+                  <div>
+                    <strong>{{ tag }}</strong>
+                    <span *ngIf="match.owned.includes(tag)">{{ 'dashboard.skills.' + level(tag) | translate }}</span>
+                    <span *ngIf="match.missing.includes(tag)">
+                      {{ 'jobs.details.addHint' | translate }}<ng-container *ngIf="training(tag) as course"> · {{ 'jobs.details.train' | translate: { hours: course.hours } }}</ng-container>
+                    </span>
+                  </div>
+                  <button type="button" *ngIf="match.missing.includes(tag)" (click)="addSkill(tag, job)"
+                          [attr.aria-label]="('jobs.details.haveIt' | translate) + ' : ' + tag">
+                    {{ 'jobs.details.haveIt' | translate }}
+                  </button>
+                </li>
+              </ul>
+              <a class="btn btn-primary prepare mr-3" routerLink="/dashboard/assistant" [queryParams]="{ tab: 'analysis', job: job.id }">
+                {{ 'assistant.links.analyse' | translate }}
+              </a>
+              <a class="btn btn-outline prepare" routerLink="/dashboard" fragment="training">
+                {{ 'jobs.details.prepare' | translate }}
+              </a>
+            </ng-container>
+
+            <ng-template #guestSkills>
+              <div class="chips">
+                <span class="chip required" *ngFor="let tag of job.tags">{{ tag }}</span>
+              </div>
+            </ng-template>
+          </section>
+        </div>
+
+        <aside class="panel apply">
+
+          <ng-container *ngIf="application as application; else notApplied">
+            <span class="done-icon" aria-hidden="true">✓</span>
+            <h2>{{ 'jobs.details.apply.done' | translate }}</h2>
+            <p>{{ 'jobs.details.apply.doneText' | translate: { date: longDate(application.appliedAt, language.current) } }}</p>
+            <a class="btn btn-primary" routerLink="/dashboard/applications">{{ 'jobs.details.apply.dashboard' | translate }}</a>
+            <button type="button" class="quiet" (click)="withdraw(application)">
+              {{ 'jobs.details.apply.withdraw' | translate }}
+            </button>
+          </ng-container>
+
+          <ng-template #notApplied>
+            <h2>{{ 'jobs.details.apply.title' | translate }}</h2>
+            <p class="deadline" *ngIf="job.deadline as deadline" [class.urgent]="isUrgent(deadline)">
+              <ng-container *ngIf="!isClosed(job)">
+                {{ 'jobs.deadline' | translate: { when: timeAgo(deadline, language.current) } }}
+                <time [attr.datetime]="deadline">{{ longDate(deadline, language.current) }}</time>
+              </ng-container>
+              <ng-container *ngIf="isClosed(job)">{{ 'jobs.closed' | translate }}</ng-container>
+            </p>
+            <p class="deadline" *ngIf="!job.deadline">
+              {{ 'jobs.details.facts.deadline' | translate }}
+              <span>{{ 'jobs.details.noDeadline' | translate }}</span>
+            </p>
+
+            <ng-container *ngIf="!isClosed(job)">
+              <ng-container *ngIf="auth.user; else guest">
+                <button type="button" class="btn btn-primary" *ngIf="!formOpen" (click)="formOpen = true">
+                  {{ 'jobs.details.apply.button' | translate }}
+                </button>
+
+                <form *ngIf="formOpen" (ngSubmit)="apply(job)">
+                  <label for="apply-message">{{ 'jobs.details.apply.message' | translate }}</label>
+                  <textarea id="apply-message" name="message" rows="5" maxlength="1000" [(ngModel)]="message"
+                            [placeholder]="'jobs.details.apply.messageExample' | translate"></textarea>
+                  <button type="submit" class="btn btn-primary">{{ 'jobs.details.apply.send' | translate }}</button>
+                  <button type="button" class="quiet" (click)="formOpen = false">{{ 'jobs.details.apply.cancel' | translate }}</button>
+                </form>
+                <p class="small">{{ 'jobs.details.apply.demo' | translate }}</p>
+
+                <div class="checklist">
+                  <strong>{{ 'jobs.details.apply.checklist' | translate }}</strong>
+                  <label *ngFor="let item of checklist">
+                    <input type="checkbox">
+                    <span>{{ 'jobs.details.apply.' + item | translate }}</span>
+                  </label>
+                </div>
+              </ng-container>
+
+              <ng-template #guest>
+                <p>{{ 'jobs.details.apply.guest' | translate }}</p>
+                <a class="btn btn-primary" routerLink="/login" [queryParams]="{ returnUrl: '/jobs/' + job.id }">
+                  {{ 'jobs.details.apply.login' | translate }}
+                </a>
+                <a class="btn btn-outline" routerLink="/register" [queryParams]="{ returnUrl: '/jobs/' + job.id }">
+                  {{ 'jobs.details.apply.register' | translate }}
+                </a>
+              </ng-template>
+            </ng-container>
+          </ng-template>
+        </aside>
+
+      </div>
+
+      <section class="similar">
+        <div class="panel-header">
+          <h2>{{ 'jobs.details.similar' | translate }}</h2>
+          <span class="demo">{{ 'dashboard.demo' | translate }}</span>
+        </div>
+        <div class="jobs">
+          <app-job-card
+            *ngFor="let other of similar"
+            [job]="other.job"
+            [score]="skills.length > 0 ? other.score : null"
+            [saved]="jobService.isSaved(other.job)"
+            (saveToggled)="jobService.toggleSaved(other.job)">
+          </app-job-card>
+        </div>
+      </section>
+
+    </ng-container>
+  </ng-container>
+
+  <section class="panel empty" *ngIf="loaded && !match">
+    <span class="empty-icon" aria-hidden="true">⌕</span>
+    <h1 class="page-title">{{ 'jobs.details.notFound' | translate }}</h1>
+    <a class="btn btn-primary" routerLink="/jobs">{{ 'jobs.details.back' | translate }}</a>
+  </section>
+
+</div>

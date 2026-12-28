@@ -1,0 +1,69 @@
+<section class="panel">
+  <div class="panel-header">
+    <h2>{{ 'dashboard.skills.title' | translate }}</h2>
+  </div>
+  <p class="panel-hint">{{ 'dashboard.skills.hint' | translate }}</p>
+
+  <form class="add-skill" (ngSubmit)="add(newSkill)">
+    <input type="text" name="skill" list="known-skills" maxlength="40" autocomplete="off"
+           [(ngModel)]="newSkill"
+           [placeholder]="'dashboard.skills.placeholder' | translate"
+           [attr.aria-label]="'dashboard.skills.placeholder' | translate">
+    <datalist id="known-skills">
+      <option *ngFor="let name of suggestions" [value]="name"></option>
+    </datalist>
+    <button type="submit" class="btn btn-primary" [disabled]="!newSkill.trim()">
+      {{ 'dashboard.skills.add' | translate }}
+    </button>
+  </form>
+
+  <ul class="skills" *ngIf="user.skills.length > 0; else noSkill">
+    <li *ngFor="let skill of user.skills; trackBy: trackByName">
+      <strong>{{ skill.name }}</strong>
+      <button type="button" class="level"
+              [title]="'dashboard.skills.changeLevel' | translate"
+              [attr.aria-label]="skill.name + ', ' + ('dashboard.skills.' + level(skill) | translate) + '. ' + ('dashboard.skills.changeLevel' | translate)"
+              (click)="changeLevel(skill)">
+        <span class="bars" aria-hidden="true">
+          <i *ngFor="let bar of [1, 2, 3]" [class.on]="bar <= levelNumber(skill)"></i>
+        </span>
+        {{ 'dashboard.skills.' + level(skill) | translate }}
+      </button>
+      <button type="button" class="remove"
+              [attr.aria-label]="('dashboard.skills.remove' | translate) + ' ' + skill.name"
+              (click)="remove(skill)">×</button>
+    </li>
+  </ul>
+  <ng-template #noSkill>
+    <p class="no-skill">{{ 'dashboard.skills.empty' | translate }}</p>
+  </ng-template>
+
+  <div class="suggestions" *ngIf="quickSuggestions.length > 0">
+    <span>{{ 'dashboard.skills.requested' | translate }}</span>
+    <button *ngFor="let name of quickSuggestions" type="button" (click)="add(name)">+ {{ name }}</button>
+  </div>
+</section>
+
+<section class="panel facts" *ngIf="!skillsOnly">
+  <div class="panel-header">
+    <h2>{{ 'dashboard.profile.title' | translate }}</h2>
+  </div>
+
+  <label for="headline">{{ 'dashboard.profile.headline' | translate }}</label>
+  <input id="headline" #headline type="text" maxlength="80"
+         [value]="user.headline ?? ''"
+         [placeholder]="'dashboard.profile.headlineExample' | translate"
+         (change)="setText('headline', headline.value)">
+
+  <label for="location">{{ 'dashboard.profile.location' | translate }}</label>
+  <input id="location" #location type="text" maxlength="60"
+         [value]="user.location ?? ''"
+         [placeholder]="'dashboard.profile.locationExample' | translate"
+         (change)="setText('location', location.value)">
+
+  <ul class="steps">
+    <li [class.done]="user.headline">{{ 'dashboard.profile.stepHeadline' | translate }}</li>
+    <li [class.done]="user.location">{{ 'dashboard.profile.stepLocation' | translate }}</li>
+    <li [class.done]="user.skills.length > 0">{{ 'dashboard.profile.stepSkills' | translate }}</li>
+  </ul>
+</section>

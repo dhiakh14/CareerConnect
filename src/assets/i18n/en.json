@@ -1,0 +1,986 @@
+{
+  "nav": {
+    "home": "Home",
+    "jobs": "Find jobs",
+    "internships": "Internships",
+    "training": "Training",
+    "login": "Log in",
+    "register": "Create account",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "changeLanguage": "Passer en français",
+    "changeTheme": "Change theme",
+    "hello": "Hello {{name}}",
+    "logout": "Log out",
+    "dashboard": "Dashboard"
+  },
+  "search": {
+    "term": "Job title, skill or company...",
+    "location": "City or region",
+    "button": "Search jobs"
+  },
+  "home": {
+    "badge": "Your professional future starts here",
+    "heroTitle1": "Your talent deserves",
+    "heroTitle2": "the right opportunity.",
+    "heroDescription": "Discover opportunities matching your skills, develop your potential and build a career that reflects your ambitions.",
+    "explore": "Explore opportunities",
+    "companies": "Companies hiring tomorrow’s talent",
+    "jobsStat": "Available opportunities",
+    "companiesStat": "Partner companies",
+    "talentsStat": "Young talents",
+    "successStat": "Profiles supported",
+    "featuredLabel": "CURATED OPPORTUNITIES",
+    "featuredTitle": "Find your next opportunity",
+    "featuredDescription": "Explore selected opportunities to help you take the next step in your career.",
+    "viewAll": "View all jobs",
+    "all": "All",
+    "fulltime": "Jobs",
+    "internship": "Internships",
+    "remote": "Remote",
+    "aiBadge": "POWERED BY AI",
+    "aiTitle": "Your career deserves intelligent guidance.",
+    "aiDescription": "Our intelligent assistant analyzes your profile, identifies your skills and guides you towards opportunities that match your potential.",
+    "aiFeature1": "Smart CV analysis",
+    "aiFeature2": "Personalized recommendations",
+    "aiFeature3": "Skills gap identification",
+    "aiButton": "Discover AI assistant",
+    "processLabel": "SIMPLE AND EFFECTIVE",
+    "processTitle": "Your future in 3 steps",
+    "processDescription": "A few simple steps to turn your ambitions into real opportunities.",
+    "step1Title": "Create your profile",
+    "step1Description": "Showcase your skills, experience and professional ambitions.",
+    "step2Title": "Discover opportunities",
+    "step2Description": "Explore jobs and training programs that match your profile.",
+    "step3Title": "Build your future",
+    "step3Description": "Apply, prepare for interviews and grow your career.",
+    "testimonialLabel": "SUCCESS STORIES",
+    "testimonialTitle": "Talents share their experience",
+    "ctaTitle": "Your next opportunity could be yours.",
+    "ctaDescription": "Create your free profile and start exploring your professional future.",
+    "ctaButton": "Get started for free",
+    "noResults": "No opportunities match your search."
+  },
+  "job": {
+    "details": "View job",
+    "match": "Match",
+    "save": "Save job",
+    "unsave": "Remove from saved jobs",
+    "types": {
+      "pfe": "Final-year internship",
+      "summer": "Summer internship",
+      "apprenticeship": "Work-study",
+      "cdi": "Permanent (CDI)",
+      "cdd": "Fixed-term (CDD)"
+    },
+    "levels": {
+      "student": "Student",
+      "junior": "First job",
+      "experienced": "2+ years"
+    },
+    "modes": {
+      "onsite": "On-site",
+      "hybrid": "Hybrid",
+      "remote": "Remote"
+    },
+    "salaryRange": "{{min}} to {{max}} TND / month",
+    "salaryHidden": "Salary not given"
+  },
+  "jobs": {
+    "title": "Find the internship or job",
+    "titleAccent": "that suits you.",
+    "intro": "Choose a city on the map or describe what you are looking for.",
+    "categories": {
+      "label": "Kind of opportunity",
+      "all": "All",
+      "internship": "Internships",
+      "fulltime": "Jobs"
+    },
+    "map": {
+      "label": "Offers by city",
+      "offers": "{{city}}, offers: {{count}}"
+    },
+    "filters": {
+      "title": "Filters",
+      "show": "Show filters",
+      "hide": "Hide filters",
+      "reset": "Clear all",
+      "remove": "Remove the filter",
+      "type": "Contract",
+      "level": "Experience",
+      "mode": "Work mode",
+      "salary": "Minimum pay",
+      "anySalary": "All offers",
+      "fromSalary": "From {{amount}} TND / month",
+      "salaryHint": "Offers that do not give their pay are then hidden."
+    },
+    "sort": {
+      "label": "Sort by",
+      "match": "Match",
+      "recent": "Most recent",
+      "deadline": "Closest deadline",
+      "salary": "Pay"
+    },
+    "count": {
+      "one": "1 offer found",
+      "many": "{{count}} offers found"
+    },
+    "more": "Show more offers",
+    "shown": "{{shown}} of {{total}} offers shown",
+    "empty": "No offer matches these filters.",
+    "emptyText": "Try another city or remove a filter.",
+    "new": "New",
+    "deadline": "Deadline {{when}}",
+    "closed": "Applications closed",
+    "guest": "Which offers suit you?",
+    "guestText": "Create your profile and add your skills: each offer will show how well it matches you.",
+    "guestButton": "Create my profile",
+    "noSkills": "Add your skills",
+    "noSkillsText": "Each offer will then show your match, and the offers will be sorted for you.",
+    "noSkillsButton": "Add my skills",
+    "details": {
+      "back": "All offers",
+      "demoNote": "Demo offer: it is not real and the company did not publish it.",
+      "copy": "Copy the link",
+      "copied": "Link copied",
+      "posted": "Posted {{when}}",
+      "facts": {
+        "type": "Contract",
+        "level": "Experience",
+        "mode": "Work mode",
+        "salary": "Pay",
+        "deadline": "Deadline"
+      },
+      "noDeadline": "Not specified",
+      "about": "The position",
+      "responsibilities": "What you will do",
+      "qualifications": "Who we are looking for",
+      "skills": "Your skills for this offer",
+      "skillsHint": "The score compares your skills and their level with the offer. It is a simple calculation, not an AI yet.",
+      "skillsGuest": "Required skills",
+      "haveIt": "I already have it",
+      "addHint": "To learn",
+      "train": "Training of about {{hours}} hours",
+      "prepare": "Train and prepare for the interview",
+      "scoreTitle": {
+        "high": "Very good match",
+        "medium": "You are on the right track",
+        "low": "An option to prepare for"
+      },
+      "scoreText": "Skills you have: {{owned}} of {{total}}",
+      "seeScore": "Discover your match",
+      "seeScoreText": "Create your profile to compare your skills with this offer.",
+      "addSkills": "Add your skills to see your score.",
+      "similar": "Similar offers",
+      "notFound": "This offer does not exist or is no longer available.",
+      "apply": {
+        "title": "Interested in this offer?",
+        "button": "Apply",
+        "guest": "Log in to apply and follow your application.",
+        "login": "Log in",
+        "register": "Create account",
+        "message": "Your message (optional)",
+        "messageExample": "Why does this offer interest you?",
+        "send": "Save my application",
+        "cancel": "Cancel",
+        "demo": "Demo mode: nothing is sent to the company. The application stays in this browser.",
+        "done": "Application saved",
+        "doneText": "On {{date}}. Follow it in “My applications”.",
+        "dashboard": "Follow my application",
+        "withdraw": "Withdraw my application",
+        "checklist": "Before you apply",
+        "check1": "My CV is up to date",
+        "check2": "My skills are in my profile",
+        "check3": "I have prepared my introduction"
+      }
+    }
+  },
+  "footer": {
+    "description": "The intelligent platform connecting young Tunisian talent with tomorrow’s opportunities.",
+    "platform": "Platform",
+    "resources": "Resources",
+    "about": "About us",
+    "contact": "Contact",
+    "rights": "All rights reserved.",
+    "assistant": "AI Assistant",
+    "opportunities": "Career opportunities",
+    "howItWorks": "How it works",
+    "testimonials": "Testimonials",
+    "madeWith": "Made with",
+    "madeFor": "for Tunisian talents."
+  },
+  "auth": {
+    "loading": "Please wait...",
+    "demoNote": "Demo mode: the password is not checked or stored. Do not use a real password.",
+    "fields": {
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email address",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "remember": "Remember me",
+      "terms": "I accept the terms of service"
+    },
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "passwordLength": "Use at least 8 characters.",
+      "mismatch": "The two passwords are different.",
+      "terms": "You must accept the terms of service.",
+      "unknownAccount": "No demo account uses this address. Create an account first.",
+      "emailTaken": "An account already uses this email address."
+    },
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Log in to continue your search.",
+      "submit": "Log in",
+      "forgot": "Forgot your password?",
+      "noAccount": "No account yet?",
+      "toRegister": "Create an account"
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "A few details are enough to get started.",
+      "submit": "Create my account",
+      "hasAccount": "Already have an account?",
+      "toLogin": "Log in"
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "subtitle": "Enter your email address to receive a reset link.",
+      "submit": "Send the link",
+      "sentTitle": "Request received",
+      "sentText": "Demo mode: no email is sent. With a real server, you would receive a link if an account uses this address.",
+      "back": "Back to login"
+    }
+  },
+  "dashboard": {
+    "demo": "Demo data",
+    "menu": {
+      "label": "Dashboard menu",
+      "overview": "Overview",
+      "findJobs": "Find jobs",
+      "applications": "My applications",
+      "cv": "My CV",
+      "assistant": "AI career assistant",
+      "saved": "Saved jobs",
+      "profile": "Profile",
+      "settings": "Settings",
+      "training": "Training",
+      "interview": "Interview practice"
+    },
+    "overview": {
+      "welcome": "Hello {{name}}, let’s build your future",
+      "intro": "The closer an offer is to you, the better it matches your skills.",
+      "introEmpty": "Add your first skills below: the offers will move closer to you.",
+      "goal": "I am looking for",
+      "goals": {
+        "all": "Everything",
+        "internship": "An internship",
+        "fulltime": "A job"
+      },
+      "missing": "Skills to learn: {{count}}",
+      "nothingMissing": "You have all the requested skills.",
+      "jobs": "Jobs",
+      "internships": "Internships",
+      "yourSkills": "Your skills",
+      "completion": "Profile completed",
+      "saved": "Saved jobs",
+      "applications": "Applications",
+      "interviews": "Interviews",
+      "recommended": "Recommended offers",
+      "showAll": "Show all {{count}} offers",
+      "scoreRule": "The score compares your skills and their level with the offer. It is a simple calculation, not an AI yet. Choose an offer to prepare for it.",
+      "recent": "Recent applications",
+      "seeAll": "See all"
+    },
+    "status": {
+      "applied": "Applied",
+      "review": "Under review",
+      "interview": "Interview",
+      "accepted": "Accepted",
+      "rejected": "Rejected"
+    },
+    "saved": {
+      "intro": "The jobs you marked with a heart.",
+      "empty": "You have not saved any jobs yet. Click the heart on a job to find it here."
+    },
+    "skills": {
+      "title": "My skills",
+      "hint": "Each skill updates your offers, your training and your interview questions.",
+      "placeholder": "Add a skill, e.g. Java",
+      "add": "Add",
+      "empty": "No skills yet. Start with the ones from your studies or your projects.",
+      "requested": "Requested in the offers:",
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced",
+      "changeLevel": "Change the level",
+      "remove": "Remove"
+    },
+    "profile": {
+      "title": "My profile",
+      "headline": "Headline",
+      "headlineExample": "E.g. Computer science graduate",
+      "location": "City",
+      "locationExample": "E.g. Sfax",
+      "stepHeadline": "Headline added",
+      "stepLocation": "City added",
+      "stepSkills": "At least one skill"
+    },
+    "training": {
+      "title": "Suitable training",
+      "hint": "To get closer to the “{{title}}” offer at {{company}}.",
+      "course": "{{skill}}: the basics",
+      "duration": "About {{hours}} hours",
+      "learned": "I have learned this skill",
+      "done": "You have all the skills this offer asks for. Raise their level as you improve.",
+      "toInterview": "Prepare for the interview"
+    },
+    "cvCheck": {
+      "title": "Improve my CV",
+      "hint": "Tick what your CV already has.",
+      "page": "It fits on one page, with a simple layout",
+      "verbs": "Each experience starts with an action verb",
+      "results": "At least one result has a number",
+      "links": "It links to my projects or my professional profile",
+      "languages": "My languages and their level are listed",
+      "keywords": "Highlight for {{company}}",
+      "noKeyword": "This offer does not ask for any skill from your profile yet.",
+      "jobTitle": "A clear title names the job I am looking for",
+      "file": "Main CV: {{name}}",
+      "open": "Open the My CV page",
+      "noFile": "Add your CV",
+      "noFileText": "To check these points with your file.",
+      "seenPage": "Seen in the file: 1 page",
+      "notPage": "Seen in the file: {{count}} pages",
+      "seenLinks": "Seen in the file: a link",
+      "notLinks": "No link found in the file",
+      "seenLanguages": "Seen in the file: {{list}}",
+      "notLanguages": "Fewer than two languages found in the file"
+    },
+    "interview": {
+      "title": "Prepare for an interview",
+      "hint": "Answer out loud, then turn the card to read the advice.",
+      "general": "General question",
+      "showAdvice": "See the advice",
+      "showQuestion": "Back to the question",
+      "number": "Question",
+      "markReady": "I am ready",
+      "ready": "✓ Prepared",
+      "next": "Next question",
+      "skill": {
+        "question": "In which project did you use {{skill}}, and what did you learn?",
+        "advice": "Describe the context, your exact role, then the result. A study project counts. If you are new to {{skill}}, say so and explain how you are learning."
+      },
+      "introduce": {
+        "question": "Introduce yourself in two minutes.",
+        "advice": "Your studies, a project you are proud of, then why this position. Keep your private life out of it and finish with what you are looking for."
+      },
+      "why": {
+        "question": "Why do you want to work with us?",
+        "advice": "Mention one precise fact about the company, then link it to one of your skills or to what you want to learn."
+      },
+      "project": {
+        "question": "Tell us about a difficulty in a team project.",
+        "advice": "Situation, task, action, result. Talk mostly about what you did, without blaming others."
+      },
+      "weakness": {
+        "question": "What do you need to improve?",
+        "advice": "Choose a real point that is not critical for the job, and show what you already do to improve it."
+      },
+      "ask": {
+        "question": "Do you have any questions for us?",
+        "advice": "Always yes. Ask what a first week looks like, who will support you, or how your work will be assessed."
+      },
+      "advice": "Advice"
+    }
+  },
+  "cv": {
+    "title": "Your CVs, ready to convince",
+    "intro": "Prepare one version for each kind of offer and keep the best one as your main CV.",
+    "drop": "Drop your CV here",
+    "choose": "or choose a file",
+    "rules": "PDF, {{size}} at most",
+    "reading": "Reading your CV…",
+    "full": "You have {{max}} versions. Delete one to add another.",
+    "storage": "Your CVs stay in this browser, on this device: nothing is sent to a server. They disappear if you clear the browser data, so keep your files. On a shared computer, delete them after use.",
+    "figures": {
+      "versions": "Versions",
+      "checklist": "Points checked",
+      "skills": "Skills from your profile visible in the CV"
+    },
+    "versions": {
+      "title": "My versions",
+      "hint": "Click a name to change it. Choose a version to read and check it.",
+      "name": "Name of this version",
+      "main": "Main",
+      "pages": "Pages: {{count}}",
+      "added": "Added on {{date}}",
+      "preview": "Preview",
+      "download": "Download",
+      "replace": "Replace the file",
+      "setMain": "Make it the main CV",
+      "delete": "Delete",
+      "confirm": "Delete this version from this browser?",
+      "yes": "Yes, delete",
+      "cancel": "Cancel",
+      "select": "Show the version {{name}}"
+    },
+    "messages": {
+      "added": "CV added.",
+      "replaced": "File replaced.",
+      "main": "Main CV changed.",
+      "deleted": "Version deleted."
+    },
+    "errors": {
+      "one": "Drop one file at a time.",
+      "type": "This file is not a PDF. Export your CV as a PDF, then try again.",
+      "size": "This file is larger than {{size}}. Reduce the images, then try again.",
+      "empty": "This file is empty.",
+      "locked": "This PDF is protected by a password. Save a copy without protection.",
+      "unreadable": "This PDF is damaged and cannot be read.",
+      "storage": "The browser could not access your files. Check the free space or leave private browsing."
+    },
+    "preview": {
+      "title": "Preview of {{name}}",
+      "close": "Close the preview",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "loading": "Loading the pages…"
+    },
+    "content": {
+      "title": "What this CV contains",
+      "hint": "Automatic reading of “{{name}}”. It is a simple search in the text, not an AI yet.",
+      "text": "Readable text",
+      "textYes": "Recruitment software can read your CV.",
+      "textNo": "No text found: this CV is probably an image. Export it from Word, Canva or Google Docs.",
+      "email": "Email address",
+      "emailNo": "Add your email address.",
+      "phone": "Phone",
+      "phoneNo": "Add your number."
+    },
+    "skills": {
+      "title": "Skills read in this CV",
+      "hint": "Choose the ones to add to your profile: your offers and your training will follow. They start at “Intermediate” when the CV gives no level, which you can change in the overview.",
+      "none": "No skill found. Check that your CV has a “Skills” section with text.",
+      "addOne": "Add {{skill}} to my profile",
+      "addAll": "Add all to my profile ({{count}})",
+      "allAdded": "All these skills are in your profile.",
+      "absent": "In your profile, but not in this CV",
+      "others": "Seen elsewhere in the CV"
+    },
+    "improve": {
+      "title": "Improve and download my CV",
+      "hint": "Tick a point: it changes a copy of “{{name}}”. Fill in what is missing, then download the new PDF.",
+      "status": {
+        "pageOk": "The new CV fits on one page",
+        "pageNo": "The new CV has {{count}} pages",
+        "titleOk": "Title: {{title}}",
+        "titleNo": "No title found",
+        "verbsOk": "Every line starts with a verb",
+        "verbsNo": "Lines without a verb at the start: {{count}}",
+        "resultsOk": "At least one result with a number found",
+        "resultsNo": "No result with a number found",
+        "linksOk": "Links in the CV: {{count}}",
+        "linksNo": "No link found",
+        "languagesOk": "Languages with their level: {{list}}",
+        "languagesNo": "No language with its level"
+      },
+      "page": "The text is closer and a little smaller, as long as it stays readable. If there are still two pages, remove lines in the content below.",
+      "jobTitle": "Job you are looking for, under your name",
+      "jobTitleExample": "E.g. Junior web developer",
+      "verbs": "Choose a verb or rewrite the line, then read the sentence again.",
+      "verbsNone": "Nothing to change here.",
+      "line": "Text of the line",
+      "addVerb": "Add a verb…",
+      "restore": "Restore the original",
+      "resultLine": "Line to complete",
+      "result": "Your result, with a real number",
+      "resultExample": "E.g. 12 users, 30% less time",
+      "resultHint": "The result is added at the end of the line. Only write what you can explain in an interview.",
+      "noLine": "No line about experience or projects found.",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "portfolio": "Other website or portfolio",
+      "wrongLink": "This address is not valid.",
+      "languages": "Only the languages with a level are written in the CV.",
+      "languageName": "Language",
+      "level": "Level",
+      "addLanguage": "Add a language",
+      "remove": "Remove",
+      "content": "Check and correct all the content",
+      "contentHint": "The text is read automatically. Correct what was read wrongly or remove a line.",
+      "name": "Name",
+      "contacts": "Contact details, separated by |",
+      "removeLine": "Remove this line",
+      "building": "Creating the new CV…",
+      "failed": "The new CV could not be created.",
+      "preview": "Preview of the new CV",
+      "incomplete": "Ticked points to complete: {{count}}",
+      "lost": "These letters cannot be written in the new PDF: {{letters}}",
+      "download": "Download the improved CV",
+      "save": "Keep as a new version",
+      "full": "6 versions at most: delete one",
+      "layout": "The new CV has a simple layout with one column. The colors, the columns and the photo of the original are not kept. Your original file stays as it is."
+    }
+  },
+  "applications": {
+    "title": "Every application is a step up",
+    "intro": "Follow the answers, prepare your interviews and keep your notes in one place.",
+    "findJobs": "Find an offer",
+    "figures": {
+      "total": "Applications",
+      "active": "Waiting or in progress",
+      "interviews": "Interviews",
+      "answers": "Answer rate"
+    },
+    "examples": "The applications marked “Example” show how the page works. They are not real.",
+    "removeExamples": "Remove the examples",
+    "example": "Example",
+    "reminders": {
+      "title": "Coming up",
+      "settings": "Reminder settings",
+      "interview": "Interview {{when}}",
+      "deadline": "Saved offer: closes {{when}}",
+      "followUp": "No news: last step {{when}}, send a follow-up"
+    },
+    "open": "Open",
+    "search": "Search a job, a company, a note",
+    "sort": {
+      "label": "Sort by",
+      "recent": "Most recent",
+      "oldest": "Oldest",
+      "company": "Company"
+    },
+    "view": {
+      "label": "View",
+      "board": "Board",
+      "list": "List"
+    },
+    "boardHint": "Drag a card to another column when you get an answer, or open it to change its status.",
+    "columnEmpty": "No application",
+    "filter": "Filter by status",
+    "all": "All",
+    "noResult": "No application matches.",
+    "empty": "Your first application is waiting",
+    "emptyText": "Open an offer and click “Apply”: it will appear here with its progress.",
+    "details": {
+      "close": "Close",
+      "status": "Status",
+      "statusHint": "Update it yourself: the site does not receive the companies’ answers.",
+      "interview": "Interview date and time",
+      "practise": "Practise for this interview",
+      "history": "History",
+      "notes": "My notes",
+      "notesExample": "Recruiter’s name, questions to ask, how the call went…",
+      "notesHint": "Only you can see them. They are saved when you leave the field.",
+      "notesSaved": "✓ Notes saved",
+      "message": "Message written with the application",
+      "analyse": "Compare with my CV",
+      "remove": "Remove",
+      "confirm": "Remove this application and its notes?",
+      "yes": "Yes, remove"
+    }
+  },
+  "assistant": {
+    "demoBadge": "Demo mode, not a real AI yet",
+    "demoAnswers": "Demo answers",
+    "title": "{{name}}, let’s move forward",
+    "intro": "Ask questions, compare your CV with an offer, improve your sentences and practise interviews.",
+    "demoNote": "The chat, the rewriting and the interview feedback use prepared answers. The analysis and the recommendations are computed from your CV and profile with simple rules. Nothing leaves this browser.",
+    "tabs": {
+      "label": "Assistant tools",
+      "chat": "Chat",
+      "analysis": "Analyse",
+      "rewrite": "Rewrite",
+      "recommendations": "For you",
+      "interview": "Interview"
+    },
+    "failed": "The assistant could not answer.",
+    "retry": "Try again",
+    "links": {
+      "why": "See why",
+      "profile": "Complete my profile",
+      "analyse": "Compare my CV with an offer",
+      "rewrite": "Improve my CV",
+      "practise": "Practise the interview",
+      "applications": "See my applications"
+    },
+    "chat": {
+      "title": "Career assistant",
+      "clear": "Clear the chat",
+      "welcome": "Hello {{name}}, where do we start?",
+      "welcomeText": "I use your profile, your skills and your applications. Pick a question or write your own.",
+      "ideas": {
+        "offers": "Which offers suit me?",
+        "training": "Which training would raise my chances?",
+        "cv": "How can I improve my CV?",
+        "letter": "Start a cover letter for me",
+        "interview": "Help me prepare for an interview",
+        "applications": "How are my applications going?"
+      },
+      "placeholder": "Write your question…",
+      "send": "Send",
+      "typing": "The assistant is preparing an answer"
+    },
+    "demo": {
+      "hello": "Hello {{name}}! I can talk about offers, training, your CV, a cover letter, interviews, salaries and your applications.",
+      "thanks": "You’re welcome {{name}}. Good luck with your search!",
+      "unknown": "I am still a demo and I did not understand this question. Try one of these subjects: offers, training, CV, cover letter, interview, salary, applications or profile.",
+      "offers": "Here are the offers closest to your profile. The percentage compares your skills with the requested ones.",
+      "noSkills": "{{name}}, your profile has no skills yet. Add a few, even from your studies, and I will be able to compare the offers.",
+      "training": "In your best offers, these skills are missing the most:\n{{list}}\nStart with one and use it in a small project you can show.",
+      "trainingLine": "• {{skill}}, about {{hours}} h (offers that ask for it: {{offers}})",
+      "trainingDone": "You already have the skills requested by your best offers. Raise their level with a complete project.",
+      "cv": "Three things make a big difference in a junior CV:\n• a title that names the job you want\n• lines that start with a verb, such as “Built” or “Analysed”\n• a real result with a number\nI can compare your CV with an offer, then suggest new wordings.",
+      "interview": "Let’s practise with “{{title}}” at {{company}}, the offer closest to your profile. You will answer the questions one by one and see what each answer lacks.",
+      "letter": "Here is a start for “{{title}}” at {{company}}, written from your profile:\n\nDear Hiring Manager,\n\nI am applying for the “{{title}}” position. My profile: {{headline}}. I have already worked with {{skills}}, which your offer asks for.\n\n[Tell the story of one specific project and its result here.]\n\nI would be glad to talk with you in an interview.\n\n{{name}}\n\nFill in the part between brackets: it is what will make the difference.",
+      "letterNo": "To write a letter that sounds like you, I need a headline and skills requested by an offer. Complete your profile, then ask me again.",
+      "applications": "You are following {{total}} applications: {{waiting}} waiting, {{interviews}} at the interview stage and {{accepted}} accepted, examples included. With no answer after about ten days, a short follow-up is welcome.",
+      "applicationsNone": "You are not following any application yet. Open an offer and click “Apply”: it will appear in your list.",
+      "salary": "Among the demo offers close to your search, {{count}} show a salary, from {{min}} to {{max}} TND per month. These figures are examples, not a market survey: check real offers before you negotiate.",
+      "salaryNo": "None of the offers close to your search shows a salary. Ask at the first call, it is a normal question.",
+      "profile": "Your profile is {{percent}}% complete. Still missing:\n{{list}}",
+      "profileDone": "Your profile is complete. Read it again after each project or internship to keep it up to date."
+    },
+    "pick": {
+      "cv": "Your CV",
+      "profile": "My profile, without a CV",
+      "noCv": "No CV added.",
+      "addCv": "Add my CV",
+      "offer": "The offer",
+      "fromSite": "Offer on this site",
+      "paste": "Paste an ad"
+    },
+    "analysis": {
+      "title": "Your CV against an offer",
+      "hint": "Choose a CV and an offer, or paste an ad found elsewhere, on LinkedIn for example.",
+      "pasteExample": "Paste the full text of the ad here…",
+      "pasteHint": "The text stays on this page. Skills are found with a list of words, so a rare one can be missed.",
+      "run": "Run the analysis",
+      "running": "Reading the CV…",
+      "errors": {
+        "short": "Paste a longer ad.",
+        "image": "This CV has no readable text, it is probably a picture. Export it as a PDF from Word, Canva or Google Docs.",
+        "noSkill": "No skill was recognised in this ad. Paste the requirements as well."
+      },
+      "rule": "Score computed with a simple rule: a skill written in your CV counts 1, a skill found only in your profile counts 0.5.",
+      "found": "Already visible",
+      "foundNone": "None for now.",
+      "profileOnly": "Add to your CV",
+      "profileOnlyText": "They are in your profile, but not in this CV.",
+      "profileOnlyNone": "Nothing to add from your profile.",
+      "missing": "To learn",
+      "missingNone": "Nothing is missing, well done.",
+      "keywords": "Words of the offer missing from your CV",
+      "keywordsHint": "Use the ones that are true for you, in a concrete sentence. They do not change the score.",
+      "strengths": "Strengths of the CV",
+      "improve": "To improve",
+      "noStrength": "Start with the points to improve.",
+      "noImprovement": "Nothing to fix among the points checked."
+    },
+    "checks": {
+      "readable": {
+        "yes": "The text is readable.",
+        "no": "The content of the CV could not be read."
+      },
+      "contact": {
+        "yes": "Your email and phone are easy to find.",
+        "no": "Add your email and your phone number."
+      },
+      "summary": {
+        "yes": "A summary introduces you.",
+        "no": "Add two or three sentences about you at the top."
+      },
+      "verbs": {
+        "yes": "All your lines start with an action verb.",
+        "no": "Lines that start with an action verb: {{count}} of {{total}}."
+      },
+      "results": {
+        "yes": "At least one result has a number.",
+        "no": "Add a real result with a number."
+      },
+      "links": {
+        "yes": "A link leads to your work.",
+        "no": "Add a LinkedIn, GitHub or portfolio link."
+      },
+      "languages": {
+        "yes": "Your languages have a level.",
+        "no": "Give the level of your languages, for example B2."
+      },
+      "page": {
+        "yes": "The CV fits on one page.",
+        "no": "The CV has {{count}} pages: one is enough for a first job."
+      }
+    },
+    "rewrite": {
+      "title": "Stronger sentences",
+      "hint": "Get suggestions, edit them and accept only the ones that are true. Your original file does not change.",
+      "offer": "For which offer? (optional)",
+      "noOffer": "No particular one",
+      "run": "Suggest improvements",
+      "running": "Reading your sentences…",
+      "needsCv": "Add your CV as a PDF first.",
+      "nothing": "No suggestion: the demo rules found nothing to change.",
+      "kinds": {
+        "summary": {
+          "title": "Profile summary",
+          "why": "Built from your headline, your skills and what you are looking for."
+        },
+        "line": {
+          "title": "Action verb",
+          "why": "A line that starts with a verb shows what you did."
+        },
+        "skills": {
+          "title": "Skills to add",
+          "why": "They are in your profile, but not in this CV."
+        },
+        "result": {
+          "title": "Result to add",
+          "why": "How many users, pages, hours saved? Only you know this number."
+        }
+      },
+      "before": "Before",
+      "after": "Suggestion, you can edit it",
+      "line": "Your line",
+      "yourResult": "Your result, added at the end of the line",
+      "accept": "Accept",
+      "refuse": "Refuse",
+      "change": "Change my mind",
+      "accepted": "Accepted",
+      "refused": "Refused",
+      "count": "Accepted suggestions: {{count}} of {{total}}",
+      "layout": "New simple PDF, one column, without the colours or photo of the original.",
+      "acceptAll": "Accept all",
+      "downloaded": "CV downloaded.",
+      "kept": "New version added to the My CV page."
+    },
+    "recommendations": {
+      "title": "Chosen for you, and here is why",
+      "hint": "Score out of 100: skills 60, contract 15, level 10, city 10, way of working 5. It is a calculation, not an AI.",
+      "unknown": "For a fairer score, add: ",
+      "missing": {
+        "skills": "your skills",
+        "level": "your studies or experience",
+        "city": "your city",
+        "mode": "your way of working"
+      },
+      "best": "Best match",
+      "criteria": {
+        "skills": "Skills",
+        "contract": "Contract",
+        "level": "Level",
+        "city": "City",
+        "mode": "Way"
+      },
+      "reasons": {
+        "skillsAll": "You have them all: {{owned}}",
+        "skillsSome": "You have {{owned}}. To learn: {{missing}}",
+        "skillsNone": "To learn: {{missing}}",
+        "contractYes": "The type of contract you want",
+        "contractNo": "Not the type of contract you want",
+        "levelYes": "You have enough experience",
+        "levelExperience": "Asks for 2 years, your profile shows {{months}} months",
+        "levelStudent": "You are still studying",
+        "levelNotStudent": "Usually for students",
+        "levelJunior": "Open to beginners",
+        "cityYes": "In your area",
+        "cityNo": "Far from your city: {{city}}",
+        "cityRemote": "Remote, so possible from anywhere",
+        "modeYes": "A way of working you accept",
+        "modeNo": "Not one you chose"
+      },
+      "trainings": "The most useful training for you",
+      "trainingsHint": "They cover the skills missing from your six best offers.",
+      "opens": "Useful for {{count}} of your offers"
+    },
+    "interview": {
+      "title": "Interview practice",
+      "hint": "Seven questions prepared for the chosen offer. Answer as you would to a recruiter, then read the feedback.",
+      "start": "Start",
+      "quit": "Quit",
+      "number": "Question {{number}} of {{total}}",
+      "answer": "Your answer",
+      "answerExample": "Say it out loud, then write the main part of your answer…",
+      "check": "Get feedback",
+      "reading": "Reading your answer…",
+      "skip": "Skip",
+      "finish": "See the summary",
+      "retry": "Improve my answer",
+      "demo": "Demo feedback: it looks at a few words and the length, it does not judge the content.",
+      "points": {
+        "length": {
+          "yes": "Good length for a spoken answer",
+          "no": "Aim for 40 to 250 words"
+        },
+        "me": {
+          "yes": "You talk about your own role",
+          "no": "Say “I”: your role must be clear"
+        },
+        "example": {
+          "yes": "You give a concrete example",
+          "no": "Name a specific project, internship or course"
+        },
+        "result": {
+          "yes": "A result or a lesson appears",
+          "no": "End with the result or what you learned"
+        },
+        "skill": {
+          "yes": "You mention {{skill}}",
+          "no": "Mention {{skill}} in your answer"
+        },
+        "reason": {
+          "yes": "You explain your reasons",
+          "no": "Explain why, with “because”"
+        }
+      },
+      "done": "Well done {{name}}",
+      "doneText": "Average of the answers you checked. Practise the lowest ones again out loud.",
+      "skipped": "Skipped",
+      "again": "Start again",
+      "other": "Choose another offer"
+    }
+  },
+  "profile": {
+    "title": "Your professional card",
+    "intro": "It updates while you type. Click it to turn it over.",
+    "toComplete": "To complete",
+    "complete": "Your profile is complete",
+    "import": "Fill in from my CV “{{name}}”",
+    "imported": "Empty fields filled in from your CV. Check everything, then save.",
+    "importedNone": "Nothing new was found in this CV.",
+    "storage": "Your profile and photo stay in this browser: nothing is sent to a server and no recruiter can see them. They disappear if you clear the browser data.",
+    "sections": {
+      "identity": "About me",
+      "goal": "What I am looking for",
+      "education": "Education",
+      "experience": "Experience",
+      "languages": "Languages",
+      "links": "Links"
+    },
+    "goalHint": "These choices sort your recommendations.",
+    "fields": {
+      "phone": "Phone",
+      "summary": "Professional summary",
+      "modes": "Ways of working you accept",
+      "degree": "Degree",
+      "school": "School",
+      "startYear": "Start year",
+      "endYear": "End year (empty if ongoing)",
+      "jobTitle": "Job or internship",
+      "company": "Company or organisation",
+      "start": "Start",
+      "end": "End (empty if ongoing)",
+      "description": "What you did"
+    },
+    "examples": {
+      "phone": "E.g. +216 20 123 456",
+      "summary": "In two or three sentences: your studies, what you can do, what you want.",
+      "degree": "E.g. Bachelor’s in computer science",
+      "school": "E.g. ISET Sfax",
+      "jobTitle": "E.g. Web development intern",
+      "month": "YYYY-MM",
+      "description": "Start with a verb: built, analysed, organised…"
+    },
+    "addPhoto": "Add a photo",
+    "changePhoto": "Change the photo",
+    "removePhoto": "Remove",
+    "photoHint": "JPG, PNG or WebP, 8 MB at most. It is cropped to a square.",
+    "photoSaved": "Photo saved.",
+    "add": "Add",
+    "remove": "Remove",
+    "empty": {
+      "education": "Add your degree, even if you are still studying.",
+      "experience": "Internship, volunteering, summer job: everything counts.",
+      "languages": "Add the languages you speak."
+    },
+    "levels": {
+      "native": "Native",
+      "C2": "C2, mastery",
+      "C1": "C1, advanced",
+      "B2": "B2, upper intermediate",
+      "B1": "B1, intermediate",
+      "A2": "A2, elementary",
+      "A1": "A1, beginner"
+    },
+    "unsaved": "Unsaved changes",
+    "save": "Save",
+    "saved": "✓ Profile saved.",
+    "leave": "Your changes are not saved. Leave the page?",
+    "errors": {
+      "invalid": "Fix the fields in red to save.",
+      "order": "The end is before the start.",
+      "format": "Check this format.",
+      "photo": "This photo cannot be used. Choose a JPG, PNG or WebP of 8 MB at most.",
+      "storage": "The browser has no space left to save."
+    },
+    "card": {
+      "noHeadline": "Your headline",
+      "noSkills": "Add your skills",
+      "languages": "Languages",
+      "links": "Find me",
+      "empty": "To complete"
+    },
+    "parts": {
+      "photo": "Photo",
+      "headline": "Headline",
+      "location": "City",
+      "phone": "Phone",
+      "summary": "Summary",
+      "education": "Education",
+      "experience": "Experience",
+      "skills": "Skills",
+      "languages": "Languages",
+      "links": "Links"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "intro": "Your choices apply at once, in this browser.",
+    "theme": {
+      "title": "Appearance",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "language": "Language",
+    "account": {
+      "title": "My account",
+      "edit": "Edit",
+      "name": "Full name",
+      "since": "Account created on"
+    },
+    "reminders": {
+      "title": "Reminders",
+      "hint": "They appear in “My applications”. No email is sent: that would need a server.",
+      "interview": {
+        "title": "Upcoming interviews",
+        "text": "When an application has an interview date."
+      },
+      "deadline": {
+        "title": "Deadlines",
+        "text": "For your saved offers that close within 14 days."
+      },
+      "followUp": {
+        "title": "Follow-ups",
+        "text": "After 10 days without a change in an application."
+      }
+    },
+    "password": {
+      "title": "Password",
+      "demo": "Demo mode: this form only checks what you type. No password is verified, changed or stored, and the account is not protected. Do not use a real password.",
+      "current": "Current password",
+      "next": "New password",
+      "submit": "Change the password",
+      "done": "The form is valid. In demo mode, nothing was changed."
+    },
+    "data": {
+      "title": "My data",
+      "hint": "Everything is in this browser. The file holds your profile, applications, saved offers and the list of your CVs, without the PDFs.",
+      "export": "Download my data",
+      "delete": "Delete my account",
+      "confirm": "Delete the account, CVs, applications and saved offers from this browser? This cannot be undone.",
+      "yes": "Yes, delete everything"
+    }
+  }
+}

@@ -1,0 +1,118 @@
+<section class="panel">
+  <div class="panel-header">
+    <h2>{{ 'assistant.analysis.title' | translate }}</h2>
+  </div>
+  <p class="panel-hint">{{ 'assistant.analysis.hint' | translate }}</p>
+
+  <form class="form" (ngSubmit)="run()">
+    <div class="field-pair">
+      <div class="field">
+        <label for="analysis-cv">{{ 'assistant.pick.cv' | translate }}</label>
+        <select id="analysis-cv" name="cv" [(ngModel)]="chosenCv">
+          <option *ngFor="let cv of cvs" [ngValue]="cv">{{ cv.name }}{{ cv.isMain ? ' ★' : '' }}</option>
+          <option [ngValue]="undefined">{{ 'assistant.pick.profile' | translate }}</option>
+        </select>
+        <p class="field-hint" *ngIf="cvs.length === 0">
+          {{ 'assistant.pick.noCv' | translate }} <a routerLink="/dashboard/cv">{{ 'assistant.pick.addCv' | translate }}</a>
+        </p>
+      </div>
+
+      <div class="field">
+        <span class="label">{{ 'assistant.pick.offer' | translate }}</span>
+        <div class="choices" role="group" [attr.aria-label]="'assistant.pick.offer' | translate">
+          <button type="button" [class.chosen]="mode === 'job'" [attr.aria-pressed]="mode === 'job'" (click)="mode = 'job'">
+            {{ 'assistant.pick.fromSite' | translate }}
+          </button>
+          <button type="button" [class.chosen]="mode === 'text'" [attr.aria-pressed]="mode === 'text'" (click)="mode = 'text'">
+            {{ 'assistant.pick.paste' | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="field" *ngIf="mode === 'job'; else paste">
+      <select name="job" [(ngModel)]="chosenJob" [attr.aria-label]="'assistant.pick.offer' | translate">
+        <option *ngFor="let job of jobs" [ngValue]="job">{{ job.title }} · {{ job.company }}</option>
+      </select>
+    </div>
+    <ng-template #paste>
+      <div class="field">
+        <textarea name="text" rows="8" maxlength="12000" [(ngModel)]="text"
+                  [placeholder]="'assistant.analysis.pasteExample' | translate"
+                  [attr.aria-label]="'assistant.pick.paste' | translate"></textarea>
+        <p class="field-hint">{{ 'assistant.analysis.pasteHint' | translate }}</p>
+      </div>
+    </ng-template>
+
+    <p class="error" role="alert" *ngIf="error">{{ error | translate }}</p>
+    <button type="submit" class="btn btn-primary" [disabled]="running">
+      {{ (running ? 'assistant.analysis.running' : 'assistant.analysis.run') | translate }}
+    </button>
+  </form>
+</section>
+
+<ng-container *ngIf="result as result">
+
+  <section class="panel result" role="status">
+    <app-score-ring [score]="result.score"></app-score-ring>
+    <div class="verdict">
+      <h2>{{ 'jobs.details.scoreTitle.' + (result.score >= 70 ? 'high' : result.score >= 35 ? 'medium' : 'low') | translate }}</h2>
+      <p>{{ 'assistant.analysis.rule' | translate }}</p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" *ngIf="cvs.length > 0" (click)="tabOpened.emit({ tab: 'rewrite', jobId: resultJob?.id })">
+          {{ 'assistant.links.rewrite' | translate }}
+        </button>
+        <button type="button" class="btn btn-outline" *ngIf="resultJob" (click)="tabOpened.emit({ tab: 'interview', jobId: resultJob.id })">
+          {{ 'assistant.links.practise' | translate }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="skill-groups">
+    <section class="panel group found">
+      <h3>{{ 'assistant.analysis.found' | translate }} <span>{{ result.found.length }}</span></h3>
+      <div class="chips"><span class="chip owned" *ngFor="let name of result.found">{{ name }}</span></div>
+      <p class="page-text" *ngIf="result.found.length === 0">{{ 'assistant.analysis.foundNone' | translate }}</p>
+    </section>
+    <section class="panel group half" *ngIf="chosenCv || result.profileOnly.length > 0">
+      <h3>{{ 'assistant.analysis.profileOnly' | translate }} <span>{{ result.profileOnly.length }}</span></h3>
+      <div class="chips"><span class="chip add" *ngFor="let name of result.profileOnly">{{ name }}</span></div>
+      <p class="page-text">{{ (result.profileOnly.length ? 'assistant.analysis.profileOnlyText' : 'assistant.analysis.profileOnlyNone') | translate }}</p>
+    </section>
+    <section class="panel group absent">
+      <h3>{{ 'assistant.analysis.missing' | translate }} <span>{{ result.missing.length }}</span></h3>
+      <div class="chips"><span class="chip missing" *ngFor="let name of result.missing">{{ name }}</span></div>
+      <p class="page-text" *ngIf="result.missing.length === 0">{{ 'assistant.analysis.missingNone' | translate }}</p>
+      <ul class="courses" *ngIf="result.trainings.length > 0">
+        <li *ngFor="let training of result.trainings">
+          {{ 'dashboard.training.course' | translate: { skill: training.skill } }}
+          <span>{{ 'dashboard.training.duration' | translate: { hours: training.hours } }}</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="panel" *ngIf="result.keywords.length > 0">
+    <div class="panel-header"><h2>{{ 'assistant.analysis.keywords' | translate }}</h2></div>
+    <p class="panel-hint">{{ 'assistant.analysis.keywordsHint' | translate }}</p>
+    <div class="chips"><span class="chip add" *ngFor="let name of result.keywords">{{ name }}</span></div>
+  </section>
+
+  <div class="two-columns" *ngIf="checks.length > 0">
+    <section class="panel">
+      <div class="panel-header"><h2>{{ 'assistant.analysis.strengths' | translate }}</h2></div>
+      <ul class="checks">
+        <li class="ok" *ngFor="let check of good">{{ 'assistant.checks.' + check.key + '.yes' | translate: check.values }}</li>
+      </ul>
+      <p class="page-text" *ngIf="good.length === 0">{{ 'assistant.analysis.noStrength' | translate }}</p>
+    </section>
+    <section class="panel">
+      <div class="panel-header"><h2>{{ 'assistant.analysis.improve' | translate }}</h2></div>
+      <ul class="checks">
+        <li *ngFor="let check of toImprove">{{ 'assistant.checks.' + check.key + '.no' | translate: check.values }}</li>
+      </ul>
+      <p class="page-text" *ngIf="toImprove.length === 0">{{ 'assistant.analysis.noImprovement' | translate }}</p>
+    </section>
+  </div>
+</ng-container>

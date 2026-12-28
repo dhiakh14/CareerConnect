@@ -1,0 +1,44 @@
+<form class="search-box" role="search" (ngSubmit)="submitted.emit()">
+
+  <div class="search-field">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.8">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="m20 20-4-4"/>
+    </svg>
+
+    <input
+      type="text"
+      name="term"
+      autocomplete="off"
+      [ngModel]="term"
+      (ngModelChange)="termChange.emit($event)"
+      [placeholder]="'search.term' | translate"
+      [attr.aria-label]="'search.term' | translate">
+  </div>
+
+  <div class="search-divider"></div>
+
+  <div class="search-field location-field">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.8">
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+      <circle cx="12" cy="10" r="2.5"/>
+    </svg>
+
+    <input
+      type="text"
+      name="location"
+      autocomplete="off"
+      [ngModel]="location"
+      (ngModelChange)="locationChange.emit($event)"
+      [placeholder]="'search.location' | translate"
+      [attr.aria-label]="'search.location' | translate">
+  </div>
+
+  <button type="submit" class="btn btn-primary search-button">
+    {{ 'search.button' | translate }}
+    <span>→</span>
+  </button>
+
+</form>

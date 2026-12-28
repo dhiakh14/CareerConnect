@@ -1,0 +1,515 @@
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-background"></div>
+  <div class="hero-orb orb-one"></div>
+  <div class="hero-orb orb-two"></div>
+
+  <div class="container hero-container">
+
+    <div class="hero-content">
+
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        {{ 'home.badge' | translate }}
+      </div>
+
+      <h1>
+        {{ 'home.heroTitle1' | translate }}
+        <span class="gradient-text">{{ 'home.heroTitle2' | translate }}</span>
+      </h1>
+
+      <p class="hero-description">
+        {{ 'home.heroDescription' | translate }}
+      </p>
+
+      <app-search-bar
+        [(term)]="searchTerm"
+        [(location)]="selectedLocation"
+        (submitted)="search()">
+      </app-search-bar>
+
+      <div class="hero-bottom">
+        <button class="text-button" (click)="scrollToJobs()">
+          {{ 'home.explore' | translate }}
+          <span>↓</span>
+        </button>
+        <span class="hero-trust">
+          <span class="trust-dot"></span>
+          Made for ambitious talents in Tunisia
+        </span>
+      </div>
+
+    </div>
+
+
+    <!-- HERO VISUAL -->
+    <div class="hero-visual">
+
+      <div class="visual-glow"></div>
+
+      <!-- 3D SHAPES -->
+      <app-hero-shapes></app-hero-shapes>
+
+      <div class="visual-main-card">
+
+        <div class="visual-card-top">
+          <div>
+            <span class="visual-eyebrow">CAREER OVERVIEW</span>
+            <h3>Your next chapter.</h3>
+          </div>
+          <span class="live-indicator">● LIVE</span>
+        </div>
+
+        <div class="profile-preview">
+          <div class="profile-avatar">RD</div>
+          <div class="profile-info">
+            <strong>Candidat</strong>
+            <span>Software Engineer</span>
+          </div>
+          <span class="verified">✓</span>
+        </div>
+
+        <div class="match-heading">
+          <span>Profile compatibility</span>
+          <strong>92%</strong>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-value"></div>
+        </div>
+
+        <div class="visual-divider"></div>
+
+        <span class="visual-eyebrow">RECOMMENDED FOR YOU</span>
+
+        <div class="mini-job">
+          <div class="mini-company blue-company">V</div>
+          <div class="mini-job-info">
+            <strong>Full Stack Developer</strong>
+            <span>Vermeg · Tunis</span>
+          </div>
+          <span class="mini-match">96%</span>
+        </div>
+
+        <div class="mini-job">
+          <div class="mini-company purple-company">AI</div>
+          <div class="mini-job-info">
+            <strong>AI Engineer</strong>
+            <span>Tech Company · Tunisia</span>
+          </div>
+          <span class="mini-match">91%</span>
+        </div>
+
+        <div class="mini-job">
+          <div class="mini-company green-company">D</div>
+          <div class="mini-job-info">
+            <strong>Software Intern</strong>
+            <span>Digital Solutions · Tunis</span>
+          </div>
+          <span class="mini-match">88%</span>
+        </div>
+
+        <div class="visual-footer">
+          <span class="footer-sparkle">✦</span>
+          AI-powered recommendations
+        </div>
+
+      </div>
+
+      <div class="floating-card floating-top">
+        <span class="floating-icon">✦</span>
+        <div>
+          <strong>AI Match Found!</strong>
+          <span>New opportunity discovered</span>
+        </div>
+      </div>
+
+      <div class="floating-card floating-bottom">
+        <div class="floating-check">✓</div>
+        <div>
+          <strong>Profile completed</strong>
+          <span>You're ready to apply</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="hero-bottom-fade"></div>
+</section>
+
+
+<!-- TRUSTED COMPANIES -->
+<section class="companies-section">
+  <div class="container">
+    <p class="companies-heading">{{ 'home.companies' | translate }}</p>
+
+    <div class="companies-list">
+      <span class="company-wordmark">vermeg</span>
+      <span class="company-wordmark">TELNET</span>
+      <span class="company-wordmark">Ooredoo</span>
+      <span class="company-wordmark">Sofrecom</span>
+      <span class="company-wordmark">Expensya</span>
+      <span class="company-wordmark">ADP</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- STATISTICS -->
+<section class="stats-section">
+  <div class="container stats-grid">
+
+    <div class="stat-item">
+      <div class="stat-icon blue-stat">↗</div>
+      <div>
+        <h2>2,500<span>+</span></h2>
+        <p>{{ 'home.jobsStat' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="stat-item">
+      <div class="stat-icon purple-stat">▦</div>
+      <div>
+        <h2>350<span>+</span></h2>
+        <p>{{ 'home.companiesStat' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="stat-item">
+      <div class="stat-icon green-stat">♧</div>
+      <div>
+        <h2>12,000<span>+</span></h2>
+        <p>{{ 'home.talentsStat' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="stat-item">
+      <div class="stat-icon orange-stat">✓</div>
+      <div>
+        <h2>8,000<span>+</span></h2>
+        <p>{{ 'home.successStat' | translate }}</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- JOB OPPORTUNITIES -->
+<section class="opportunities-section section-padding" id="opportunities">
+
+  <div class="container">
+
+    <div class="section-header">
+
+      <div>
+        <span class="section-eyebrow">{{ 'home.featuredLabel' | translate }}</span>
+        <h2>{{ 'home.featuredTitle' | translate }}</h2>
+        <p>{{ 'home.featuredDescription' | translate }}</p>
+      </div>
+
+      <a class="btn btn-outline" routerLink="/jobs">
+        {{ 'home.viewAll' | translate }}
+        <span>→</span>
+      </a>
+
+    </div>
+
+
+    <!-- CATEGORY FILTERS -->
+    <div class="category-filters">
+
+      <button
+        [class.selected]="activeCategory === 'all'"
+        (click)="setCategory('all')">
+        {{ 'home.all' | translate }}
+      </button>
+
+      <button
+        [class.selected]="activeCategory === 'fulltime'"
+        (click)="setCategory('fulltime')">
+        {{ 'home.fulltime' | translate }}
+      </button>
+
+      <button
+        [class.selected]="activeCategory === 'internship'"
+        (click)="setCategory('internship')">
+        {{ 'home.internship' | translate }}
+      </button>
+
+      <button
+        [class.selected]="activeCategory === 'remote'"
+        (click)="setCategory('remote')">
+        {{ 'home.remote' | translate }}
+      </button>
+
+    </div>
+
+
+    <!-- JOB CARDS -->
+    <div class="jobs-grid">
+
+      <app-job-card
+        *ngFor="let match of matches"
+        [job]="match.job"
+        [score]="hasSkills ? match.score : null"
+        [saved]="jobService.isSaved(match.job)"
+        (saveToggled)="jobService.toggleSaved(match.job)">
+      </app-job-card>
+
+    </div>
+
+    <div class="empty-state" *ngIf="matches.length === 0">
+      <div class="empty-icon">⌕</div>
+      <h3>{{ 'home.noResults' | translate }}</h3>
+      <button class="btn btn-outline"
+              (click)="setCategory('all')">
+        {{ 'home.all' | translate }}
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- AI ASSISTANT -->
+<section class="ai-section section-padding" id="ai-assistant">
+  <div class="container ai-container">
+
+    <div class="ai-content">
+
+      <div class="ai-label">
+        <span>✦</span>
+        {{ 'home.aiBadge' | translate }}
+      </div>
+
+      <h2>{{ 'home.aiTitle' | translate }}</h2>
+
+      <p class="ai-description">{{ 'home.aiDescription' | translate }}</p>
+
+      <div class="ai-features">
+
+        <div>
+          <span class="feature-check">✓</span>
+          {{ 'home.aiFeature1' | translate }}
+        </div>
+
+        <div>
+          <span class="feature-check">✓</span>
+          {{ 'home.aiFeature2' | translate }}
+        </div>
+
+        <div>
+          <span class="feature-check">✓</span>
+          {{ 'home.aiFeature3' | translate }}
+        </div>
+
+      </div>
+
+      <button class="btn btn-primary ai-cta">
+        {{ 'home.aiButton' | translate }}
+        <span>→</span>
+      </button>
+
+    </div>
+
+
+    <!-- AI PREVIEW -->
+    <div class="ai-preview">
+
+      <div class="ai-preview-window">
+
+        <div class="ai-window-header">
+          <div class="ai-window-brand">
+            <div class="ai-avatar">✦</div>
+            <div>
+              <strong>Career AI</strong>
+              <span><i></i> Intelligent career assistant</span>
+            </div>
+          </div>
+          <span class="window-dots">•••</span>
+        </div>
+
+        <div class="ai-chat-content">
+
+          <div class="chat-date">TODAY · 10:42 AM</div>
+
+          <div class="chat-message bot-message">
+            Hello! I've analyzed your professional profile. Here are some opportunities that match your skills.
+          </div>
+
+          <div class="chat-message user-message">
+            What career opportunities suit my profile?
+          </div>
+
+          <div class="recommendation-preview">
+            <div class="recommendation-top">
+              <span class="recommendation-icon">✦</span>
+              <span>AI RECOMMENDATION</span>
+            </div>
+
+            <h4>Software Engineer</h4>
+            <p>Based on your technical skills and experience.</p>
+
+            <div class="recommendation-progress">
+              <span>Profile match</span>
+              <strong>94%</strong>
+            </div>
+
+            <div class="progress-track">
+              <div class="recommendation-bar"></div>
+            </div>
+          </div>
+
+          <div class="chat-input-preview">
+            <span>Ask anything about your career...</span>
+            <div>↑</div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="ai-decoration ai-decoration-one">✦</div>
+      <div class="ai-decoration ai-decoration-two">✧</div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="process-section section-padding" id="how-it-works">
+
+  <div class="container">
+
+    <div class="centered-header">
+      <span class="section-eyebrow">{{ 'home.processLabel' | translate }}</span>
+      <h2>{{ 'home.processTitle' | translate }}</h2>
+      <p>{{ 'home.processDescription' | translate }}</p>
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-card">
+        <div class="process-number">01</div>
+        <div class="process-icon process-blue">♙</div>
+        <h3>{{ 'home.step1Title' | translate }}</h3>
+        <p>{{ 'home.step1Description' | translate }}</p>
+        <span class="process-arrow">→</span>
+      </div>
+
+      <div class="process-card">
+        <div class="process-number">02</div>
+        <div class="process-icon process-purple">⌕</div>
+        <h3>{{ 'home.step2Title' | translate }}</h3>
+        <p>{{ 'home.step2Description' | translate }}</p>
+        <span class="process-arrow">→</span>
+      </div>
+
+      <div class="process-card">
+        <div class="process-number">03</div>
+        <div class="process-icon process-green">↗</div>
+        <h3>{{ 'home.step3Title' | translate }}</h3>
+        <p>{{ 'home.step3Description' | translate }}</p>
+        <span class="process-arrow">✓</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section section-padding" id="testimonials">
+  <div class="container">
+
+    <div class="centered-header">
+      <span class="section-eyebrow">{{ 'home.testimonialLabel' | translate }}</span>
+      <h2>{{ 'home.testimonialTitle' | translate }}</h2>
+    </div>
+
+    <div class="testimonial-grid">
+
+      <article class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>
+          "CareerConnect helped me organize my job search and discover opportunities that matched my technical skills."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar avatar-one">AM</div>
+          <div>
+            <strong>Ahmed M.</strong>
+            <span>Software Engineering Graduate</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>
+          "The personalized recommendations made it easier to identify relevant opportunities and focus my applications."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar avatar-two">SK</div>
+          <div>
+            <strong>Sarah K.</strong>
+            <span>Computer Science Graduate</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>
+          "A clear and practical platform for exploring internships, improving my profile and preparing for recruitment."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar avatar-three">YB</div>
+          <div>
+            <strong>Youssef B.</strong>
+            <span>Engineering Student</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="cta-section">
+
+  <div class="container">
+
+    <div class="cta-content">
+
+      <div class="cta-decoration">✦</div>
+
+      <span class="cta-label">YOUR FUTURE STARTS TODAY</span>
+
+      <h2>{{ 'home.ctaTitle' | translate }}</h2>
+
+      <p>{{ 'home.ctaDescription' | translate }}</p>
+
+      <a routerLink="/register" class="btn cta-button">
+        {{ 'home.ctaButton' | translate }}
+        <span>↗</span>
+      </a>
+
+      <span class="cta-note">Free to join · Built for ambitious talents</span>
+
+    </div>
+
+  </div>
+
+</section>

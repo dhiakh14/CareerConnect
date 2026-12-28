@@ -1,0 +1,84 @@
+<section class="panel">
+  <div class="panel-header">
+    <h2>{{ 'assistant.rewrite.title' | translate }}</h2>
+    <span class="demo" *ngIf="ai.isDemo">{{ 'assistant.demoAnswers' | translate }}</span>
+  </div>
+  <p class="panel-hint">{{ 'assistant.rewrite.hint' | translate }}</p>
+
+  <form class="form" (ngSubmit)="run()" *ngIf="cvs.length > 0; else noCv">
+    <div class="field-pair">
+      <div class="field">
+        <label for="rewrite-cv">{{ 'assistant.pick.cv' | translate }}</label>
+        <select id="rewrite-cv" name="cv" [(ngModel)]="chosenCv">
+          <option *ngFor="let cv of cvs" [ngValue]="cv">{{ cv.name }}{{ cv.isMain ? ' ★' : '' }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rewrite-job">{{ 'assistant.rewrite.offer' | translate }}</label>
+        <select id="rewrite-job" name="job" [(ngModel)]="chosenJob">
+          <option [ngValue]="undefined">{{ 'assistant.rewrite.noOffer' | translate }}</option>
+          <option *ngFor="let job of jobs" [ngValue]="job">{{ job.title }} · {{ job.company }}</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="running">
+      {{ (running ? 'assistant.rewrite.running' : 'assistant.rewrite.run') | translate }}
+    </button>
+  </form>
+
+  <ng-template #noCv>
+    <div class="no-cv">
+      <p class="page-text">{{ 'assistant.rewrite.needsCv' | translate }}</p>
+      <a class="btn btn-primary" routerLink="/dashboard/cv">{{ 'assistant.pick.addCv' | translate }}</a>
+    </div>
+  </ng-template>
+  <p class="error" role="alert" *ngIf="error">{{ error | translate }}</p>
+</section>
+
+<ng-container *ngIf="proposals as list">
+  <p class="success" *ngIf="list.length === 0">{{ 'assistant.rewrite.nothing' | translate }}</p>
+
+  <article *ngFor="let proposal of list; trackBy: trackById" class="panel proposal" [ngClass]="proposal.state">
+    <header>
+      <strong>{{ 'assistant.rewrite.kinds.' + proposal.kind + '.title' | translate }}</strong>
+      <span class="state" *ngIf="proposal.state !== 'waiting'">{{ 'assistant.rewrite.' + proposal.state | translate }}</span>
+    </header>
+    <p class="page-text">{{ 'assistant.rewrite.kinds.' + proposal.kind + '.why' | translate }}</p>
+
+    <div class="versions">
+      <div class="before" *ngIf="proposal.before">
+        <span>{{ (proposal.kind === 'result' ? 'assistant.rewrite.line' : 'assistant.rewrite.before') | translate }}</span>
+        <p>{{ proposal.before }}</p>
+      </div>
+      <div class="field after">
+        <label [for]="proposal.id">{{ (proposal.kind === 'result' ? 'assistant.rewrite.yourResult' : 'assistant.rewrite.after') | translate }}</label>
+        <textarea [id]="proposal.id" [rows]="proposal.kind === 'summary' ? 4 : 2" maxlength="700" [(ngModel)]="proposal.text"
+                  [readonly]="proposal.state === 'accepted'"
+                  [placeholder]="proposal.kind === 'result' ? ('cv.improve.resultExample' | translate) : ''"></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <ng-container *ngIf="proposal.state === 'waiting'; else decided">
+        <button type="button" class="btn btn-primary" [disabled]="!proposal.text.trim()" (click)="decide(proposal, 'accepted')">
+          {{ 'assistant.rewrite.accept' | translate }}
+        </button>
+        <button type="button" class="btn btn-outline" (click)="decide(proposal, 'refused')">{{ 'assistant.rewrite.refuse' | translate }}</button>
+      </ng-container>
+      <ng-template #decided>
+        <button type="button" class="quiet" (click)="decide(proposal, 'waiting')">{{ 'assistant.rewrite.change' | translate }}</button>
+      </ng-template>
+    </div>
+  </article>
+
+  <section class="panel finish" *ngIf="list.length > 0">
+    <div>
+      <strong>{{ 'assistant.rewrite.count' | translate: { count: accepted, total: list.length } }}</strong>
+      <span>{{ 'assistant.rewrite.layout' | translate }}</span>
+    </div>
+    <button type="button" class="quiet" (click)="acceptAll()">{{ 'assistant.rewrite.acceptAll' | translate }}</button>
+    <button type="button" class="btn btn-outline" [disabled]="!accepted || building || isFull" (click)="keep()">{{ 'cv.improve.save' | translate }}</button>
+    <button type="button" class="btn btn-primary" [disabled]="!accepted || building" (click)="download()">{{ 'cv.improve.download' | translate }}</button>
+  </section>
+  <p class="success" role="status" *ngIf="message">✓ {{ message | translate }}</p>
+</ng-container>

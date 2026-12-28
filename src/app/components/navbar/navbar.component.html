@@ -1,0 +1,92 @@
+<header class="navbar">
+  <div class="nav-container">
+
+    <a class="brand" routerLink="/" (click)="menuOpen = false">
+      <span class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </span>
+      <span>Career<span class="brand-accent">Connect</span></span>
+    </a>
+
+    <nav class="nav-links" id="main-nav" [class.open]="menuOpen">
+      <a *ngFor="let link of links"
+         class="nav-link"
+         [routerLink]="link.path"
+         [queryParams]="{ category: link.category }"
+         [fragment]="link.fragment"
+         [class.active]="isActive(link)"
+         (click)="menuOpen = false">
+        {{ link.label | translate }}
+      </a>
+
+      <ng-container *ngIf="!auth.user">
+        <a routerLink="/login" class="nav-link menu-account" (click)="menuOpen = false">
+          {{ 'nav.login' | translate }}
+        </a>
+        <a routerLink="/register" class="nav-link menu-account" (click)="menuOpen = false">
+          {{ 'nav.register' | translate }}
+        </a>
+      </ng-container>
+      <ng-container *ngIf="auth.user">
+        <a routerLink="/dashboard" class="nav-link menu-account" (click)="menuOpen = false">
+          {{ 'nav.dashboard' | translate }}
+        </a>
+        <a href="/" class="nav-link menu-account" (click)="logout(); $event.preventDefault()">
+          {{ 'nav.logout' | translate }}
+        </a>
+      </ng-container>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="icon-button" (click)="language.toggle()"
+              [attr.aria-label]="'nav.changeLanguage' | translate">
+        {{ language.current === 'fr' ? 'EN' : 'FR' }}
+      </button>
+
+      <button type="button" class="icon-button theme-button" (click)="theme.toggle()"
+              [attr.aria-label]="'nav.changeTheme' | translate">
+        <svg aria-hidden="true" *ngIf="!theme.isDark" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8">
+          <path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/>
+          <circle cx="12" cy="12" r="4"/>
+        </svg>
+        <svg aria-hidden="true" *ngIf="theme.isDark" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8">
+          <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
+        </svg>
+      </button>
+
+      <ng-container *ngIf="!auth.user">
+        <a routerLink="/login" class="login-link">{{ 'nav.login' | translate }}</a>
+        <a routerLink="/register" class="btn btn-primary nav-cta">
+          {{ 'nav.register' | translate }}
+          <span>↗</span>
+        </a>
+      </ng-container>
+
+      <ng-container *ngIf="auth.user as user">
+        <a routerLink="/dashboard" class="login-link" [title]="'nav.dashboard' | translate">
+          {{ 'nav.hello' | translate: { name: user.firstName } }}
+        </a>
+        <button type="button" class="btn btn-outline nav-cta" (click)="logout()">
+          {{ 'nav.logout' | translate }}
+        </button>
+      </ng-container>
+
+      <button type="button" class="icon-button menu-button" (click)="menuOpen = !menuOpen"
+              aria-controls="main-nav" [attr.aria-expanded]="menuOpen"
+              [attr.aria-label]="(menuOpen ? 'nav.closeMenu' : 'nav.openMenu') | translate">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path [attr.d]="menuOpen ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</header>
